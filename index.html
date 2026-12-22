@@ -18,22 +18,24 @@
       --down: #3b82f6;
       --accent: #f59e0b;
       --green: #10b981;
+      --app-h: 100dvh;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0; padding: 0; width: 100%; height: 100dvh;
+      margin: 0; padding: 0; width: 100%; height: var(--app-h);
       background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
       overflow: hidden; user-select: none;
     }
     .app {
-      display: flex; flex-direction: column; height: 100dvh; max-width: 1440px; margin: 0 auto;
+      display: flex; flex-direction: column; height: var(--app-h);
+      max-width: 1440px; margin: 0 auto; overflow: hidden;
     }
 
     /* Top Header */
     .header {
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      padding: 7px 10px; background: var(--panel); border-bottom: 1px solid var(--border);
+      padding: 6px 10px; background: var(--panel); border-bottom: 1px solid var(--border);
       flex-shrink: 0;
     }
     .title-group { display: flex; align-items: center; gap: 6px; min-width: 0; }
@@ -96,34 +98,37 @@
       background: #0b1120; color: var(--accent); border: 1px solid var(--border);
       border-radius: 6px; padding: 2px 4px; font-size: 10.5px; font-weight: 700;
     }
+    .landscape-only { display: none; }
 
     /* Inspect HUD */
     .inspect-bar {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      display: flex; align-items: center; gap: 6px;
       padding: 3px 8px; background: #0d1526; border-bottom: 1px solid var(--border);
-      font-size: 10.5px; color: var(--muted); flex-shrink: 0; min-height: 23px;
+      font-size: 10.5px; color: var(--muted); flex-shrink: 0; min-height: 22px;
+      white-space: nowrap; overflow-x: auto; scrollbar-width: none;
     }
+    .inspect-bar::-webkit-scrollbar { display: none; }
     .inspect-bar b { color: var(--text); font-weight: 600; }
 
     /* Main Workspace (Chart + Side Panel) */
     .workspace {
-      display: flex; flex: 1; min-height: 180px; width: 100%; overflow: hidden;
+      display: flex; flex: 1; min-height: 0; width: 100%; overflow: hidden;
       position: relative;
     }
     .chart-wrap {
-      position: relative; flex: 1; min-width: 120px; height: 100%; overflow: hidden;
+      position: relative; flex: 1; min-width: 0; min-height: 0; overflow: hidden;
       background: var(--bg);
     }
     canvas { display: block; width: 100%; height: 100%; touch-action: none; }
     .latest-btn {
-      position: absolute; right: 64px; bottom: 10px;
+      position: absolute; right: 56px; bottom: 8px;
       background: rgba(15, 23, 42, 0.92); color: var(--accent);
       border: 1px solid var(--accent); border-radius: 999px;
       padding: 4px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer; display: none;
     }
     .draw-guide {
       position: absolute; left: 8px; top: 8px;
-      background: rgba(15, 23, 42, 0.9); color: #fde68a;
+      background: rgba(15, 23, 42, 0.92); color: #fde68a;
       border: 1px solid var(--accent); border-radius: 8px;
       padding: 4px 8px; font-size: 11px; font-weight: 700;
       display: none; align-items: center; gap: 6px; z-index: 10;
@@ -137,15 +142,12 @@
     .side-panel {
       width: 245px; flex-shrink: 0; background: #0f172a;
       border-left: 1px solid var(--border);
-      display: flex; flex-direction: column; overflow: hidden;
+      display: flex; flex-direction: column; overflow: hidden; min-height: 0;
     }
     .side-panel.hidden { display: none; }
-    @media (max-width: 720px) {
-      .side-panel { width: 146px; }
-    }
     .side-head {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 6px 8px; background: var(--panel); border-bottom: 1px solid var(--border);
+      padding: 5px 8px; background: var(--panel); border-bottom: 1px solid var(--border);
       font-size: 11px; font-weight: 700; flex-shrink: 0;
     }
     .side-head button {
@@ -153,15 +155,15 @@
       border-radius: 5px; padding: 2px 6px; font-size: 10px; font-weight: 700; cursor: pointer;
     }
     .side-summary {
-      padding: 7px 8px; border-bottom: 1px solid var(--border); background: #111b30;
-      display: flex; flex-direction: column; gap: 4px; font-size: 11px; flex-shrink: 0;
+      padding: 6px 8px; border-bottom: 1px solid var(--border); background: #111b30;
+      display: flex; flex-direction: column; gap: 3px; font-size: 11px; flex-shrink: 0;
     }
     .side-sum-row { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; }
     .side-sum-row span { color: var(--muted); font-size: 10px; }
     .side-sum-row b { font-size: 11px; white-space: nowrap; }
     .side-tabs {
       display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
-      padding: 5px 6px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+      padding: 4px 6px; border-bottom: 1px solid var(--border); flex-shrink: 0;
     }
     .side-tab {
       background: transparent; color: var(--muted); border: 1px solid var(--border);
@@ -169,11 +171,11 @@
     }
     .side-tab.active { background: var(--panel-2); color: var(--text); border-color: #475569; }
     .side-list {
-      flex: 1; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 5px;
+      flex: 1; min-height: 0; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 5px;
     }
     .trade-card {
       background: var(--panel); border: 1px solid var(--border); border-radius: 7px;
-      padding: 5px 6px; font-size: 10.5px; line-height: 1.35;
+      padding: 5px 6px; font-size: 10.5px; line-height: 1.35; flex-shrink: 0;
     }
     .trade-card.buy { border-left: 3px solid var(--up); }
     .trade-card.sell { border-left: 3px solid var(--down); }
@@ -187,7 +189,7 @@
     .orders-strip {
       display: flex; align-items: center; gap: 5px; padding: 4px 8px;
       background: #0f172a; border-top: 1px solid var(--border);
-      overflow-x: auto; flex-shrink: 0; min-height: 28px; scrollbar-width: none;
+      overflow-x: auto; flex-shrink: 0; min-height: 26px; scrollbar-width: none;
     }
     .orders-strip:empty { display: none; }
     .order-chip {
@@ -226,6 +228,81 @@
     .btn-next { background: #f59e0b; color: #0b1120; font-size: 13.5px; }
     .btn-skip { background: #475569; }
     .btn-danger { background: #991b1b; }
+
+    /* ===== Responsive: Phone Portrait (Chart full-width, trade panel stacked below) ===== */
+    @media (max-width: 680px) and (min-height: 521px) {
+      .workspace { flex-direction: column; }
+      .side-panel {
+        width: 100%; height: 145px;
+        border-left: none; border-top: 1px solid var(--border);
+      }
+      .side-head { padding: 4px 8px; font-size: 10.5px; }
+      .side-summary {
+        flex-direction: row; justify-content: space-between; align-items: center;
+        padding: 4px 8px; gap: 6px;
+      }
+      .side-sum-row { flex-direction: column; gap: 0; }
+      .side-sum-row span { font-size: 9px; }
+      .side-sum-row b { font-size: 10.5px; }
+      .side-tabs { padding: 3px 6px; }
+      .side-list { padding: 4px 6px; gap: 4px; }
+      .status-bar { grid-template-columns: repeat(2, 1fr); gap: 4px; padding: 4px 8px; }
+      .stat-box { flex-direction: row; justify-content: space-between; align-items: center; padding: 3px 7px; }
+      .stat-label { font-size: 9.5px; }
+      .stat-val { font-size: 11px; }
+      .header { padding: 5px 8px; }
+      .stock-title { font-size: 12px; }
+      .icon-btn { padding: 4px 6px; font-size: 10.5px; }
+    }
+
+    /* ===== Responsive: Phone Landscape (Ultra-compact chrome + single-row bottom controls) ===== */
+    @media (max-height: 520px) {
+      .header { padding: 3px 8px; }
+      .badge { padding: 2px 5px; font-size: 9.5px; }
+      .stock-title { font-size: 11.5px; }
+      .icon-btn { padding: 3px 6px; font-size: 10.5px; border-radius: 6px; }
+
+      .status-bar { padding: 3px 6px; gap: 4px; }
+      .stat-box {
+        flex-direction: row; align-items: center; justify-content: space-between;
+        padding: 2px 6px; border-radius: 5px;
+      }
+      .stat-label { font-size: 9.5px; }
+      .stat-val { font-size: 10.5px; }
+
+      .toolbar { padding: 2px 6px; }
+      .ma-chip { font-size: 10px; padding: 1px 5px; }
+      .mini-btn { font-size: 10px; padding: 2px 6px; }
+      .landscape-only { display: inline-flex; }
+      #drawToolbar { display: none; }
+      #drawToolbar.land-open { display: flex; }
+
+      .inspect-bar { padding: 2px 6px; font-size: 10px; min-height: 18px; }
+
+      .side-panel { width: 175px; }
+      .side-head { padding: 3px 6px; font-size: 10px; }
+      .side-summary { padding: 4px 6px; gap: 2px; }
+      .side-sum-row span { font-size: 9px; }
+      .side-sum-row b { font-size: 10px; }
+      .side-tabs { padding: 3px 5px; }
+      .side-tab { padding: 2px; font-size: 9.5px; }
+      .side-list { padding: 4px 5px; gap: 4px; }
+      .trade-card { padding: 4px 5px; font-size: 10px; }
+
+      .orders-strip { padding: 2px 6px; min-height: 22px; }
+      .order-chip { font-size: 9.5px; padding: 1px 6px; }
+
+      /* Single-row bottom dock so buttons NEVER clip */
+      .controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1.15fr 0.85fr 0.95fr 1.45fr;
+        gap: 4px;
+        padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
+      }
+      .ctrl-row { display: contents; }
+      .btn { padding: 6px 3px; font-size: 11px; border-radius: 7px; }
+      .btn-next { font-size: 11.5px; }
+    }
 
     /* Modals */
     .modal-backdrop {
@@ -266,9 +343,9 @@
     .kv-row { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid rgba(37,51,82,0.6); padding-bottom: 5px; }
     .kv-row span:first-child { color: var(--muted); }
     .toast {
-      position: fixed; top: 52px; left: 50%; transform: translateX(-50%);
+      position: fixed; top: 44px; left: 50%; transform: translateX(-50%);
       background: rgba(15, 23, 42, 0.96); color: #fff; border: 1px solid var(--accent);
-      padding: 7px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      padding: 6px 13px; border-radius: 999px; font-size: 11px; font-weight: 700;
       z-index: 90; display: none; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
     }
     .history-card {
@@ -312,11 +389,11 @@
   <!-- Account / Position Strip -->
   <div class="status-bar">
     <div class="stat-box">
-      <span class="stat-label" id="lblCash">가용 현금 (R1)</span>
+      <span class="stat-label" id="lblCash">가용 현금</span>
       <span id="statCash" class="stat-val">-</span>
     </div>
     <div class="stat-box">
-      <span class="stat-label">보유 수량 / 평단</span>
+      <span class="stat-label">보유 / 평단</span>
       <span id="statPos" class="stat-val">미보유</span>
     </div>
     <div class="stat-box">
@@ -324,7 +401,7 @@
       <span id="statUnreal" class="stat-val">0원 (0.0%)</span>
     </div>
     <div class="stat-box">
-      <span class="stat-label">총 추정자산 (판 수익)</span>
+      <span class="stat-label">총 자산</span>
       <span id="statEquity" class="stat-val">-</span>
     </div>
   </div>
@@ -333,6 +410,7 @@
   <div class="toolbar">
     <div class="tool-group" id="maToggles"></div>
     <div class="tool-group">
+      <button class="mini-btn landscape-only" id="btnToggleDrawBar">작도</button>
       <button class="mini-btn" id="btnSubMode">거래대금</button>
       <button class="mini-btn" id="btnZoomOut">-</button>
       <button class="mini-btn" id="btnZoomIn">+</button>
@@ -340,7 +418,7 @@
   </div>
 
   <!-- Row 2 Toolbar: Touch Drawing Tools -->
-  <div class="toolbar">
+  <div class="toolbar" id="drawToolbar">
     <div class="tool-group" id="drawTools">
       <button class="mini-btn active" data-tool="none">이동</button>
       <button class="mini-btn" data-tool="hline">수평선</button>
@@ -393,7 +471,7 @@
           <b id="sideSessPnl">0원 (0.0%)</b>
         </div>
         <div class="side-sum-row">
-          <span>현재 종목 실현</span>
+          <span>현재 종목</span>
           <b id="sideRoundPnl">0원</b>
         </div>
         <div class="side-sum-row">
@@ -582,7 +660,7 @@
   </div>
 </div>
 
-<!-- All-Time History Modal (전적) -->
+<!-- All-Time History Modal -->
 <div class="modal-backdrop" id="statsModal">
   <div class="modal">
     <div class="modal-head">
@@ -613,7 +691,7 @@
     <div class="fallback-box">
       로컬 파일을 직접 더블클릭(<code>file://</code>)하면 브라우저 보안 정책으로 <code>data/manifest.json</code> 읽기가 차단됩니다.<br/><br/>
       <b>PC 테스트:</b> PowerShell에서 <code>python -m http.server 8000</code> 실행 후 <code>http://localhost:8000</code> 접속<br/>
-      <b>외부·회사 접속:</b> GitHub Pages에 올려두고 폰·태블릿으로 바로 접속하세요.
+      <b>외부·회사 접속:</b> GitHub Pages 주소로 접속하세요.
     </div>
     <button class="btn btn-next" id="btnFallbackFile">종목 JSON 파일 직접 열기</button>
   </div>
@@ -627,7 +705,7 @@
   const K_SETTINGS = 'blind_chart_v2_settings';
   const K_UI       = 'blind_chart_v2_ui';
 
-  const BUST_THRESHOLD = 10000; // 잔고 1만원 미만 시 깡통 판정
+  const BUST_THRESHOLD = 10000;
   const MA_CONFIG = [
     { p: 5, color: '#22c55e', on: true },
     { p: 20, color: '#f97316', on: true },
@@ -636,7 +714,7 @@
     { p: 240, color: '#94a3b8', on: false },
   ];
   const FIB_RATIOS = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1];
-  const DIV5_RATIOS = [0, 0.25, 0.5, 0.75, 1]; // 선 5개 · 4구간
+  const DIV5_RATIOS = [0, 0.25, 0.5, 0.75, 1];
 
   let manifest = null;
   let stockData = null;
@@ -651,10 +729,10 @@
 
   let uiPrefs = loadJSON(K_UI, {
     sideOpen: true,
-    sideTab: 'session', // 'session' | 'round'
+    sideTab: 'session',
     magnet: true,
     divN: 6,
-    subMode: 'tv', // 'tv' | 'vol'
+    subMode: 'tv',
     histFilter: 'all',
   });
 
@@ -662,12 +740,11 @@
   let allHistory = loadAllHistory();
   let round = null;
 
-  // View & Drawing transient state
-  let viewCount = window.innerWidth < 640 ? 65 : 105;
+  let viewCount = window.innerWidth < 680 ? 55 : 100;
   let viewEnd = 0;
   let inspectIdx = null;
-  let activeTool = 'none'; // 'none'|'hline'|'measure'|'rect'|'div5'|'fib'|'divN'
-  let pendingPt = null;    // { idx, price }
+  let activeTool = 'none';
+  let pendingPt = null;
   let lastLayout = null;
 
   const canvas = document.getElementById('chartCanvas');
@@ -700,26 +777,6 @@
     try {
       const raw = localStorage.getItem(K_HISTORY);
       if (raw) return JSON.parse(raw);
-      // Migrate v1 history if present
-      const v1 = localStorage.getItem('blind_chart_stats_v1');
-      if (v1) {
-        const parsed = JSON.parse(v1);
-        if (Array.isArray(parsed.history)) {
-          return parsed.history.map((h, i) => ({
-            id: Date.now() - i * 1000,
-            sessionId: 0,
-            code: h.code,
-            name: h.name,
-            market: '',
-            result: h.result,
-            pnl: h.pnl,
-            pct: h.pct,
-            period: h.period,
-            reason: h.reason,
-            trades: [],
-          }));
-        }
-      }
     } catch {}
     return [];
   }
@@ -729,6 +786,13 @@
     localStorage.setItem(K_HISTORY, JSON.stringify(allHistory));
     localStorage.setItem(K_SETTINGS, JSON.stringify(settings));
     localStorage.setItem(K_UI, JSON.stringify(uiPrefs));
+  }
+
+  // ---------- Viewport Height Sync (iOS/Android Address Bar & Rotation Fix) ----------
+  function syncViewportHeight() {
+    const h = window.visualViewport ? Math.round(window.visualViewport.height) : window.innerHeight;
+    document.documentElement.style.setProperty('--app-h', h + 'px');
+    requestAnimationFrame(resizeCanvas);
   }
 
   // ---------- Formatters ----------
@@ -757,7 +821,7 @@
     el.textContent = msg;
     el.style.display = 'block';
     clearTimeout(el._t);
-    el._t = setTimeout(() => { el.style.display = 'none'; }, 2500);
+    el._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
   }
   function openModal(id) { document.getElementById(id).classList.add('open'); }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -785,7 +849,7 @@
     document.getElementById('divNCount').value = String(uiPrefs.divN || 6);
     updateMagnetUI();
     bindUI();
-    resizeCanvas();
+    syncViewportHeight();
 
     try {
       const res = await fetch('./data/manifest.json', { cache: 'no-store' });
@@ -852,7 +916,7 @@
         avgPrice: 0,
         realizedPnl: 0,
         hasEntered: false,
-        status: 'playing', // 'playing' | 'win' | 'lose' | 'passed'
+        status: 'playing',
         endReason: '',
         endIdx: null,
         pendingOrders: [],
@@ -865,7 +929,7 @@
     viewEnd = round.currentIdx + 4;
     saveAll();
     updateUI();
-    drawChart();
+    syncViewportHeight();
 
     if (round.status === 'playing' && round.cash < stockData.candles[round.currentIdx][4]) {
       if (account.balance < BUST_THRESHOLD) {
@@ -873,7 +937,7 @@
         saveAll();
         openNewGameModal(true);
       } else {
-        showToast('현재 잔고로 1주 매수가 어렵습니다. 공개·패스로 다른 종목을 찾거나 새 게임을 시작하세요.');
+        showToast('현재 잔고로 1주 매수가 어렵습니다. 공개·패스하거나 새 게임을 시작하세요.');
       }
     }
   }
@@ -981,7 +1045,7 @@
       code: round.code,
       name: round.name,
       market: round.market,
-      result, // 'win' | 'lose' | 'pass'
+      result,
       pnl: Math.round(round.realizedPnl),
       pct,
       endBalance: Math.max(0, Math.round(round.cash)),
@@ -1004,9 +1068,7 @@
     }
     account.roundNo += 1;
 
-    if (account.balance < BUST_THRESHOLD) {
-      account.isBust = true;
-    }
+    if (account.balance < BUST_THRESHOLD) account.isBust = true;
   }
 
   function finishRound(reason, forceLose = false) {
@@ -1035,7 +1097,7 @@
     saveAll();
     updateUI();
     drawChart();
-    showToast(`공개: ${round.name} (${round.code}) · ${currentBar()[0]} — 이후 흐름을 보거나 다음 종목을 누르세요.`);
+    showToast(`공개: ${round.name} (${round.code}) · ${currentBar()[0]}`);
   }
 
   function stepOneBar() {
@@ -1051,9 +1113,7 @@
     inspectIdx = round.currentIdx;
 
     if (round.status !== 'playing') {
-      saveAll();
-      updateUI();
-      drawChart();
+      saveAll(); updateUI(); drawChart();
       return false;
     }
 
@@ -1127,9 +1187,7 @@
       }
     }
 
-    saveAll();
-    updateUI();
-    drawChart();
+    saveAll(); updateUI(); drawChart();
     return eventOccurred;
   }
 
@@ -1182,22 +1240,15 @@
   function updateDrawGuide() {
     const guide = document.getElementById('drawGuide');
     const txt = document.getElementById('drawGuideText');
-    if (activeTool === 'none') {
-      guide.style.display = 'none';
-      return;
-    }
+    if (activeTool === 'none') { guide.style.display = 'none'; return; }
     const names = {
       hline: '수평선', measure: '등락직선', rect: '네모',
       div5: '5등분(선5개)', fib: '피보나치', divN: `${uiPrefs.divN}등분선`
     };
     guide.style.display = 'flex';
-    if (activeTool === 'hline') {
-      txt.textContent = `${names.hline}: 가격 위치를 탭`;
-    } else if (!pendingPt) {
-      txt.textContent = `${names[activeTool]}: 1번째 지점 탭`;
-    } else {
-      txt.textContent = `${names[activeTool]}: 2번째 지점 탭`;
-    }
+    if (activeTool === 'hline') txt.textContent = `${names.hline}: 가격 위치를 탭`;
+    else if (!pendingPt) txt.textContent = `${names[activeTool]}: 1번째 지점 탭`;
+    else txt.textContent = `${names[activeTool]}: 2번째 지점 탭`;
   }
 
   function updateUI() {
@@ -1206,7 +1257,6 @@
     const curPrice = bar[4];
     const isPlaying = round.status === 'playing';
 
-    // Header
     const badge = document.getElementById('modeBadge');
     const title = document.getElementById('stockTitle');
     if (account.isBust && !isPlaying) {
@@ -1223,17 +1273,15 @@
       title.textContent = `${round.name} (${round.code}) · ${bar[0]}`;
     }
 
-    // Status bar
-    document.getElementById('lblCash').textContent = `가용 현금 (초기 ${fmtShortWon(account.initialSeed)})`;
-    document.getElementById('statCash').textContent = fmtWon(round.cash);
+    document.getElementById('statCash').textContent = fmtShortWon(round.cash);
 
     const posVal = round.qty * curPrice;
     if (round.qty > 0) {
-      document.getElementById('statPos').textContent = `${fmtNum(round.qty)}주 / ${fmtNum(round.avgPrice)}`;
+      document.getElementById('statPos').textContent = `${fmtNum(round.qty)}주/${fmtNum(round.avgPrice)}`;
       const unreal = (curPrice - round.avgPrice) * round.qty;
       const unrealPct = ((curPrice - round.avgPrice) / round.avgPrice) * 100;
       const el = document.getElementById('statUnreal');
-      el.textContent = `${unreal >= 0 ? '+' : ''}${fmtShortWon(unreal)} (${unrealPct >= 0 ? '+' : ''}${unrealPct.toFixed(1)}%)`;
+      el.textContent = `${unreal >= 0 ? '+' : ''}${fmtShortWon(unreal)}(${unrealPct >= 0 ? '+' : ''}${unrealPct.toFixed(1)}%)`;
       el.className = 'stat-val ' + (unreal > 0 ? 'pos-up' : unreal < 0 ? 'pos-down' : '');
     } else {
       document.getElementById('statPos').textContent = '미보유';
@@ -1245,7 +1293,7 @@
     const totalEquity = round.cash + posVal;
     const eqPct = account.initialSeed > 0 ? ((totalEquity - account.initialSeed) / account.initialSeed) * 100 : 0;
     const eqEl = document.getElementById('statEquity');
-    eqEl.textContent = `${fmtShortWon(totalEquity)} (${eqPct >= 0 ? '+' : ''}${eqPct.toFixed(1)}%)`;
+    eqEl.textContent = `${fmtShortWon(totalEquity)}(${eqPct >= 0 ? '+' : ''}${eqPct.toFixed(1)}%)`;
     eqEl.className = 'stat-val ' + (eqPct > 0 ? 'pos-up' : eqPct < 0 ? 'pos-down' : '');
 
     // Pending orders strip
@@ -1271,7 +1319,6 @@
       strip.appendChild(chip);
     });
 
-    // Buttons
     document.getElementById('btnManualBuy').disabled = !isPlaying || round.cash < curPrice;
     document.getElementById('btnManualSell').disabled = !isPlaying || round.qty <= 0;
     document.getElementById('btnPendingOrder').disabled = !isPlaying;
@@ -1286,7 +1333,7 @@
       revBtn.className = 'btn btn-pass';
       revBtn.disabled = true;
     } else {
-      revBtn.textContent = account.isBust ? '새 게임' : '다음 종목 ▶';
+      revBtn.textContent = account.isBust ? '새 게임' : '다음종목▶';
       revBtn.className = 'btn btn-next';
       revBtn.disabled = false;
     }
@@ -1296,7 +1343,7 @@
       slBtn.textContent = '손절선';
       slBtn.disabled = round.qty <= 0;
     } else {
-      slBtn.textContent = round.status === 'passed' ? '다음 종목' : '결과표';
+      slBtn.textContent = round.status === 'passed' ? '다음종목' : '결과표';
       slBtn.disabled = false;
     }
 
@@ -1305,6 +1352,7 @@
 
     updateInspectBar();
     renderSidePanel();
+    requestAnimationFrame(resizeCanvas);
   }
 
   function renderSidePanel() {
@@ -1313,7 +1361,7 @@
     const liveSessPct = account.initialSeed > 0 ? (liveSessPnl / account.initialSeed) * 100 : 0;
 
     const spEl = document.getElementById('sideSessPnl');
-    spEl.textContent = `${liveSessPnl >= 0 ? '+' : ''}${fmtShortWon(liveSessPnl)} (${liveSessPct >= 0 ? '+' : ''}${liveSessPct.toFixed(1)}%)`;
+    spEl.textContent = `${liveSessPnl >= 0 ? '+' : ''}${fmtShortWon(liveSessPnl)}(${liveSessPct >= 0 ? '+' : ''}${liveSessPct.toFixed(1)}%)`;
     spEl.className = liveSessPnl > 0 ? 'pos-up' : liveSessPnl < 0 ? 'pos-down' : '';
 
     const rpEl = document.getElementById('sideRoundPnl');
@@ -1326,10 +1374,9 @@
     const listEl = document.getElementById('sideList');
     let html = '';
 
-    // 1. Live trades in current round (newest first)
     if (round.trades.length > 0) {
       const curLabel = round.status === 'playing' ? `R${round.roundNo} 진행 중` : `R${round.roundNo} ${round.name}`;
-      html += `<div style="font-size:10px; color:var(--accent); font-weight:700; padding:2px 2px 0;">${curLabel}</div>`;
+      html += `<div style="font-size:10px; color:var(--accent); font-weight:700; padding:1px 2px 0;">${curLabel}</div>`;
       [...round.trades].reverse().forEach(t => {
         const isBuy = t.type === 'BUY';
         const timeLbl = round.status === 'playing' ? `D+${t.relDay}` : t.date.slice(2);
@@ -1345,11 +1392,9 @@
       });
     }
 
-    // 2. Previous rounds in this continuous session (when tab === 'session')
     if (uiPrefs.sideTab === 'session' && account.sessionRounds.length > 0) {
-      html += `<div style="font-size:10px; color:var(--muted); font-weight:700; padding:6px 2px 0;">이번 판 이전 기록</div>`;
+      html += `<div style="font-size:10px; color:var(--muted); font-weight:700; padding:4px 2px 0;">이번 판 이전 기록</div>`;
       account.sessionRounds.forEach(r => {
-        // Avoid duplicating current finished round if already shown above
         const cls = r.result === 'win' ? 'round-win' : r.result === 'lose' ? 'round-lose' : 'round-pass';
         const tag = r.result === 'win' ? '승' : r.result === 'lose' ? '패' : '공개';
         const pnlTxt = r.result === 'pass'
@@ -1357,17 +1402,14 @@
           : `<span class="${r.pnl >= 0 ? 'pos-up' : 'pos-down'}">${r.pnl >= 0 ? '+' : ''}${fmtShortWon(r.pnl)} (${r.pct >= 0 ? '+' : ''}${r.pct}%)</span>`;
         html += `
           <div class="trade-card ${cls}">
-            <div class="tc-top">
-              <span>R${r.roundNo} ${r.name} [${tag}]</span>
-            </div>
-            <div class="tc-sub">${pnlTxt}</div>
-            <div class="tc-sub">${r.period} · 체결 ${r.trades.length}회</div>
+            <div class="tc-top"><span>R${r.roundNo} ${r.name} [${tag}]</span></div>
+            <div class="tc-sub">${pnlTxt} · 체결 ${r.trades.length}회</div>
           </div>`;
       });
     }
 
     if (!html) {
-      html = '<div style="font-size:11px; color:var(--muted); padding:8px 4px; line-height:1.5;">매매를 시작하면 현재 판의 체결 내역과 누적 손익이 이곳에 실시간 표시됩니다.</div>';
+      html = '<div style="font-size:10.5px; color:var(--muted); padding:4px; line-height:1.4;">매매 시 현재 판 체결 내역과 누적 손익이 표시됩니다.</div>';
     }
     listEl.innerHTML = html;
   }
@@ -1384,9 +1426,9 @@
 
     document.getElementById('inspectBar').innerHTML =
       `<b>${labelDate}</b> ` +
-      `시 <b>${fmtNum(b[1])}</b> 고 <b>${fmtNum(b[2])}</b> 저 <b>${fmtNum(b[3])}</b> ` +
-      `종 <b class="${chgCls}">${fmtNum(b[4])} (${chgPct >= 0 ? '+' : ''}${chgPct.toFixed(1)}%)</b> ` +
-      `량 <b>${fmtNum(b[5])}</b> 대금 <b style="color:#f59e0b">${fmtTV(b[6])}</b>`;
+      `시<b>${fmtNum(b[1])}</b> 고<b>${fmtNum(b[2])}</b> 저<b>${fmtNum(b[3])}</b> ` +
+      `종<b class="${chgCls}">${fmtNum(b[4])}(${chgPct >= 0 ? '+' : ''}${chgPct.toFixed(1)}%)</b> ` +
+      `량<b>${fmtNum(b[5])}</b> 대금<b style="color:#f59e0b">${fmtTV(b[6])}</b>`;
   }
 
   function showResultModal() {
@@ -1427,8 +1469,12 @@
   function resizeCanvas() {
     const dpr = window.devicePixelRatio || 1;
     const rect = chartWrap.getBoundingClientRect();
-    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    const cw = Math.max(1, Math.floor(rect.width * dpr));
+    const ch = Math.max(1, Math.floor(rect.height * dpr));
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     drawChart();
   }
@@ -1438,14 +1484,18 @@
     const dpr = window.devicePixelRatio || 1;
     const W = canvas.width / dpr;
     const H = canvas.height / dpr;
+    if (W < 30 || H < 40) return;
     ctx.clearRect(0, 0, W, H);
 
-    const rightAxisW = 56;
-    const plotW = Math.max(50, W - rightAxisW);
-    const padTop = 10;
-    const subH = Math.max(44, Math.floor(H * 0.21));
-    const gapH = 12;
-    const mainH = Math.max(90, H - padTop - subH - gapH - 18);
+    const rightAxisW = W < 440 ? 48 : 56;
+    const plotW = Math.max(40, W - rightAxisW);
+    const compactH = H < 210;
+    const padTop = compactH ? 6 : 10;
+    const xAxisH = 15;
+    const gapH = compactH ? 6 : 12;
+    const availH = Math.max(50, H - padTop - gapH - xAxisH);
+    const subH = Math.max(24, Math.floor(availH * 0.22));
+    const mainH = Math.max(26, availH - subH);
     const subTop = padTop + mainH + gapH;
 
     const maxEnd = round.currentIdx + Math.max(3, Math.floor(viewCount * 0.15));
@@ -1490,23 +1540,24 @@
     const bodyW = Math.max(1.5, Math.min(13, stepX * 0.68));
 
     // Horizontal grid & price axis
+    const gridRows = compactH ? 3 : 5;
     ctx.strokeStyle = '#1e293b';
     ctx.lineWidth = 1;
     ctx.fillStyle = '#94a3b8';
-    ctx.font = '10px sans-serif';
+    ctx.font = '9.5px sans-serif';
     ctx.textAlign = 'left';
-    for (let g = 0; g <= 5; g++) {
-      const y = padTop + (mainH / 5) * g;
-      const pVal = pMax - ((pMax - pMin) / 5) * g;
+    for (let g = 0; g <= gridRows; g++) {
+      const y = padTop + (mainH / gridRows) * g;
+      const pVal = pMax - ((pMax - pMin) / gridRows) * g;
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(plotW, y); ctx.stroke();
-      ctx.fillText(fmtNum(pVal), plotW + 4, y + 3);
+      ctx.fillText(fmtNum(pVal), plotW + 3, y + 3);
     }
 
     // Sub-chart divider
     ctx.strokeStyle = '#253352';
     ctx.beginPath(); ctx.moveTo(0, subTop - 2); ctx.lineTo(W, subTop - 2); ctx.stroke();
     ctx.fillStyle = '#64748b';
-    ctx.fillText(uiPrefs.subMode === 'tv' ? fmtTV(subMax) : fmtNum(subMax), plotW + 4, subTop + 10);
+    ctx.fillText(uiPrefs.subMode === 'tv' ? fmtTV(subMax) : fmtNum(subMax), plotW + 3, subTop + 9);
 
     // Blind Start marker
     if (round.startIdx >= firstVis && round.startIdx <= lastVis) {
@@ -1516,8 +1567,8 @@
       ctx.setLineDash([4, 4]);
       ctx.beginPath(); ctx.moveTo(sx, padTop); ctx.lineTo(sx, subTop + subH); ctx.stroke();
       ctx.fillStyle = '#f59e0b';
-      ctx.font = 'bold 10px sans-serif';
-      ctx.fillText('시작', sx + 3, padTop + 12);
+      ctx.font = 'bold 9.5px sans-serif';
+      ctx.fillText('시작', sx + 3, padTop + 10);
       ctx.restore();
     }
 
@@ -1526,7 +1577,7 @@
       const b = candles[i];
       const x = xOf(i);
       const sv = uiPrefs.subMode === 'tv' ? b[6] : b[5];
-      const bh = (sv / subMax) * (subH - 4);
+      const bh = (sv / subMax) * Math.max(4, subH - 3);
       ctx.fillStyle = b[4] >= b[1] ? 'rgba(239, 68, 68, 0.55)' : 'rgba(59, 130, 246, 0.55)';
       ctx.fillRect(x - bodyW / 2, subTop + subH - bh, bodyW, bh);
     }
@@ -1549,7 +1600,7 @@
       if (!cfg.on) continue;
       const arr = maCache[cfg.p];
       ctx.strokeStyle = cfg.color;
-      ctx.lineWidth = 1.25;
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
       let started = false;
       for (let i = firstVis; i <= lastVis; i++) {
@@ -1562,7 +1613,7 @@
       ctx.stroke();
     }
 
-    // User Drawings (clipped to main plot)
+    // User Drawings
     ctx.save();
     ctx.beginPath();
     ctx.rect(0, padTop, plotW, mainH);
@@ -1577,13 +1628,12 @@
         ctx.fillStyle = '#38bdf8';
         ctx.fillRect(plotW + 1, y - 7, rightAxisW - 2, 14);
         ctx.fillStyle = '#0b1120';
-        ctx.font = 'bold 9px sans-serif';
+        ctx.font = 'bold 8.5px sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText(fmtNum(d.p1), plotW + 3, y + 3);
+        ctx.fillText(fmtNum(d.p1), plotW + 2, y + 3);
       }
     });
 
-    // Price lines (Avg, Auto SL, Pending Orders)
     function drawPriceLine(price, color, label) {
       if (price < pMin || price > pMax) return;
       const y = yOf(price);
@@ -1594,11 +1644,11 @@
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(plotW, y); ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = color;
-      ctx.fillRect(plotW + 1, y - 8, rightAxisW - 2, 16);
+      ctx.fillRect(plotW + 1, y - 7, rightAxisW - 2, 14);
       ctx.fillStyle = '#0b1120';
-      ctx.font = 'bold 9px sans-serif';
+      ctx.font = 'bold 8.5px sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText(label, plotW + 4, y + 3);
+      ctx.fillText(label, plotW + 3, y + 3);
       ctx.restore();
     }
 
@@ -1619,27 +1669,27 @@
       const x = xOf(tr.idx);
       const b = candles[tr.idx];
       ctx.save();
-      ctx.font = 'bold 11px sans-serif';
+      ctx.font = 'bold 10.5px sans-serif';
       ctx.textAlign = 'center';
       if (tr.type === 'BUY') {
         ctx.fillStyle = '#facc15';
-        ctx.fillText('▲', x, Math.min(padTop + mainH - 2, yOf(b[3]) + 13));
+        ctx.fillText('▲', x, Math.min(padTop + mainH - 2, yOf(b[3]) + 12));
       } else {
         ctx.fillStyle = '#38bdf8';
-        ctx.fillText('▼', x, Math.max(padTop + 12, yOf(b[2]) - 5));
+        ctx.fillText('▼', x, Math.max(padTop + 11, yOf(b[2]) - 4));
       }
       ctx.restore();
     });
 
     // Current Close Tag
     const curClose = candles[round.currentIdx][4];
-    const curY = Math.max(padTop + 8, Math.min(padTop + mainH - 8, yOf(curClose)));
+    const curY = Math.max(padTop + 7, Math.min(padTop + mainH - 7, yOf(curClose)));
     ctx.fillStyle = '#f59e0b';
-    ctx.fillRect(plotW + 1, curY - 8, rightAxisW - 2, 16);
+    ctx.fillRect(plotW + 1, curY - 7, rightAxisW - 2, 14);
     ctx.fillStyle = '#0b1120';
-    ctx.font = 'bold 9.5px sans-serif';
+    ctx.font = 'bold 9px sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText(fmtNum(curClose), plotW + 3, curY + 3);
+    ctx.fillText(fmtNum(curClose), plotW + 2, curY + 3);
 
     // Crosshair
     if (inspectIdx !== null && inspectIdx >= firstVis && inspectIdx <= lastVis) {
@@ -1655,7 +1705,7 @@
     ctx.strokeStyle = '#253352';
     ctx.beginPath(); ctx.moveTo(plotW, 0); ctx.lineTo(plotW, H); ctx.stroke();
     ctx.fillStyle = '#64748b';
-    ctx.font = '10px sans-serif';
+    ctx.font = '9.5px sans-serif';
     ctx.textAlign = 'center';
     const labelStep = Math.max(5, Math.floor(viewCount / 4));
     for (let i = firstVis; i <= lastVis; i += labelStep) {
@@ -1663,7 +1713,7 @@
       if (x < 22 || x > plotW - 22) continue;
       const rel = i - round.startIdx;
       const txt = round.status === 'playing' ? `D${rel >= 0 ? '+' + rel : rel}` : candles[i][0].slice(2);
-      ctx.fillText(txt, x, H - 4);
+      ctx.fillText(txt, x, H - 3);
     }
   }
 
@@ -1686,22 +1736,19 @@
         ctx.lineWidth = 1.8;
         ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
 
-        // Endpoints
         ctx.fillStyle = col;
         ctx.beginPath(); ctx.arc(x1, y1, 3, 0, Math.PI * 2); ctx.fill();
         ctx.beginPath(); ctx.arc(x2, y2, 3, 0, Math.PI * 2); ctx.fill();
 
-        // Label badge
-        const mx = (x1 + x2) / 2;
-        const my = (y1 + y2) / 2;
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
         const txt = `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}% (${bars}봉)`;
-        ctx.font = 'bold 10.5px sans-serif';
+        ctx.font = 'bold 10px sans-serif';
         const tw = ctx.measureText(txt).width + 10;
         ctx.fillStyle = 'rgba(11, 17, 32, 0.9)';
-        ctx.fillRect(mx - tw / 2, my - 10, tw, 18);
+        ctx.fillRect(mx - tw / 2, my - 9, tw, 17);
         ctx.strokeStyle = col;
         ctx.lineWidth = 1;
-        ctx.strokeRect(mx - tw / 2, my - 10, tw, 18);
+        ctx.strokeRect(mx - tw / 2, my - 9, tw, 17);
         ctx.fillStyle = col;
         ctx.textAlign = 'center';
         ctx.fillText(txt, mx, my + 3);
@@ -1721,26 +1768,20 @@
         ctx.fillStyle = '#fde68a';
         ctx.font = 'bold 9.5px sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText(`박스 ${fmtNum(lo)}~${fmtNum(hi)} (${spanPct.toFixed(1)}%)`, rx + 4, ry + 12);
+        ctx.fillText(`박스 ${fmtNum(lo)}~${fmtNum(hi)} (${spanPct.toFixed(1)}%)`, rx + 4, ry + 11);
       } else if (d.type === 'div5' || d.type === 'fib' || d.type === 'divN') {
         const xStart = Math.max(0, xOf(Math.min(d.idx1, d.idx2)));
         const xEnd = plotW;
-        let ratios = [];
-        let lineColor = '#a78bfa';
+        let ratios = [], lineColor = '#a78bfa';
 
-        if (d.type === 'div5') {
-          ratios = DIV5_RATIOS; // 선 5개 · 4구간
-          lineColor = '#34d399';
-        } else if (d.type === 'fib') {
-          ratios = FIB_RATIOS;
-          lineColor = '#f59e0b';
-        } else {
+        if (d.type === 'div5') { ratios = DIV5_RATIOS; lineColor = '#34d399'; }
+        else if (d.type === 'fib') { ratios = FIB_RATIOS; lineColor = '#f59e0b'; }
+        else {
           const n = Math.max(2, d.n || 6);
           for (let k = 0; k <= n; k++) ratios.push(k / n);
           lineColor = '#c084fc';
         }
 
-        // Subtle shaded zone between outer boundaries
         const yTop = Math.min(yOf(d.p1), yOf(d.p2));
         const yBot = Math.max(yOf(d.p1), yOf(d.p2));
         ctx.fillStyle = d.type === 'fib'
@@ -1748,14 +1789,9 @@
           : d.type === 'div5' ? 'rgba(52, 211, 153, 0.06)' : 'rgba(192, 132, 252, 0.06)';
         ctx.fillRect(xStart, yTop, xEnd - xStart, yBot - yTop);
 
-        // Ratios measured from p2 back toward p1 (standard retracement; div5/divN from hi to lo)
-        const hi = Math.max(d.p1, d.p2);
-        const lo = Math.min(d.p1, d.p2);
-
+        const hi = Math.max(d.p1, d.p2), lo = Math.min(d.p1, d.p2);
         ratios.forEach((r, idx) => {
-          const price = d.type === 'fib'
-            ? d.p2 - (d.p2 - d.p1) * r
-            : hi - (hi - lo) * r;
+          const price = d.type === 'fib' ? d.p2 - (d.p2 - d.p1) * r : hi - (hi - lo) * r;
           const y = yOf(price);
           ctx.strokeStyle = lineColor;
           ctx.lineWidth = (r === 0 || r === 0.5 || r === 1) ? 1.4 : 1;
@@ -1769,14 +1805,13 @@
           else lbl = `${idx}/${d.n} (${(r * 100).toFixed(0)}%) ${fmtNum(price)}`;
 
           ctx.fillStyle = lineColor;
-          ctx.font = 'bold 9.5px sans-serif';
+          ctx.font = 'bold 9px sans-serif';
           ctx.textAlign = 'left';
           ctx.fillText(lbl, xStart + 4, y - 3);
         });
       }
     }
 
-    // Pending first point marker
     if (pendingPt) {
       const px = xOf(pendingPt.idx), py = yOf(pendingPt.price);
       ctx.fillStyle = '#facc15';
@@ -1833,7 +1868,6 @@
       return;
     }
 
-    // 2-point tools
     if (!pendingPt) {
       pendingPt = pt;
       updateDrawGuide();
@@ -1961,9 +1995,7 @@
         btn.onclick = () => {
           const id = Number(btn.dataset.delDraw);
           round.drawings = round.drawings.filter(x => x.id !== id);
-          saveAll();
-          renderDrawListModal();
-          drawChart();
+          saveAll(); renderDrawListModal(); drawChart();
         };
       });
     }
@@ -2029,22 +2061,32 @@
         btn.onclick = () => {
           const id = Number(btn.dataset.delHist);
           allHistory = allHistory.filter(x => x.id !== id);
-          saveAll();
-          renderStatsModal();
+          saveAll(); renderStatsModal();
         };
       });
     }
     openModal('statsModal');
   }
 
-  // ---------- Bind All UI Events ----------
+  // ---------- Bind UI Events ----------
   function bindUI() {
-    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('resize', syncViewportHeight);
+    window.addEventListener('orientationchange', () => setTimeout(syncViewportHeight, 150));
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', syncViewportHeight);
     bindCanvasGestures();
 
     document.querySelectorAll('[data-close]').forEach(btn => {
       btn.onclick = () => closeModal(btn.dataset.close);
     });
+
+    // Landscape drawing bar toggle
+    const drawBar = document.getElementById('drawToolbar');
+    const drawToggleBtn = document.getElementById('btnToggleDrawBar');
+    drawToggleBtn.onclick = () => {
+      const open = drawBar.classList.toggle('land-open');
+      drawToggleBtn.classList.toggle('active', open);
+      requestAnimationFrame(resizeCanvas);
+    };
 
     // Side panel toggles
     function toggleSidePanel(forceState = null) {
@@ -2058,9 +2100,7 @@
     document.querySelectorAll('.side-tab').forEach(btn => {
       btn.onclick = () => {
         uiPrefs.sideTab = btn.dataset.sidetab;
-        saveAll();
-        applySidePanelUI();
-        renderSidePanel();
+        saveAll(); applySidePanelUI(); renderSidePanel();
       };
     });
 
@@ -2070,13 +2110,11 @@
     });
     document.getElementById('divNCount').onchange = e => {
       uiPrefs.divN = Number(e.target.value) || 6;
-      saveAll();
-      setActiveTool('divN');
+      saveAll(); setActiveTool('divN');
     };
     document.getElementById('btnMagnet').onclick = () => {
       uiPrefs.magnet = !uiPrefs.magnet;
-      saveAll();
-      updateMagnetUI();
+      saveAll(); updateMagnetUI();
     };
     document.getElementById('btnCancelDraw').onclick = () => setActiveTool('none');
     document.getElementById('btnDrawUndo').onclick = () => {
@@ -2091,9 +2129,7 @@
     document.getElementById('btnClearAllDraws').onclick = () => {
       if (!round) return;
       round.drawings = [];
-      saveAll();
-      closeModal('drawListModal');
-      drawChart();
+      saveAll(); closeModal('drawListModal'); drawChart();
       showToast('현재 차트 작도를 모두 삭제했습니다.');
     };
 
@@ -2109,9 +2145,7 @@
     // Step bars
     document.getElementById('btnNextBar').onclick = () => stepOneBar();
     document.getElementById('btnSkip5').onclick = () => {
-      for (let i = 0; i < 5; i++) {
-        if (stepOneBar()) break;
-      }
+      for (let i = 0; i < 5; i++) { if (stepOneBar()) break; }
     };
     window.addEventListener('keydown', e => {
       if (document.querySelector('.modal-backdrop.open')) return;
@@ -2222,7 +2256,7 @@
       else startNewRandomRound();
     };
 
-    // New Game (Seed Reset)
+    // New Game
     document.getElementById('btnNewGame').onclick = () => openNewGameModal(false);
     document.querySelectorAll('#ngSeedPresets .pct-btn').forEach(b => {
       b.onclick = () => {
@@ -2256,7 +2290,7 @@
       showToast('규칙 설정이 저장되었습니다.');
     };
 
-    // All-Time Stats Modal
+    // Stats Modal
     document.getElementById('btnStats').onclick = () => renderStatsModal();
     document.querySelectorAll('#histFilters .pct-btn').forEach(b => {
       b.onclick = () => {
