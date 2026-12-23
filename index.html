@@ -128,17 +128,20 @@
     }
     .draw-guide {
       position: absolute; left: 8px; top: 8px;
-      background: rgba(15, 23, 42, 0.92); color: #fde68a;
+      background: rgba(15, 23, 42, 0.94); color: #fde68a;
       border: 1px solid var(--accent); border-radius: 8px;
       padding: 4px 8px; font-size: 11px; font-weight: 700;
-      display: none; align-items: center; gap: 6px; z-index: 10;
+      display: none; align-items: center; gap: 6px; z-index: 12;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
     }
+    .draw-guide.selected-bar { border-color: #38bdf8; color: #e0f2fe; }
     .draw-guide button {
       background: #334155; color: #fff; border: none; border-radius: 5px;
-      padding: 2px 6px; font-size: 10px; font-weight: 700; cursor: pointer;
+      padding: 3px 7px; font-size: 10.5px; font-weight: 700; cursor: pointer;
     }
+    .draw-guide button.del-btn { background: #dc2626; }
 
-    /* Side Panel: Current Session Trades & Realized PnL */
+    /* Side Panel */
     .side-panel {
       width: 245px; flex-shrink: 0; background: #0f172a;
       border-left: 1px solid var(--border);
@@ -212,7 +215,7 @@
     }
     .ctrl-row { display: grid; gap: 5px; }
     .ctrl-row.trade-row { grid-template-columns: repeat(4, 1fr); }
-    .ctrl-row.nav-row { grid-template-columns: 0.9fr 1fr 1.6fr; }
+    .ctrl-row.nav-row { grid-template-columns: 1fr 2.25fr; }
     .btn {
       border: none; border-radius: 9px; padding: 9px 5px;
       font-size: 12.5px; font-weight: 700; color: #fff; cursor: pointer;
@@ -226,14 +229,35 @@
     .btn-pending { background: #334155; border: 1px solid #475569; }
     .btn-pass { background: #1e293b; border: 1px solid #475569; color: #cbd5e1; }
     .btn-next { background: #f59e0b; color: #0b1120; font-size: 13.5px; }
-    .btn-skip { background: #475569; }
     .btn-danger { background: #991b1b; }
 
-    /* ===== Responsive: Phone Portrait (Chart full-width, trade panel stacked below) ===== */
+    /* Unified Stepper Capsule (+1 bar | +5 bars) */
+    .step-capsule {
+      display: grid; grid-template-columns: 1.45fr 1fr;
+      border-radius: 9px; overflow: hidden;
+      border: 1px solid #d97706; background: #f59e0b;
+    }
+    .step-capsule.review {
+      border-color: #0284c7; background: #0284c7;
+    }
+    .step-btn {
+      border: none; padding: 9px 4px; font-size: 13px; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px;
+      white-space: nowrap; color: #0b1120; background: #f59e0b;
+    }
+    .step-btn.step5 {
+      background: #d97706; color: #fffbeb; border-left: 1px solid rgba(11,17,32,0.28);
+      font-size: 12.5px;
+    }
+    .step-capsule.review .step-btn { background: #38bdf8; color: #082f49; }
+    .step-capsule.review .step-btn.step5 { background: #0284c7; color: #f0f9ff; border-left-color: rgba(255,255,255,0.25); }
+    .step-btn:active { filter: brightness(0.9); }
+
+    /* ===== Responsive: Phone Portrait ===== */
     @media (max-width: 680px) and (min-height: 521px) {
       .workspace { flex-direction: column; }
       .side-panel {
-        width: 100%; height: 145px;
+        width: 100%; height: 142px;
         border-left: none; border-top: 1px solid var(--border);
       }
       .side-head { padding: 4px 8px; font-size: 10.5px; }
@@ -255,7 +279,7 @@
       .icon-btn { padding: 4px 6px; font-size: 10.5px; }
     }
 
-    /* ===== Responsive: Phone Landscape (Ultra-compact chrome + single-row bottom controls) ===== */
+    /* ===== Responsive: Phone Landscape ===== */
     @media (max-height: 520px) {
       .header { padding: 3px 8px; }
       .badge { padding: 2px 5px; font-size: 9.5px; }
@@ -292,16 +316,17 @@
       .orders-strip { padding: 2px 6px; min-height: 22px; }
       .order-chip { font-size: 9.5px; padding: 1px 6px; }
 
-      /* Single-row bottom dock so buttons NEVER clip */
       .controls {
         display: grid;
-        grid-template-columns: 1fr 1fr 1fr 1.15fr 0.85fr 0.95fr 1.45fr;
+        grid-template-columns: 0.9fr 0.9fr 1fr 1.15fr 1fr 2.25fr;
         gap: 4px;
         padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
       }
       .ctrl-row { display: contents; }
       .btn { padding: 6px 3px; font-size: 11px; border-radius: 7px; }
-      .btn-next { font-size: 11.5px; }
+      .step-capsule { border-radius: 7px; }
+      .step-btn { padding: 6px 3px; font-size: 11px; }
+      .step-btn.step5 { font-size: 10.5px; }
     }
 
     /* Modals */
@@ -338,7 +363,6 @@
     }
     .result-banner.win { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid #ef4444; }
     .result-banner.lose { background: rgba(59, 130, 246, 0.16); color: #60a5fa; border: 1px solid #3b82f6; }
-    .result-banner.pass { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid #64748b; }
     .kv-list { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
     .kv-row { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid rgba(37,51,82,0.6); padding-bottom: 5px; }
     .kv-row span:first-child { color: var(--muted); }
@@ -420,7 +444,7 @@
   <!-- Row 2 Toolbar: Touch Drawing Tools -->
   <div class="toolbar" id="drawToolbar">
     <div class="tool-group" id="drawTools">
-      <button class="mini-btn active" data-tool="none">이동</button>
+      <button class="mini-btn active" data-tool="none">이동·선택</button>
       <button class="mini-btn" data-tool="hline">수평선</button>
       <button class="mini-btn" data-tool="measure">등락직선</button>
       <button class="mini-btn" data-tool="rect">네모</button>
@@ -446,16 +470,26 @@
   </div>
 
   <!-- Candle Inspect HUD -->
-  <div class="inspect-bar" id="inspectBar">봉을 탭하면 시·고·저·종·거래대금을 확인할 수 있습니다.</div>
+  <div class="inspect-bar" id="inspectBar">봉을 탭하면 시·고·저·종·거래대금을, 작도를 탭하면 이동·크기조절·삭제를 할 수 있습니다.</div>
 
   <!-- Main Workspace: Chart + Side Panel -->
   <div class="workspace">
     <div class="chart-wrap" id="chartWrap">
       <canvas id="chartCanvas"></canvas>
+
+      <!-- Floating Bar 1: New Drawing Guide -->
       <div class="draw-guide" id="drawGuide">
         <span id="drawGuideText">지점을 탭하세요</span>
         <button id="btnCancelDraw">취소</button>
       </div>
+
+      <!-- Floating Bar 2: Selected Drawing Edit / Delete -->
+      <div class="draw-guide selected-bar" id="selectedBar">
+        <span id="selectedBarText">선택: 작도</span>
+        <button class="del-btn" id="btnDeleteSelected">삭제</button>
+        <button id="btnDeselectDraw">완료</button>
+      </div>
+
       <button class="latest-btn" id="btnLatest">최신봉 ⏭</button>
     </div>
 
@@ -499,9 +533,11 @@
       <button class="btn btn-pass" id="btnRevealOrNext">공개·패스</button>
     </div>
     <div class="ctrl-row nav-row">
-      <button class="btn btn-skip" id="btnSkip5">+5봉</button>
       <button class="btn btn-pending" id="btnQuickSL">손절선</button>
-      <button class="btn btn-next" id="btnNextBar">다음 봉 ▶</button>
+      <div class="step-capsule" id="stepCapsule">
+        <button class="step-btn" id="btnStep1">다음 1봉 ▶</button>
+        <button class="step-btn step5" id="btnStep5">+5봉 ▶▶</button>
+      </div>
     </div>
   </div>
 </div>
@@ -589,7 +625,7 @@
       <button class="close-x" data-close="newGameModal">닫기</button>
     </div>
     <div id="bustBanner" class="result-banner lose" style="display:none">계좌 깡통 (파산)</div>
-    <div id="newGameInfo" style="font-size:12px; color:var(--muted); line-height:1.5;">
+    <div style="font-size:12px; color:var(--muted); line-height:1.5;">
       새 게임을 시작하면 현재 판의 잔고와 차트 옆 매매내역이 초기화되며, 설정한 시드머니로 연속 매매가 다시 시작됩니다. (전체 전적 기록은 유지됩니다.)
     </div>
     <div class="field">
@@ -624,6 +660,15 @@
     <div class="modal-head">
       <h3>훈련 규칙 설정</h3>
       <button class="close-x" data-close="settingsModal">닫기</button>
+    </div>
+    <div class="field">
+      <label>최소 잔여 미래 봉 수 (무작위 시작 시점 상한 — 다음 종목부터 적용)</label>
+      <select id="setMinFutureBars">
+        <option value="60">60봉 이상 (약 3개월)</option>
+        <option value="120">120봉 이상 (약 6개월 · 권장)</option>
+        <option value="200">200봉 이상 (약 10개월)</option>
+        <option value="250">250봉 이상 (약 1년)</option>
+      </select>
     </div>
     <div class="field">
       <label>종목당 자동 손절 최대 손실률 (%, 라운드 시작 잔고 기준, 0=미사용)</label>
@@ -715,6 +760,10 @@
   ];
   const FIB_RATIOS = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1];
   const DIV5_RATIOS = [0, 0.25, 0.5, 0.75, 1];
+  const TOOL_LABELS = {
+    hline: '수평선', measure: '등락직선', rect: '네모',
+    div5: '5등분선', fib: '피보나치', divN: 'N등분선'
+  };
 
   let manifest = null;
   let stockData = null;
@@ -722,6 +771,7 @@
 
   let settings = loadJSON(K_SETTINGS, {
     defaultSeed: 10000000,
+    minFutureBars: 120,
     maxLossPct: 7,
     maxLossAmt: 0,
     feePct: 0,
@@ -745,6 +795,7 @@
   let inspectIdx = null;
   let activeTool = 'none';
   let pendingPt = null;
+  let selectedDrawId = null;
   let lastLayout = null;
 
   const canvas = document.getElementById('chartCanvas');
@@ -788,7 +839,6 @@
     localStorage.setItem(K_UI, JSON.stringify(uiPrefs));
   }
 
-  // ---------- Viewport Height Sync (iOS/Android Address Bar & Rotation Fix) ----------
   function syncViewportHeight() {
     const h = window.visualViewport ? Math.round(window.visualViewport.height) : window.innerHeight;
     document.documentElement.style.setProperty('--app-h', h + 'px');
@@ -893,6 +943,7 @@
     stockData = data;
     computeMAs(stockData.candles);
     pendingPt = null;
+    selectedDrawId = null;
     setActiveTool('none');
 
     if (restoreRound && restoreRound.code === data.code) {
@@ -900,7 +951,8 @@
     } else {
       const total = data.candles.length;
       const minStart = Math.max(data.startIdx2018 ?? 60, 60);
-      const maxStart = Math.max(minStart, total - 60);
+      const minFuture = Math.max(30, Number(settings.minFutureBars) || 120);
+      const maxStart = Math.max(minStart, total - minFuture);
       const startIdx = minStart + Math.floor(Math.random() * Math.max(1, maxStart - minStart + 1));
 
       round = {
@@ -953,10 +1005,17 @@
       openModal('helpModal');
       return;
     }
-    const pool = manifest.stocks.filter(s => !account.recentCodes.includes(s.code));
-    const list = pool.length ? pool : manifest.stocks;
+    const minFuture = Math.max(30, Number(settings.minFutureBars) || 120);
+    // Prefer stocks that have enough bars after 2018 + minFutureBars
+    const eligible = manifest.stocks.filter(s => {
+      const minS = Math.max(s.startIdx2018 ?? 60, 60);
+      return (s.bars - minS) >= minFuture;
+    });
+    const basePool = eligible.length ? eligible : manifest.stocks;
+    const pool = basePool.filter(s => !account.recentCodes.includes(s.code));
+    const list = pool.length ? pool : basePool;
     const pick = list[Math.floor(Math.random() * list.length)];
-    account.recentCodes = [pick.code, ...account.recentCodes].slice(0, Math.min(25, Math.floor(manifest.stocks.length / 2)));
+    account.recentCodes = [pick.code, ...account.recentCodes].slice(0, Math.min(25, Math.floor(basePool.length / 2)));
     await loadStockByCode(pick.code, null);
     showToast(`#${account.roundNo} 새 블라인드 종목 시작 (잔고 ${fmtShortWon(account.balance)})`);
   }
@@ -1100,11 +1159,12 @@
     showToast(`공개: ${round.name} (${round.code}) · ${currentBar()[0]}`);
   }
 
+  // Returns true if multi-step loop should stop early (data end, order fill, or round end)
   function stepOneBar() {
-    if (!stockData || !round) return false;
+    if (!stockData || !round) return true;
     if (round.currentIdx >= stockData.candles.length - 1) {
       showToast('이 종목의 마지막 데이터에 도달했습니다.');
-      return false;
+      return true;
     }
 
     const wasAtRight = viewEnd >= round.currentIdx - 2;
@@ -1113,8 +1173,10 @@
     inspectIdx = round.currentIdx;
 
     if (round.status !== 'playing') {
+      const hitEnd = round.currentIdx >= stockData.candles.length - 1;
       saveAll(); updateUI(); drawChart();
-      return false;
+      if (hitEnd) showToast('이 종목의 마지막 데이터에 도달했습니다.');
+      return hitEnd;
     }
 
     const [, o, h, l, c] = currentBar();
@@ -1191,6 +1253,12 @@
     return eventOccurred;
   }
 
+  function stepBars(n) {
+    for (let i = 0; i < n; i++) {
+      if (stepOneBar()) break;
+    }
+  }
+
   // ---------- UI Rendering ----------
   function renderMAToggles() {
     const wrap = document.getElementById('maToggles');
@@ -1224,10 +1292,24 @@
   function setActiveTool(tool) {
     activeTool = tool;
     pendingPt = null;
+    if (tool !== 'none') selectedDrawId = null;
     document.querySelectorAll('#drawTools .mini-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.tool === tool);
     });
-    updateDrawGuide();
+    updateFloatingDrawBars();
+    drawChart();
+  }
+
+  function selectDrawing(id) {
+    selectedDrawId = id;
+    if (id !== null) {
+      activeTool = 'none';
+      pendingPt = null;
+      document.querySelectorAll('#drawTools .mini-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tool === 'none');
+      });
+    }
+    updateFloatingDrawBars();
     drawChart();
   }
 
@@ -1237,18 +1319,36 @@
     btn.textContent = uiPrefs.magnet ? '자석 ON' : '자석 OFF';
   }
 
-  function updateDrawGuide() {
+  function updateFloatingDrawBars() {
     const guide = document.getElementById('drawGuide');
-    const txt = document.getElementById('drawGuideText');
-    if (activeTool === 'none') { guide.style.display = 'none'; return; }
-    const names = {
-      hline: '수평선', measure: '등락직선', rect: '네모',
-      div5: '5등분(선5개)', fib: '피보나치', divN: `${uiPrefs.divN}등분선`
-    };
-    guide.style.display = 'flex';
-    if (activeTool === 'hline') txt.textContent = `${names.hline}: 가격 위치를 탭`;
-    else if (!pendingPt) txt.textContent = `${names[activeTool]}: 1번째 지점 탭`;
-    else txt.textContent = `${names[activeTool]}: 2번째 지점 탭`;
+    const guideTxt = document.getElementById('drawGuideText');
+    const selBar = document.getElementById('selectedBar');
+    const selTxt = document.getElementById('selectedBarText');
+
+    if (activeTool !== 'none') {
+      selBar.style.display = 'none';
+      guide.style.display = 'flex';
+      const label = activeTool === 'divN' ? `${uiPrefs.divN}등분선` : (TOOL_LABELS[activeTool] || activeTool);
+      if (activeTool === 'hline') guideTxt.textContent = `${label}: 가격 위치를 탭`;
+      else if (!pendingPt) guideTxt.textContent = `${label}: 1번째 지점 탭`;
+      else guideTxt.textContent = `${label}: 2번째 지점 탭`;
+      return;
+    }
+
+    guide.style.display = 'none';
+    const sel = getSelectedDrawing();
+    if (sel) {
+      const lbl = sel.type === 'divN' ? `${sel.n}등분선` : (TOOL_LABELS[sel.type] || sel.type);
+      selTxt.textContent = `선택: ${lbl} (드래그 이동·조절)`;
+      selBar.style.display = 'flex';
+    } else {
+      selBar.style.display = 'none';
+    }
+  }
+
+  function getSelectedDrawing() {
+    if (!round || !round.drawings || selectedDrawId === null) return null;
+    return round.drawings.find(d => d.id === selectedDrawId) || null;
   }
 
   function updateUI() {
@@ -1347,10 +1447,16 @@
       slBtn.disabled = false;
     }
 
-    document.getElementById('btnNextBar').textContent = isPlaying ? '다음 봉 ▶' : '이후 흐름 ▶';
+    // Unified +1 / +5 Stepper Capsule
+    const capsule = document.getElementById('stepCapsule');
+    capsule.classList.toggle('review', !isPlaying);
+    document.getElementById('btnStep1').textContent = isPlaying ? '다음 1봉 ▶' : '이후 1봉 ▶';
+    document.getElementById('btnStep5').textContent = '+5봉 ▶▶';
+
     document.getElementById('btnSubMode').textContent = uiPrefs.subMode === 'tv' ? '거래대금' : '거래량';
 
     updateInspectBar();
+    updateFloatingDrawBars();
     renderSidePanel();
     requestAnimationFrame(resizeCanvas);
   }
@@ -1465,7 +1571,113 @@
     openModal('newGameModal');
   }
 
-  // ---------- Canvas Rendering & Drawings ----------
+  // ---------- Geometry & Drawing Interaction Helpers ----------
+  function layoutX(idx) { return ((idx - lastLayout.startFloat) / lastLayout.viewCount) * lastLayout.plotW; }
+  function layoutY(price) { return lastLayout.padTop + (1 - (price - lastLayout.pMin) / (lastLayout.pMax - lastLayout.pMin)) * lastLayout.mainH; }
+
+  function distPointToSeg(px, py, x1, y1, x2, y2) {
+    const dx = x2 - x1, dy = y2 - y1;
+    const lenSq = dx * dx + dy * dy;
+    if (lenSq === 0) return Math.hypot(px - x1, py - y1);
+    let t = ((px - x1) * dx + (py - y1) * dy) / lenSq;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+  }
+
+  function getDrawHandles(d) {
+    if (!lastLayout) return [];
+    if (d.type === 'hline') {
+      return [{ key: 'h', x: lastLayout.plotW * 0.5, y: layoutY(d.p1) }];
+    }
+    if (d.type === 'rect') {
+      const x1 = layoutX(d.idx1), x2 = layoutX(d.idx2);
+      const y1 = layoutY(d.p1), y2 = layoutY(d.p2);
+      return [
+        { key: 'c1', x: x1, y: y1 },
+        { key: 'c2', x: x2, y: y1 },
+        { key: 'c3', x: x1, y: y2 },
+        { key: 'c4', x: x2, y: y2 },
+      ];
+    }
+    return [
+      { key: 'p1', x: layoutX(d.idx1), y: layoutY(d.p1) },
+      { key: 'p2', x: layoutX(d.idx2), y: layoutY(d.p2) },
+    ];
+  }
+
+  function getLevelRatios(d) {
+    if (d.type === 'div5') return DIV5_RATIOS;
+    if (d.type === 'fib') return FIB_RATIOS;
+    const n = Math.max(2, d.n || 6);
+    const arr = [];
+    for (let k = 0; k <= n; k++) arr.push(k / n);
+    return arr;
+  }
+
+  function hitTestDrawing(d, px, py, includeInterior = false) {
+    if (!lastLayout) return false;
+    if (d.type === 'hline') {
+      return px <= lastLayout.plotW && Math.abs(py - layoutY(d.p1)) <= 16;
+    }
+    if (d.type === 'measure') {
+      return distPointToSeg(px, py, layoutX(d.idx1), layoutY(d.p1), layoutX(d.idx2), layoutY(d.p2)) <= 16;
+    }
+    if (d.type === 'rect') {
+      const x1 = layoutX(d.idx1), x2 = layoutX(d.idx2);
+      const y1 = layoutY(d.p1), y2 = layoutY(d.p2);
+      const minX = Math.min(x1, x2), maxX = Math.max(x1, x2);
+      const minY = Math.min(y1, y2), maxY = Math.max(y1, y2);
+      if (includeInterior) {
+        return px >= minX - 12 && px <= maxX + 12 && py >= minY - 12 && py <= maxY + 12;
+      }
+      const nearTop = distPointToSeg(px, py, minX, minY, maxX, minY) <= 16;
+      const nearBot = distPointToSeg(px, py, minX, maxY, maxX, maxY) <= 16;
+      const nearL = distPointToSeg(px, py, minX, minY, minX, maxY) <= 16;
+      const nearR = distPointToSeg(px, py, maxX, minY, maxX, maxY) <= 16;
+      return nearTop || nearBot || nearL || nearR;
+    }
+    if (d.type === 'div5' || d.type === 'fib' || d.type === 'divN') {
+      const xStart = Math.max(0, layoutX(Math.min(d.idx1, d.idx2)));
+      if (px < xStart - 14 || px > lastLayout.plotW) return false;
+      const hi = Math.max(d.p1, d.p2), lo = Math.min(d.p1, d.p2);
+      const yTop = Math.min(layoutY(d.p1), layoutY(d.p2));
+      const yBot = Math.max(layoutY(d.p1), layoutY(d.p2));
+      if (includeInterior && py >= yTop - 12 && py <= yBot + 12) return true;
+      for (const r of getLevelRatios(d)) {
+        const price = d.type === 'fib' ? d.p2 - (d.p2 - d.p1) * r : hi - (hi - lo) * r;
+        if (Math.abs(py - layoutY(price)) <= 14) return true;
+      }
+      return distPointToSeg(px, py, layoutX(d.idx1), layoutY(d.p1), layoutX(d.idx2), layoutY(d.p2)) <= 16;
+    }
+    return false;
+  }
+
+  function findDrawingAtPoint(px, py) {
+    const list = round?.drawings || [];
+    for (let i = list.length - 1; i >= 0; i--) {
+      if (hitTestDrawing(list[i], px, py, false)) return list[i];
+    }
+    return null;
+  }
+
+  function applyHandleDrag(d, key, pt) {
+    if (d.type === 'hline') {
+      d.p1 = pt.price;
+      d.idx1 = pt.idx;
+      return;
+    }
+    if (d.type === 'rect') {
+      if (key === 'c1') { d.idx1 = pt.idx; d.p1 = pt.price; }
+      else if (key === 'c2') { d.idx2 = pt.idx; d.p1 = pt.price; }
+      else if (key === 'c3') { d.idx1 = pt.idx; d.p2 = pt.price; }
+      else if (key === 'c4') { d.idx2 = pt.idx; d.p2 = pt.price; }
+      return;
+    }
+    if (key === 'p1') { d.idx1 = pt.idx; d.p1 = pt.price; }
+    else if (key === 'p2') { d.idx2 = pt.idx; d.p2 = pt.price; }
+  }
+
+  // ---------- Canvas Rendering ----------
   function resizeCanvas() {
     const dpr = window.devicePixelRatio || 1;
     const rect = chartWrap.getBoundingClientRect();
@@ -1534,12 +1746,12 @@
 
     lastLayout = { W, H, plotW, padTop, mainH, pMin, pMax, startFloat, viewCount, rightAxisW };
 
-    const xOf = (idx) => ((idx - startFloat) / viewCount) * plotW;
-    const yOf = (price) => padTop + (1 - (price - pMin) / (pMax - pMin)) * mainH;
+    const xOf = layoutX;
+    const yOf = layoutY;
     const stepX = plotW / viewCount;
     const bodyW = Math.max(1.5, Math.min(13, stepX * 0.68));
 
-    // Horizontal grid & price axis
+    // Grid & Price Axis
     const gridRows = compactH ? 3 : 5;
     ctx.strokeStyle = '#1e293b';
     ctx.lineWidth = 1;
@@ -1625,7 +1837,7 @@
     (round.drawings || []).forEach(d => {
       if (d.type === 'hline' && d.p1 >= pMin && d.p1 <= pMax) {
         const y = yOf(d.p1);
-        ctx.fillStyle = '#38bdf8';
+        ctx.fillStyle = d.id === selectedDrawId ? '#facc15' : '#38bdf8';
         ctx.fillRect(plotW + 1, y - 7, rightAxisW - 2, 14);
         ctx.fillStyle = '#0b1120';
         ctx.font = 'bold 8.5px sans-serif';
@@ -1701,7 +1913,7 @@
       ctx.restore();
     }
 
-    // Border & Bottom X-axis
+    // Border & X-axis
     ctx.strokeStyle = '#253352';
     ctx.beginPath(); ctx.moveTo(plotW, 0); ctx.lineTo(plotW, H); ctx.stroke();
     ctx.fillStyle = '#64748b';
@@ -1720,20 +1932,21 @@
   function renderDrawings(xOf, yOf, plotW) {
     const drawings = round.drawings || [];
     for (const d of drawings) {
+      const isSel = d.id === selectedDrawId;
       if (d.type === 'hline') {
         const y = yOf(d.p1);
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = isSel ? '#facc15' : '#38bdf8';
+        ctx.lineWidth = isSel ? 2.2 : 1.5;
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(plotW, y); ctx.stroke();
       } else if (d.type === 'measure') {
         const x1 = xOf(d.idx1), y1 = yOf(d.p1);
         const x2 = xOf(d.idx2), y2 = yOf(d.p2);
         const pct = d.p1 > 0 ? ((d.p2 - d.p1) / d.p1) * 100 : 0;
         const bars = Math.abs(d.idx2 - d.idx1);
-        const col = pct >= 0 ? '#f87171' : '#60a5fa';
+        const col = isSel ? '#facc15' : (pct >= 0 ? '#f87171' : '#60a5fa');
 
         ctx.strokeStyle = col;
-        ctx.lineWidth = 1.8;
+        ctx.lineWidth = isSel ? 2.4 : 1.8;
         ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
 
         ctx.fillStyle = col;
@@ -1744,7 +1957,7 @@
         const txt = `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}% (${bars}봉)`;
         ctx.font = 'bold 10px sans-serif';
         const tw = ctx.measureText(txt).width + 10;
-        ctx.fillStyle = 'rgba(11, 17, 32, 0.9)';
+        ctx.fillStyle = 'rgba(11, 17, 32, 0.92)';
         ctx.fillRect(mx - tw / 2, my - 9, tw, 17);
         ctx.strokeStyle = col;
         ctx.lineWidth = 1;
@@ -1757,10 +1970,10 @@
         const x2 = xOf(d.idx2), y2 = yOf(d.p2);
         const rx = Math.min(x1, x2), ry = Math.min(y1, y2);
         const rw = Math.max(2, Math.abs(x2 - x1)), rh = Math.max(2, Math.abs(y2 - y1));
-        ctx.fillStyle = 'rgba(245, 158, 11, 0.14)';
+        ctx.fillStyle = isSel ? 'rgba(250, 204, 21, 0.2)' : 'rgba(245, 158, 11, 0.14)';
         ctx.fillRect(rx, ry, rw, rh);
-        ctx.strokeStyle = 'rgba(245, 158, 11, 0.85)';
-        ctx.lineWidth = 1.3;
+        ctx.strokeStyle = isSel ? '#facc15' : 'rgba(245, 158, 11, 0.85)';
+        ctx.lineWidth = isSel ? 2.1 : 1.3;
         ctx.strokeRect(rx, ry, rw, rh);
 
         const lo = Math.min(d.p1, d.p2), hi = Math.max(d.p1, d.p2);
@@ -1772,20 +1985,15 @@
       } else if (d.type === 'div5' || d.type === 'fib' || d.type === 'divN') {
         const xStart = Math.max(0, xOf(Math.min(d.idx1, d.idx2)));
         const xEnd = plotW;
-        let ratios = [], lineColor = '#a78bfa';
-
-        if (d.type === 'div5') { ratios = DIV5_RATIOS; lineColor = '#34d399'; }
-        else if (d.type === 'fib') { ratios = FIB_RATIOS; lineColor = '#f59e0b'; }
-        else {
-          const n = Math.max(2, d.n || 6);
-          for (let k = 0; k <= n; k++) ratios.push(k / n);
-          lineColor = '#c084fc';
-        }
+        const ratios = getLevelRatios(d);
+        let lineColor = d.type === 'div5' ? '#34d399' : d.type === 'fib' ? '#f59e0b' : '#c084fc';
+        if (isSel) lineColor = '#facc15';
 
         const yTop = Math.min(yOf(d.p1), yOf(d.p2));
         const yBot = Math.max(yOf(d.p1), yOf(d.p2));
-        ctx.fillStyle = d.type === 'fib'
-          ? 'rgba(245, 158, 11, 0.06)'
+        ctx.fillStyle = isSel
+          ? 'rgba(250, 204, 21, 0.11)'
+          : d.type === 'fib' ? 'rgba(245, 158, 11, 0.06)'
           : d.type === 'div5' ? 'rgba(52, 211, 153, 0.06)' : 'rgba(192, 132, 252, 0.06)';
         ctx.fillRect(xStart, yTop, xEnd - xStart, yBot - yTop);
 
@@ -1794,7 +2002,7 @@
           const price = d.type === 'fib' ? d.p2 - (d.p2 - d.p1) * r : hi - (hi - lo) * r;
           const y = yOf(price);
           ctx.strokeStyle = lineColor;
-          ctx.lineWidth = (r === 0 || r === 0.5 || r === 1) ? 1.4 : 1;
+          ctx.lineWidth = (r === 0 || r === 0.5 || r === 1) ? (isSel ? 1.8 : 1.4) : 1;
           ctx.setLineDash((r === 0 || r === 1) ? [] : [4, 3]);
           ctx.beginPath(); ctx.moveTo(xStart, y); ctx.lineTo(xEnd, y); ctx.stroke();
           ctx.setLineDash([]);
@@ -1809,32 +2017,60 @@
           ctx.textAlign = 'left';
           ctx.fillText(lbl, xStart + 4, y - 3);
         });
+
+        // Show diagonal anchor line when selected so handles are super clear
+        if (isSel) {
+          ctx.strokeStyle = 'rgba(250, 204, 21, 0.7)';
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.moveTo(xOf(d.idx1), yOf(d.p1)); ctx.lineTo(xOf(d.idx2), yOf(d.p2)); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      }
+
+      // Draw touch-friendly resize/move handles for selected item
+      if (isSel) {
+        const handles = getDrawHandles(d);
+        for (const h of handles) {
+          ctx.beginPath();
+          ctx.arc(h.x, h.y, 7, 0, Math.PI * 2);
+          ctx.fillStyle = '#facc15';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#0b1120';
+          ctx.stroke();
+        }
       }
     }
 
     if (pendingPt) {
       const px = xOf(pendingPt.idx), py = yOf(pendingPt.price);
       ctx.fillStyle = '#facc15';
-      ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#0b1120';
       ctx.lineWidth = 1.5;
       ctx.stroke();
     }
   }
 
-  // ---------- Pointer / Touch Gestures + Drawing Placement ----------
-  function pointFromClient(clientX, clientY) {
-    if (!lastLayout || !stockData || !round) return null;
+  // ---------- Pointer / Touch Gestures + Kiwoom-Style Edit ----------
+  function clientToCanvasXY(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
-    const rx = Math.max(0, Math.min(lastLayout.plotW, clientX - rect.left));
-    const ry = Math.max(lastLayout.padTop, Math.min(lastLayout.padTop + lastLayout.mainH, clientY - rect.top));
+    return { x: clientX - rect.left, y: clientY - rect.top };
+  }
+
+  function pointFromClient(clientX, clientY, allowMagnet = true) {
+    if (!lastLayout || !stockData || !round) return null;
+    const { x, y } = clientToCanvasXY(clientX, clientY);
+    const rx = Math.max(0, Math.min(lastLayout.plotW, x));
+    const ry = Math.max(lastLayout.padTop, Math.min(lastLayout.padTop + lastLayout.mainH, y));
 
     let idx = Math.round(lastLayout.startFloat + (rx / lastLayout.plotW) * lastLayout.viewCount);
     idx = Math.max(0, Math.min(round.currentIdx, idx));
 
     let price = lastLayout.pMax - ((ry - lastLayout.padTop) / lastLayout.mainH) * (lastLayout.pMax - lastLayout.pMin);
 
-    if (uiPrefs.magnet) {
+    if (allowMagnet && uiPrefs.magnet) {
       const b = stockData.candles[idx];
       const candidates = [b[1], b[2], b[3], b[4]];
       let best = candidates[0], bestDist = Infinity;
@@ -1850,27 +2086,35 @@
   }
 
   function handleChartTap(clientX, clientY) {
-    const pt = pointFromClient(clientX, clientY);
+    const pt = pointFromClient(clientX, clientY, true);
     if (!pt) return;
 
     if (activeTool === 'none') {
-      inspectIdx = pt.idx;
-      updateInspectBar();
-      drawChart();
+      const { x, y } = clientToCanvasXY(clientX, clientY);
+      const hit = findDrawingAtPoint(x, y);
+      if (hit) {
+        selectDrawing(hit.id);
+      } else {
+        if (selectedDrawId !== null) selectDrawing(null);
+        inspectIdx = pt.idx;
+        updateInspectBar();
+        drawChart();
+      }
       return;
     }
 
     if (activeTool === 'hline') {
-      round.drawings.push({ id: Date.now(), type: 'hline', idx1: pt.idx, p1: pt.price });
+      const item = { id: Date.now(), type: 'hline', idx1: pt.idx, p1: pt.price };
+      round.drawings.push(item);
       saveAll();
-      setActiveTool('none');
-      showToast(`수평선 추가: ${fmtNum(pt.price)}원`);
+      selectDrawing(item.id);
+      showToast(`수평선 추가 (${fmtNum(pt.price)}원) — 드래그로 위치 조절 가능`);
       return;
     }
 
     if (!pendingPt) {
       pendingPt = pt;
-      updateDrawGuide();
+      updateFloatingDrawBars();
       drawChart();
     } else {
       const item = {
@@ -1885,25 +2129,115 @@
       round.drawings.push(item);
       pendingPt = null;
       saveAll();
-      setActiveTool('none');
-      showToast('작도가 추가되었습니다.');
+      selectDrawing(item.id);
+      showToast('작도 추가 — 핸들로 크기 조절, 본체 드래그로 이동');
     }
   }
 
   function bindCanvasGestures() {
-    let dragging = false, moved = false;
+    // dragMode: 'none' | 'pan' | 'handle' | 'move-draw'
+    let dragMode = 'none';
+    let moved = false;
     let startX = 0, startY = 0, startViewEnd = 0;
+    let activeHandleKey = null;
+    let moveOrig = null;
     let pinchDist = 0, pinchStartCount = 0;
+
+    function beginDrag(clientX, clientY) {
+      moved = false;
+      startX = clientX;
+      startY = clientY;
+      startViewEnd = viewEnd;
+      activeHandleKey = null;
+      moveOrig = null;
+
+      if (activeTool === 'none' && selectedDrawId !== null && lastLayout) {
+        const sel = getSelectedDrawing();
+        if (sel) {
+          const { x, y } = clientToCanvasXY(clientX, clientY);
+          // 1. Check resize handles first (generous 24px touch radius)
+          const handles = getDrawHandles(sel);
+          let bestH = null, bestD = 24;
+          for (const h of handles) {
+            const dist = Math.hypot(x - h.x, y - h.y);
+            if (dist <= bestD) { bestD = dist; bestH = h; }
+          }
+          if (bestH) {
+            dragMode = 'handle';
+            activeHandleKey = bestH.key;
+            return;
+          }
+          // 2. Check body/line of selected drawing to move whole object
+          if (hitTestDrawing(sel, x, y, true)) {
+            dragMode = 'move-draw';
+            moveOrig = { idx1: sel.idx1, p1: sel.p1, idx2: sel.idx2, p2: sel.p2 };
+            return;
+          }
+        }
+      }
+      dragMode = 'pan';
+    }
+
+    function updateDrag(clientX, clientY, moveThreshold) {
+      if (dragMode === 'none' || !lastLayout) return;
+      const dx = clientX - startX;
+      const dy = clientY - startY;
+      if (Math.hypot(dx, dy) > moveThreshold) moved = true;
+      if (!moved) return;
+
+      if (dragMode === 'pan') {
+        viewEnd = startViewEnd - (dx / lastLayout.plotW) * viewCount;
+        drawChart();
+      } else if (dragMode === 'handle') {
+        const sel = getSelectedDrawing();
+        if (!sel) return;
+        const pt = pointFromClient(clientX, clientY, true);
+        if (pt) {
+          applyHandleDrag(sel, activeHandleKey, pt);
+          drawChart();
+        }
+      } else if (dragMode === 'move-draw') {
+        const sel = getSelectedDrawing();
+        if (!sel || !moveOrig) return;
+        const dIdxRaw = Math.round((dx / lastLayout.plotW) * lastLayout.viewCount);
+        const dPriceRaw = Math.round((-dy / lastLayout.mainH) * (lastLayout.pMax - lastLayout.pMin));
+
+        if (sel.type === 'hline') {
+          sel.p1 = Math.max(1, moveOrig.p1 + dPriceRaw);
+        } else {
+          const minIdx = Math.min(moveOrig.idx1, moveOrig.idx2);
+          const maxIdx = Math.max(moveOrig.idx1, moveOrig.idx2);
+          const clampedDIdx = Math.max(-minIdx, Math.min(round.currentIdx - maxIdx, dIdxRaw));
+          const minP = Math.min(moveOrig.p1, moveOrig.p2);
+          const clampedDP = Math.max(1 - minP, dPriceRaw);
+
+          sel.idx1 = moveOrig.idx1 + clampedDIdx;
+          sel.idx2 = moveOrig.idx2 + clampedDIdx;
+          sel.p1 = moveOrig.p1 + clampedDP;
+          sel.p2 = moveOrig.p2 + clampedDP;
+        }
+        drawChart();
+      }
+    }
+
+    function endDrag(clientX, clientY) {
+      if (dragMode === 'none') return;
+      if ((dragMode === 'handle' || dragMode === 'move-draw') && moved) {
+        saveAll();
+      } else if (!moved && clientX !== null) {
+        handleChartTap(clientX, clientY);
+      }
+      dragMode = 'none';
+      activeHandleKey = null;
+      moveOrig = null;
+    }
 
     canvas.addEventListener('touchstart', e => {
       if (!stockData || !round) return;
       if (e.touches.length === 1) {
-        dragging = true; moved = false;
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
-        startViewEnd = viewEnd;
+        beginDrag(e.touches[0].clientX, e.touches[0].clientY);
       } else if (e.touches.length === 2) {
-        dragging = false;
+        dragMode = 'none';
         pinchDist = Math.hypot(
           e.touches[0].clientX - e.touches[1].clientX,
           e.touches[0].clientY - e.touches[1].clientY
@@ -1913,15 +2247,9 @@
     }, { passive: true });
 
     canvas.addEventListener('touchmove', e => {
-      if (!stockData || !round || !lastLayout) return;
-      if (e.touches.length === 1 && dragging) {
-        const dx = e.touches[0].clientX - startX;
-        const dy = e.touches[0].clientY - startY;
-        if (Math.hypot(dx, dy) > 8) moved = true;
-        if (moved) {
-          viewEnd = startViewEnd - (dx / lastLayout.plotW) * viewCount;
-          drawChart();
-        }
+      if (!stockData || !round) return;
+      if (e.touches.length === 1 && dragMode !== 'none') {
+        updateDrag(e.touches[0].clientX, e.touches[0].clientY, 7);
       } else if (e.touches.length === 2 && pinchDist > 0) {
         const dist = Math.hypot(
           e.touches[0].clientX - e.touches[1].clientX,
@@ -1934,33 +2262,22 @@
 
     canvas.addEventListener('touchend', e => {
       if (!stockData || !round) return;
-      if (dragging && !moved && e.changedTouches.length) {
-        handleChartTap(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
-      }
-      dragging = false;
+      const t = e.changedTouches.length ? e.changedTouches[0] : null;
+      endDrag(t ? t.clientX : null, t ? t.clientY : null);
       pinchDist = 0;
     });
 
     canvas.addEventListener('mousedown', e => {
       if (!stockData || !round) return;
-      dragging = true; moved = false;
-      startX = e.clientX; startY = e.clientY; startViewEnd = viewEnd;
+      beginDrag(e.clientX, e.clientY);
     });
     window.addEventListener('mousemove', e => {
-      if (!dragging || !stockData || !round || !lastLayout) return;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-      if (Math.hypot(dx, dy) > 5) moved = true;
-      if (moved) {
-        viewEnd = startViewEnd - (dx / lastLayout.plotW) * viewCount;
-        drawChart();
-      }
+      if (dragMode === 'none' || !stockData || !round) return;
+      updateDrag(e.clientX, e.clientY, 4);
     });
     window.addEventListener('mouseup', e => {
-      if (dragging && !moved && stockData && round) {
-        handleChartTap(e.clientX, e.clientY);
-      }
-      dragging = false;
+      if (dragMode === 'none') return;
+      endDrag(e.clientX, e.clientY);
     });
     canvas.addEventListener('wheel', e => {
       if (!stockData || !round) return;
@@ -1970,14 +2287,10 @@
     }, { passive: false });
   }
 
-  // ---------- History & Drawings Modals ----------
+  // ---------- Modals: Drawings & Stats ----------
   function renderDrawListModal() {
     const body = document.getElementById('drawListBody');
     const list = round?.drawings || [];
-    const labels = {
-      hline: '수평선', measure: '등락직선', rect: '네모',
-      div5: '5등분(선5개)', fib: '피보나치', divN: 'N등분선'
-    };
     if (!list.length) {
       body.innerHTML = '<div style="font-size:12px; color:var(--muted);">현재 차트에 작도된 항목이 없습니다.</div>';
     } else {
@@ -1987,15 +2300,25 @@
           : `${fmtNum(d.p1)}원 ~ ${fmtNum(d.p2)}원${d.type === 'divN' ? ` (${d.n}구간)` : ''}`;
         return `
           <div class="history-card" style="flex-direction:row; justify-content:space-between; align-items:center;">
-            <div><b>#${i + 1} ${labels[d.type] || d.type}</b><div style="font-size:11px; color:var(--muted)">${desc}</div></div>
-            <button class="del-mini" data-del-draw="${d.id}">삭제</button>
+            <div><b>#${i + 1} ${TOOL_LABELS[d.type] || d.type}</b><div style="font-size:11px; color:var(--muted)">${desc}</div></div>
+            <div style="display:flex; gap:4px;">
+              <button class="mini-btn" data-pick-draw="${d.id}">선택</button>
+              <button class="del-mini" data-del-draw="${d.id}">삭제</button>
+            </div>
           </div>`;
       }).join('');
+      body.querySelectorAll('[data-pick-draw]').forEach(btn => {
+        btn.onclick = () => {
+          closeModal('drawListModal');
+          selectDrawing(Number(btn.dataset.pickDraw));
+        };
+      });
       body.querySelectorAll('[data-del-draw]').forEach(btn => {
         btn.onclick = () => {
           const id = Number(btn.dataset.delDraw);
           round.drawings = round.drawings.filter(x => x.id !== id);
-          saveAll(); renderDrawListModal(); drawChart();
+          if (selectedDrawId === id) selectedDrawId = null;
+          saveAll(); renderDrawListModal(); updateFloatingDrawBars(); drawChart();
         };
       });
     }
@@ -2091,9 +2414,7 @@
     // Side panel toggles
     function toggleSidePanel(forceState = null) {
       uiPrefs.sideOpen = forceState !== null ? forceState : !uiPrefs.sideOpen;
-      saveAll();
-      applySidePanelUI();
-      requestAnimationFrame(resizeCanvas);
+      saveAll(); applySidePanelUI(); requestAnimationFrame(resizeCanvas);
     }
     document.getElementById('btnToggleSide').onclick = () => toggleSidePanel();
     document.getElementById('btnHideSide').onclick = () => toggleSidePanel(false);
@@ -2104,7 +2425,7 @@
       };
     });
 
-    // Drawing tools
+    // Drawing tools & Selected item delete/deselect
     document.querySelectorAll('#drawTools .mini-btn').forEach(btn => {
       btn.onclick = () => setActiveTool(btn.dataset.tool);
     });
@@ -2117,11 +2438,20 @@
       saveAll(); updateMagnetUI();
     };
     document.getElementById('btnCancelDraw').onclick = () => setActiveTool('none');
+    document.getElementById('btnDeselectDraw').onclick = () => selectDrawing(null);
+    document.getElementById('btnDeleteSelected').onclick = () => {
+      if (!round || selectedDrawId === null) return;
+      round.drawings = round.drawings.filter(d => d.id !== selectedDrawId);
+      selectedDrawId = null;
+      saveAll(); updateFloatingDrawBars(); drawChart();
+      showToast('선택한 작도를 삭제했습니다.');
+    };
     document.getElementById('btnDrawUndo').onclick = () => {
-      if (pendingPt) { pendingPt = null; updateDrawGuide(); drawChart(); return; }
+      if (pendingPt) { pendingPt = null; updateFloatingDrawBars(); drawChart(); return; }
       if (round && round.drawings && round.drawings.length) {
-        round.drawings.pop();
-        saveAll(); drawChart();
+        const popped = round.drawings.pop();
+        if (popped.id === selectedDrawId) selectedDrawId = null;
+        saveAll(); updateFloatingDrawBars(); drawChart();
         showToast('최근 작도를 삭제했습니다.');
       }
     };
@@ -2129,7 +2459,8 @@
     document.getElementById('btnClearAllDraws').onclick = () => {
       if (!round) return;
       round.drawings = [];
-      saveAll(); closeModal('drawListModal'); drawChart();
+      selectedDrawId = null;
+      saveAll(); closeModal('drawListModal'); updateFloatingDrawBars(); drawChart();
       showToast('현재 차트 작도를 모두 삭제했습니다.');
     };
 
@@ -2142,15 +2473,26 @@
       saveAll(); updateUI(); drawChart();
     };
 
-    // Step bars
-    document.getElementById('btnNextBar').onclick = () => stepOneBar();
-    document.getElementById('btnSkip5').onclick = () => {
-      for (let i = 0; i < 5; i++) { if (stepOneBar()) break; }
-    };
+    // Unified +1 / +5 Bar Stepper
+    document.getElementById('btnStep1').onclick = () => stepBars(1);
+    document.getElementById('btnStep5').onclick = () => stepBars(5);
+
     window.addEventListener('keydown', e => {
       if (document.querySelector('.modal-backdrop.open')) return;
-      if (e.code === 'Space' || e.code === 'ArrowRight') { e.preventDefault(); stepOneBar(); }
-      if (e.code === 'Escape') setActiveTool('none');
+      if (e.code === 'ArrowRight' && e.shiftKey) { e.preventDefault(); stepBars(5); }
+      else if (e.code === 'Space' || e.code === 'ArrowRight') { e.preventDefault(); stepBars(1); }
+      else if (e.code === 'Delete' || e.code === 'Backspace') {
+        if (selectedDrawId !== null && round) {
+          e.preventDefault();
+          round.drawings = round.drawings.filter(d => d.id !== selectedDrawId);
+          selectedDrawId = null;
+          saveAll(); updateFloatingDrawBars(); drawChart();
+          showToast('선택한 작도를 삭제했습니다.');
+        }
+      } else if (e.code === 'Escape') {
+        setActiveTool('none');
+        selectDrawing(null);
+      }
     });
 
     // Manual Buy/Sell
@@ -2277,17 +2619,19 @@
 
     // Settings
     document.getElementById('btnSettings').onclick = () => {
+      document.getElementById('setMinFutureBars').value = String(settings.minFutureBars || 120);
       document.getElementById('setMaxLossPct').value = settings.maxLossPct;
       document.getElementById('setMaxLossAmt').value = settings.maxLossAmt;
       document.getElementById('setFeePct').value = String(settings.feePct);
       openModal('settingsModal');
     };
     document.getElementById('btnSaveSettings').onclick = () => {
+      settings.minFutureBars = Number(document.getElementById('setMinFutureBars').value) || 120;
       settings.maxLossPct = Math.max(0, Number(document.getElementById('setMaxLossPct').value) || 0);
       settings.maxLossAmt = Math.max(0, Number(document.getElementById('setMaxLossAmt').value) || 0);
       settings.feePct = Number(document.getElementById('setFeePct').value) || 0;
       saveAll(); closeModal('settingsModal'); updateUI(); drawChart();
-      showToast('규칙 설정이 저장되었습니다.');
+      showToast('설정이 저장되었습니다.');
     };
 
     // Stats Modal
