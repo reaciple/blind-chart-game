@@ -45,7 +45,7 @@
       white-space: nowrap;
     }
     .badge.revealed { color: #38bdf8; border-color: #0284c7; }
-    .badge.replay { color: #e0f2fe; border-color: #0ea5e9; background: #0369a1; }
+    .badge.review { color: #c084fc; border-color: #9333ea; background: rgba(147,51,234,0.15); }
     .badge.bust { color: #f87171; border-color: #ef4444; background: rgba(239,68,68,0.15); }
     .stock-title {
       font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -53,29 +53,25 @@
     .header-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .icon-btn {
       background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 7px; padding: 5px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+      border-radius: 7px; padding: 5px 7px; font-size: 11px; font-weight: 700; cursor: pointer;
       white-space: nowrap;
     }
     .icon-btn.accent { border-color: var(--accent); color: var(--accent); }
     .icon-btn.active { background: #26395f; border-color: #38bdf8; color: #38bdf8; }
+    .icon-btn.filter-on { border-color: #10b981; color: #34d399; }
     .icon-btn:active { opacity: 0.75; }
 
-    /* Replay Return Banner */
-    .replay-banner {
+    /* History Review Return Banner */
+    .review-banner {
       display: none; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 6px 10px; background: linear-gradient(90deg, #0c4a6e, #1e3a8a);
-      border-bottom: 1px solid #38bdf8; flex-shrink: 0;
+      padding: 5px 10px; background: linear-gradient(90deg, rgba(147,51,234,0.28), rgba(14,165,233,0.22));
+      border-bottom: 1px solid #9333ea; flex-shrink: 0; font-size: 11.5px; font-weight: 700;
     }
-    .replay-banner.open { display: flex; }
-    .replay-info {
-      font-size: 11.5px; font-weight: 700; color: #e0f2fe;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .btn-return {
+    .review-banner.open { display: flex; }
+    .return-btn {
       background: #f59e0b; color: #0b1120; border: none; border-radius: 7px;
-      padding: 5px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+      padding: 5px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
-    .btn-return:active { opacity: 0.85; }
 
     /* Account & Position Strip */
     .status-bar {
@@ -110,8 +106,8 @@
       border: 1px solid var(--border); background: var(--panel-2); color: var(--text); cursor: pointer;
       white-space: nowrap;
     }
-    .mini-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(245,158,11,0.14); }
-    .mini-btn.tf-w { border-color: #38bdf8; color: #7dd3fc; background: rgba(56,189,248,0.14); }
+    .mini-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(245,158,11,0.12); }
+    .mini-btn.on-blue { border-color: #38bdf8; color: #7dd3fc; background: rgba(56,189,248,0.13); }
     .mini-btn.mag-on { border-color: #10b981; color: #34d399; background: rgba(16,185,129,0.12); }
     .n-select {
       background: #0b1120; color: var(--accent); border: 1px solid var(--border);
@@ -129,7 +125,7 @@
     .inspect-bar::-webkit-scrollbar { display: none; }
     .inspect-bar b { color: var(--text); font-weight: 600; }
 
-    /* Main Workspace (Chart + Side Panel) */
+    /* Main Workspace */
     .workspace {
       display: flex; flex: 1; min-height: 0; width: 100%; overflow: hidden;
       position: relative;
@@ -199,22 +195,18 @@
       background: var(--panel); border: 1px solid var(--border); border-radius: 7px;
       padding: 5px 6px; font-size: 10.5px; line-height: 1.35; flex-shrink: 0;
     }
+    .trade-card.clickable { cursor: pointer; }
+    .trade-card.clickable:hover { border-color: #38bdf8; }
+    .trade-card.clickable:active { opacity: 0.75; }
     .trade-card.buy { border-left: 3px solid var(--up); }
     .trade-card.sell { border-left: 3px solid var(--down); }
     .trade-card.round-win { border-left: 3px solid #f87171; background: rgba(239,68,68,0.07); }
     .trade-card.round-lose { border-left: 3px solid #60a5fa; background: rgba(59,130,246,0.07); }
     .trade-card.round-pass { border-left: 3px solid #94a3b8; opacity: 0.88; }
-    .trade-card.clickable { cursor: pointer; transition: background 0.12s, border-color 0.12s; }
-    .trade-card.clickable:active { transform: scale(0.985); background: #1e293b; }
-    .trade-card.replaying { outline: 1.5px solid #38bdf8; background: rgba(56,189,248,0.12); }
-    .tc-top { display: flex; justify-content: space-between; font-weight: 700; gap: 4px; align-items: center; }
+    .tc-top { display: flex; justify-content: space-between; font-weight: 700; gap: 4px; }
     .tc-sub { color: var(--muted); font-size: 9.5px; margin-top: 2px; }
-    .chart-link-tag {
-      font-size: 9px; color: #38bdf8; border: 1px solid rgba(56,189,248,0.45);
-      border-radius: 4px; padding: 1px 4px; flex-shrink: 0;
-    }
 
-    /* Active Pending Orders Strip */
+    /* Pending Orders Strip */
     .orders-strip {
       display: flex; align-items: center; gap: 5px; padding: 4px 8px;
       background: #0f172a; border-top: 1px solid var(--border);
@@ -256,9 +248,8 @@
     .btn-pass { background: #1e293b; border: 1px solid #475569; color: #cbd5e1; }
     .btn-next { background: #f59e0b; color: #0b1120; font-size: 13.5px; }
     .btn-danger { background: #991b1b; }
-    .btn-sky { background: #0284c7; color: #f0f9ff; }
 
-    /* Unified Stepper Capsule (+1 bar | +5 bars) */
+    /* Unified Stepper Capsule */
     .step-capsule {
       display: grid; grid-template-columns: 1.45fr 1fr;
       border-radius: 9px; overflow: hidden;
@@ -282,7 +273,7 @@
     @media (max-width: 680px) and (min-height: 521px) {
       .workspace { flex-direction: column; }
       .side-panel {
-        width: 100%; height: 142px;
+        width: 100%; height: 140px;
         border-left: none; border-top: 1px solid var(--border);
       }
       .side-head { padding: 4px 8px; font-size: 10.5px; }
@@ -302,7 +293,6 @@
       .header { padding: 5px 8px; }
       .stock-title { font-size: 12px; }
       .icon-btn { padding: 4px 6px; font-size: 10.5px; }
-      .replay-banner { padding: 4px 8px; }
     }
 
     /* ===== Responsive: Phone Landscape ===== */
@@ -311,9 +301,8 @@
       .badge { padding: 2px 5px; font-size: 9.5px; }
       .stock-title { font-size: 11.5px; }
       .icon-btn { padding: 3px 6px; font-size: 10.5px; border-radius: 6px; }
-      .replay-banner { padding: 3px 8px; }
-      .replay-info { font-size: 10.5px; }
-      .btn-return { padding: 3px 8px; font-size: 10.5px; }
+      .review-banner { padding: 3px 8px; font-size: 10.5px; }
+      .return-btn { padding: 3px 8px; font-size: 10.5px; }
 
       .status-bar { padding: 3px 6px; gap: 4px; }
       .stat-box {
@@ -381,8 +370,15 @@
       background: #0b1120; color: var(--text); border: 1px solid var(--border);
       border-radius: 8px; padding: 8px 10px; font-size: 13.5px; width: 100%;
     }
-    .range-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; }
-    .range-sep { color: var(--muted); font-weight: 700; text-align: center; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .filter-box {
+      background: #0f172a; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .filter-preview {
+      font-size: 11.5px; font-weight: 700; color: #34d399;
+      display: flex; justify-content: space-between; align-items: center;
+    }
     .pct-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .pct-btn {
       background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
@@ -417,14 +413,10 @@
       border-radius: 6px; padding: 2px 7px; font-size: 10.5px; font-weight: 700; cursor: pointer;
     }
     .view-mini {
-      background: rgba(56,189,248,0.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.45);
+      background: rgba(56,189,248,0.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4);
       border-radius: 6px; padding: 2px 7px; font-size: 10.5px; font-weight: 700; cursor: pointer;
     }
     .filter-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .filter-preview {
-      padding: 8px 10px; border-radius: 9px; background: #0f172a; border: 1px solid var(--border);
-      font-size: 12px; display: flex; justify-content: space-between; align-items: center;
-    }
     .fallback-box {
       padding: 12px; border-radius: 10px; background: #1e293b; border: 1px dashed var(--accent);
       font-size: 12px; line-height: 1.5; color: var(--text);
@@ -440,19 +432,20 @@
       <span id="stockTitle" class="stock-title">데이터 로딩 중...</span>
     </div>
     <div class="header-actions">
+      <button class="icon-btn" id="btnSound" title="효과음 켜기/끄기">🔊</button>
       <button class="icon-btn active" id="btnToggleSide">내역</button>
       <button class="icon-btn accent" id="btnNewGame">새게임</button>
       <button class="icon-btn" id="btnStats">전적</button>
-      <button class="icon-btn" id="btnSettings">설정</button>
+      <button class="icon-btn" id="btnSettings">설정·필터</button>
       <button class="icon-btn" id="btnLoadFile" title="JSON 직접 불러오기">파일</button>
       <input type="file" id="fileInput" accept=".json" style="display:none" />
     </div>
   </div>
 
-  <!-- Replay Return Banner (Visible only when viewing a history stock) -->
-  <div class="replay-banner" id="replayBanner">
-    <span class="replay-info" id="replayInfo">히스토리 차트 복기 중</span>
-    <button class="btn-return" id="btnReturnActive">← 진행 차트로 돌아가기</button>
+  <!-- History Review Return Banner -->
+  <div class="review-banner" id="reviewBanner">
+    <span id="reviewBannerText">히스토리 복기 모드 — 이후 흐름 확인 가능</span>
+    <button class="return-btn" id="btnReturnActive">◀ 진행 중 차트로 돌아가기</button>
   </div>
 
   <!-- Account / Position Strip -->
@@ -475,16 +468,16 @@
     </div>
   </div>
 
-  <!-- Row 1 Toolbar: MAs, Timeframe, Filter, Sound & Zoom -->
+  <!-- Row 1 Toolbar: MAs, Timeframe, Log, Index, Zoom -->
   <div class="toolbar">
     <div class="tool-group" id="maToggles"></div>
     <div class="tool-group">
-      <button class="mini-btn" id="btnTimeframe" title="일봉 / 주봉 전환">일봉</button>
-      <button class="mini-btn" id="btnFilter" title="시가총액·기간 필터">필터</button>
-      <button class="mini-btn" id="btnSound" title="효과음 켜기/끄기">🔊</button>
-      <button class="mini-btn landscape-only" id="btnToggleDrawBar">작도</button>
+      <button class="mini-btn on-blue" id="btnTimeframe">일봉</button>
+      <button class="mini-btn" id="btnLogScale">로그</button>
+      <button class="mini-btn" id="btnIndexToggle">지수</button>
       <button class="mini-btn" id="btnSubMode">거래대금</button>
-      <button class="mini-btn" id="btnZoomAll" title="과거 전체 장기차트 보기">전체</button>
+      <button class="mini-btn landscape-only" id="btnToggleDrawBar">작도</button>
+      <button class="mini-btn" id="btnZoomAll">전체</button>
       <button class="mini-btn" id="btnZoomOut">-</button>
       <button class="mini-btn" id="btnZoomIn">+</button>
     </div>
@@ -519,20 +512,18 @@
   </div>
 
   <!-- Candle Inspect HUD -->
-  <div class="inspect-bar" id="inspectBar">봉을 탭하면 시·고·저·종·거래대금을, 작도를 탭하면 이동·크기조절·삭제를 할 수 있습니다.</div>
+  <div class="inspect-bar" id="inspectBar">봉 탭: 상세 시세 · 작도 탭: 이동/크기조절/삭제 · 히스토리 탭: 과거 차트 복기</div>
 
-  <!-- Main Workspace: Chart + Side Panel -->
+  <!-- Main Workspace -->
   <div class="workspace">
     <div class="chart-wrap" id="chartWrap">
       <canvas id="chartCanvas"></canvas>
 
-      <!-- Floating Bar 1: New Drawing Guide -->
       <div class="draw-guide" id="drawGuide">
         <span id="drawGuideText">지점을 탭하세요</span>
         <button id="btnCancelDraw">취소</button>
       </div>
 
-      <!-- Floating Bar 2: Selected Drawing Edit / Delete -->
       <div class="draw-guide selected-bar" id="selectedBar">
         <span id="selectedBarText">선택: 작도</span>
         <button class="del-btn" id="btnDeleteSelected">삭제</button>
@@ -542,7 +533,7 @@
       <button class="latest-btn" id="btnLatest">최신봉 ⏭</button>
     </div>
 
-    <!-- Side Panel (Current Game Session Trades & PnL) -->
+    <!-- Side Panel -->
     <aside class="side-panel" id="sidePanel">
       <div class="side-head">
         <span>현재 판 매매내역</span>
@@ -592,72 +583,6 @@
 </div>
 
 <div class="toast" id="toast"></div>
-
-<!-- Confirm History Chart Replay Modal -->
-<div class="modal-backdrop" id="confirmReplayModal">
-  <div class="modal">
-    <div class="modal-head">
-      <h3>히스토리 종목 차트 보기</h3>
-      <button class="close-x" data-close="confirmReplayModal">취소</button>
-    </div>
-    <div id="confirmReplayBody" style="font-size:13px; line-height:1.55; color:var(--text);"></div>
-    <div style="font-size:11.5px; color:var(--muted); line-height:1.45;">
-      ※ 현재 진행 중인 비공개 차트와 포지션은 그대로 유지되며, 상단의 <b>‘진행 차트로 돌아가기’</b> 버튼으로 언제든 복귀할 수 있습니다.
-    </div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-      <button class="btn btn-pass" data-close="confirmReplayModal">취소</button>
-      <button class="btn btn-sky" id="btnConfirmReplayGo">확인 (차트 보기)</button>
-    </div>
-  </div>
-</div>
-
-<!-- Stock Filter Modal (Market Cap + Date Range) -->
-<div class="modal-backdrop" id="filterModal">
-  <div class="modal">
-    <div class="modal-head">
-      <h3>종목 출제 필터 (시총 · 기간)</h3>
-      <button class="close-x" data-close="filterModal">닫기</button>
-    </div>
-    <div style="font-size:11.5px; color:var(--muted); line-height:1.45;">
-      비워둔 조건은 무시됩니다. 두 조건을 모두 입력하면 <b>AND 조건</b>으로 적용됩니다.
-    </div>
-
-    <div class="field">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <label>시가총액 필터 (단위: 억원 · 데이터 수집 시점 기준)</label>
-        <button class="mini-btn" id="btnClearMarcap">초기화</button>
-      </div>
-      <div class="range-row">
-        <input type="number" id="fltMinMarcap" placeholder="최소 (예: 1000)" min="0" step="100" />
-        <span class="range-sep">~</span>
-        <input type="number" id="fltMaxMarcap" placeholder="최대 (예: 10000)" min="0" step="100" />
-      </div>
-    </div>
-
-    <div class="field">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <label>블라인드 시작 시점 기간 (From ~ To 년월일)</label>
-        <button class="mini-btn" id="btnClearDate">초기화</button>
-      </div>
-      <div class="range-row">
-        <input type="date" id="fltDateFrom" />
-        <span class="range-sep">~</span>
-        <input type="date" id="fltDateTo" />
-      </div>
-    </div>
-
-    <div class="filter-preview">
-      <span style="color:var(--muted)">조건 일치 종목 수</span>
-      <b id="fltMatchCount" style="color:var(--accent)">-</b>
-    </div>
-
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
-      <button class="btn btn-pass" id="btnFilterResetAll">필터 전체 해제</button>
-      <button class="btn btn-pending" id="btnFilterSaveOnly">저장만 하기</button>
-    </div>
-    <button class="btn btn-next" id="btnFilterSaveAndNew">필터 적용 후 새 종목 시작 ▶</button>
-  </div>
-</div>
 
 <!-- Manual Buy/Sell Modal -->
 <div class="modal-backdrop" id="tradeModal">
@@ -732,7 +657,7 @@
   </div>
 </div>
 
-<!-- New Game (Seed Reset) Modal -->
+<!-- New Game Modal -->
 <div class="modal-backdrop" id="newGameModal">
   <div class="modal">
     <div class="modal-head">
@@ -769,15 +694,44 @@
   </div>
 </div>
 
-<!-- Settings Modal -->
+<!-- Settings & Stock Filter Modal -->
 <div class="modal-backdrop" id="settingsModal">
   <div class="modal">
     <div class="modal-head">
-      <h3>훈련 규칙 설정</h3>
+      <h3>훈련 규칙 및 종목 선정 필터</h3>
       <button class="close-x" data-close="settingsModal">닫기</button>
     </div>
+
+    <div class="filter-box">
+      <div class="filter-preview">
+        <span>종목 선정 필터 (AND 조건 · 비우면 전체 무작위)</span>
+        <button class="mini-btn" id="btnClearFilter">필터 초기화</button>
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label>최소 시가총액 (억원)</label>
+          <input type="number" id="fltMinCap" min="0" placeholder="예: 1000" />
+        </div>
+        <div class="field">
+          <label>최대 시가총액 (억원)</label>
+          <input type="number" id="fltMaxCap" min="0" placeholder="예: 50000" />
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label>시작 시점 From (년-월-일)</label>
+          <input type="date" id="fltDateFrom" />
+        </div>
+        <div class="field">
+          <label>시작 시점 To (년-월-일)</label>
+          <input type="date" id="fltDateTo" />
+        </div>
+      </div>
+      <div id="filterMatchCount" style="font-size:11.5px; color:#38bdf8; font-weight:700;">일치 종목 계산 중...</div>
+    </div>
+
     <div class="field">
-      <label>최소 잔여 미래 봉 수 (기간 필터 미설정 시 적용 — 다음 종목부터)</label>
+      <label>최소 잔여 미래 봉 수 (무작위 시작 시점 여유 폭)</label>
       <select id="setMinFutureBars">
         <option value="60">60봉 이상 (약 3개월)</option>
         <option value="120">120봉 이상 (약 6개월 · 권장)</option>
@@ -785,13 +739,15 @@
         <option value="250">250봉 이상 (약 1년)</option>
       </select>
     </div>
-    <div class="field">
-      <label>종목당 자동 손절 최대 손실률 (%, 라운드 시작 잔고 기준, 0=미사용)</label>
-      <input type="number" id="setMaxLossPct" step="0.5" min="0" max="90" />
-    </div>
-    <div class="field">
-      <label>종목당 자동 손절 최대 손실금액 (원, 0=미사용)</label>
-      <input type="number" id="setMaxLossAmt" step="100000" min="0" />
+    <div class="two-col">
+      <div class="field">
+        <label>자동 손절 손실률 (%, 0=해제)</label>
+        <input type="number" id="setMaxLossPct" step="0.5" min="0" max="90" />
+      </div>
+      <div class="field">
+        <label>자동 손절 금액 (원, 0=해제)</label>
+        <input type="number" id="setMaxLossAmt" step="100000" min="0" />
+      </div>
     </div>
     <div class="field">
       <label>매도 수수료·세금 반영 (%)</label>
@@ -800,8 +756,7 @@
         <option value="0.2">0.20% (국내주식 현실 비용)</option>
       </select>
     </div>
-    <button class="btn btn-pending" id="btnOpenFilterFromSet">시총·기간 종목 필터 열기</button>
-    <button class="btn btn-next" id="btnSaveSettings">설정 저장</button>
+    <button class="btn btn-next" id="btnSaveSettings">설정 및 필터 저장</button>
   </div>
 </div>
 
@@ -860,11 +815,12 @@
 
 <script>
 (() => {
-  const K_ACCOUNT  = 'blind_chart_v2_account';
-  const K_ROUND    = 'blind_chart_v2_round';
-  const K_HISTORY  = 'blind_chart_v2_history';
-  const K_SETTINGS = 'blind_chart_v2_settings';
-  const K_UI       = 'blind_chart_v2_ui';
+  const K_ACCOUNT   = 'blind_chart_v2_account';
+  const K_ROUND     = 'blind_chart_v2_round';
+  const K_SUSPENDED = 'blind_chart_v2_suspended';
+  const K_HISTORY   = 'blind_chart_v2_history';
+  const K_SETTINGS  = 'blind_chart_v2_settings';
+  const K_UI        = 'blind_chart_v2_ui';
 
   const BUST_THRESHOLD = 10000;
   const MA_CONFIG = [
@@ -882,22 +838,9 @@
   };
 
   let manifest = null;
-  let stockData = null; // Active game stock data
-  let round = null;     // Active game round state
-
-  // History Replay State (when viewing a past stock without losing active round)
-  let replayState = null; // { entryId, entry, stockData, round, savedView }
-  let pendingReplayEntry = null;
-
-  // Derived active chart series (daily or weekly, for either active round or replay)
-  let chartSeries = {
-    candles: [],
-    maCache: {},
-    dailyToBar: [],
-    barToDailyEnd: [],
-    currentIdx: 0,
-    startIdx: 0,
-  };
+  let stockData = null;
+  let indexMaps = { KOSPI: null, KOSDAQ: null };
+  let viewSeries = null; // { candles, ma, indexCandles, dailyToView, viewToDaily }
 
   let settings = loadJSON(K_SETTINGS, {
     defaultSeed: 10000000,
@@ -905,11 +848,9 @@
     maxLossPct: 7,
     maxLossAmt: 0,
     feePct: 0,
-    filterMinMarcap: '',
-    filterMaxMarcap: '',
-    filterDateFrom: '',
-    filterDateTo: '',
+    filter: { minCapEok: '', maxCapEok: '', dateFrom: '', dateTo: '' },
   });
+  if (!settings.filter) settings.filter = { minCapEok: '', maxCapEok: '', dateFrom: '', dateTo: '' };
 
   let uiPrefs = loadJSON(K_UI, {
     sideOpen: true,
@@ -919,15 +860,19 @@
     subMode: 'tv',
     histFilter: 'all',
     timeframe: 'D', // 'D' | 'W'
+    logScale: false,
+    showIndex: false,
     soundOn: true,
   });
 
   let account = loadJSON(K_ACCOUNT, createFreshAccount(settings.defaultSeed));
   let allHistory = loadAllHistory();
+  let round = null;
+  let suspendedRound = loadRawJSON(K_SUSPENDED, null);
 
   let viewCount = window.innerWidth < 680 ? 55 : 100;
   let viewEnd = 0;
-  let inspectIdx = null;
+  let inspectViewIdx = null;
   let activeTool = 'none';
   let pendingPt = null;
   let selectedDrawId = null;
@@ -942,93 +887,47 @@
     let ac = null;
     function getCtx() {
       if (!uiPrefs.soundOn) return null;
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return null;
-      if (!ac) ac = new AudioCtx();
-      if (ac.state === 'suspended') ac.resume().catch(() => {});
-      return ac;
+      try {
+        if (!ac) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          ac = new Ctx();
+        }
+        if (ac.state === 'suspended') ac.resume();
+        return ac;
+      } catch { return null; }
     }
-    function tone(freq, dur, type = 'sine', vol = 0.08, delay = 0, slideTo = null) {
+    function tone(freq, dur, type = 'sine', vol = 0.08, delay = 0, endFreq = null) {
       const c = getCtx();
       if (!c) return;
-      const t0 = c.currentTime + delay;
+      const t = c.currentTime + delay;
       const osc = c.createOscillator();
-      const gain = c.createGain();
+      const g = c.createGain();
       osc.type = type;
-      osc.frequency.setValueAtTime(freq, t0);
-      if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), t0 + dur);
-      gain.gain.setValueAtTime(0.0001, t0);
-      gain.gain.linearRampToValueAtTime(vol, t0 + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      osc.connect(gain);
-      gain.connect(c.destination);
-      osc.start(t0);
-      osc.stop(t0 + dur + 0.02);
+      osc.frequency.setValueAtTime(freq, t);
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(g);
+      g.connect(c.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.01);
     }
     return {
-      unlock() { getCtx(); },
-      play(kind) {
-        if (!uiPrefs.soundOn) return;
-        switch (kind) {
-          case 'tick':
-            tone(560, 0.035, 'triangle', 0.045, 0, 380);
-            break;
-          case 'fastTick':
-            tone(520, 0.03, 'triangle', 0.04, 0, 420);
-            tone(680, 0.035, 'triangle', 0.045, 0.045, 520);
-            break;
-          case 'buy':
-            tone(523.25, 0.09, 'triangle', 0.09, 0);
-            tone(659.25, 0.14, 'sine', 0.09, 0.065);
-            break;
-          case 'sellProfit':
-            tone(659.25, 0.08, 'sine', 0.08, 0);
-            tone(783.99, 0.09, 'sine', 0.09, 0.06);
-            tone(1046.5, 0.18, 'triangle', 0.09, 0.12);
-            break;
-          case 'sellLoss':
-            tone(392, 0.11, 'triangle', 0.08, 0, 310);
-            tone(293.66, 0.16, 'sine', 0.08, 0.08, 240);
-            break;
-          case 'order':
-            tone(740, 0.06, 'sine', 0.06, 0);
-            tone(880, 0.08, 'sine', 0.055, 0.05);
-            break;
-          case 'draw':
-            tone(820, 0.03, 'sine', 0.04, 0, 620);
-            break;
-          case 'reveal':
-            tone(440, 0.07, 'sine', 0.06, 0, 580);
-            tone(587.33, 0.11, 'triangle', 0.06, 0.06);
-            break;
-          case 'win':
-            tone(523.25, 0.1, 'triangle', 0.09, 0);
-            tone(659.25, 0.1, 'triangle', 0.09, 0.09);
-            tone(783.99, 0.11, 'triangle', 0.095, 0.18);
-            tone(1046.5, 0.32, 'sine', 0.11, 0.27);
-            break;
-          case 'lose':
-            tone(440, 0.13, 'triangle', 0.08, 0);
-            tone(392, 0.13, 'triangle', 0.08, 0.12);
-            tone(349.23, 0.14, 'triangle', 0.08, 0.24);
-            tone(293.66, 0.3, 'sine', 0.09, 0.36);
-            break;
-          case 'bust':
-            tone(220, 0.22, 'sawtooth', 0.07, 0, 140);
-            tone(155.56, 0.38, 'sawtooth', 0.075, 0.2, 85);
-            break;
-          case 'click':
-            tone(640, 0.04, 'sine', 0.045, 0);
-            break;
-        }
-      }
+      step()       { tone(740, 0.032, 'triangle', 0.05, 0, 520); },
+      skip5()      { tone(620, 0.025, 'triangle', 0.045, 0); tone(760, 0.025, 'triangle', 0.045, 0.04); tone(920, 0.03, 'triangle', 0.05, 0.08); },
+      buy()        { tone(523.25, 0.08, 'triangle', 0.09, 0); tone(783.99, 0.13, 'triangle', 0.1, 0.06); },
+      sellProfit() { tone(659.25, 0.07, 'sine', 0.08, 0); tone(783.99, 0.07, 'sine', 0.09, 0.055); tone(1046.5, 0.16, 'sine', 0.1, 0.11); },
+      sellLoss()   { tone(392, 0.1, 'triangle', 0.08, 0); tone(311.13, 0.16, 'triangle', 0.08, 0.08); },
+      order()      { tone(880, 0.055, 'sine', 0.06, 0, 1020); },
+      draw()       { tone(1180, 0.024, 'sine', 0.045, 0); },
+      reveal()     { tone(587.33, 0.08, 'sine', 0.07, 0); tone(880, 0.12, 'sine', 0.07, 0.07); },
+      win()        { tone(523.25, 0.09, 'triangle', 0.1, 0); tone(659.25, 0.09, 'triangle', 0.1, 0.08); tone(783.99, 0.09, 'triangle', 0.1, 0.16); tone(1046.5, 0.28, 'triangle', 0.12, 0.24); },
+      lose()       { tone(440, 0.12, 'triangle', 0.09, 0); tone(392, 0.12, 'triangle', 0.09, 0.11); tone(329.63, 0.24, 'triangle', 0.1, 0.22); },
+      bust()       { tone(220, 0.22, 'sawtooth', 0.07, 0, 140); tone(146.83, 0.35, 'sawtooth', 0.08, 0.18, 92); },
     };
   })();
-
-  // ---------- Context Accessors (Active Game vs Replay Mode) ----------
-  function isReplay() { return replayState !== null; }
-  function curStock() { return replayState ? replayState.stockData : stockData; }
-  function curRound() { return replayState ? replayState.round : round; }
 
   // ---------- Storage Helpers ----------
   function createFreshAccount(seed) {
@@ -1052,6 +951,12 @@
       return raw ? { ...fallback, ...JSON.parse(raw) } : fallback;
     } catch { return fallback; }
   }
+  function loadRawJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch { return fallback; }
+  }
   function loadAllHistory() {
     try {
       const raw = localStorage.getItem(K_HISTORY);
@@ -1060,11 +965,17 @@
     return [];
   }
   function saveAll() {
-    localStorage.setItem(K_ACCOUNT, JSON.stringify(account));
-    if (round) localStorage.setItem(K_ROUND, JSON.stringify(round));
-    localStorage.setItem(K_HISTORY, JSON.stringify(allHistory));
-    localStorage.setItem(K_SETTINGS, JSON.stringify(settings));
-    localStorage.setItem(K_UI, JSON.stringify(uiPrefs));
+    try {
+      localStorage.setItem(K_ACCOUNT, JSON.stringify(account));
+      if (round && !round.isHistoryReview) {
+        localStorage.setItem(K_ROUND, JSON.stringify(round));
+      }
+      if (suspendedRound) localStorage.setItem(K_SUSPENDED, JSON.stringify(suspendedRound));
+      else localStorage.removeItem(K_SUSPENDED);
+      localStorage.setItem(K_HISTORY, JSON.stringify(allHistory));
+      localStorage.setItem(K_SETTINGS, JSON.stringify(settings));
+      localStorage.setItem(K_UI, JSON.stringify(uiPrefs));
+    } catch (e) { console.warn('Save warning:', e); }
   }
 
   function syncViewportHeight() {
@@ -1086,6 +997,7 @@
     return sign + abs.toLocaleString('ko-KR') + '원';
   }
   function fmtNum(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function fmtIdxVal(n) { return Number(n).toFixed(1); }
   function fmtTV(v) {
     if (!v || v <= 0) return '0원';
     if (v >= 1e12) return (v / 1e12).toFixed(2) + '조';
@@ -1099,23 +1011,23 @@
     el.textContent = msg;
     el.style.display = 'block';
     clearTimeout(el._t);
-    el._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
+    el._t = setTimeout(() => { el.style.display = 'none'; }, 2500);
   }
   function openModal(id) { document.getElementById(id).classList.add('open'); }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-  // ---------- Daily / Weekly Chart Series Builder ----------
+  // ---------- Week Grouping & View Series (Daily / Weekly + Index Alignment) ----------
   function getWeekKey(dateStr) {
-    const [y, m, d] = dateStr.split('-').map(Number);
-    const dt = new Date(Date.UTC(y, m - 1, d));
+    const parts = dateStr.split('-');
+    const dt = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
     const day = dt.getUTCDay();
     const diff = day === 0 ? -6 : 1 - day;
     dt.setUTCDate(dt.getUTCDate() + diff);
     return dt.toISOString().slice(0, 10);
   }
 
-  function computeMAsForCandles(candles) {
-    const cache = {};
+  function computeSeriesMAs(candles) {
+    const ma = {};
     for (const cfg of MA_CONFIG) {
       const p = cfg.p;
       const arr = new Array(candles.length).fill(null);
@@ -1125,130 +1037,142 @@
         if (i >= p) sum -= candles[i - p][4];
         if (i >= p - 1) arr[i] = sum / p;
       }
-      cache[p] = arr;
+      ma[p] = arr;
     }
-    return cache;
+    return ma;
   }
 
-  function rebuildChartSeries() {
-    const sd = curStock();
-    const rd = curRound();
-    if (!sd || !rd) return;
-
-    const daily = sd.candles;
-    const limitIdx = Math.min(rd.currentIdx, daily.length - 1);
+  function rebuildViewSeries() {
+    if (!stockData || !round) { viewSeries = null; return; }
+    const daily = stockData.candles;
+    const maxD = Math.min(daily.length - 1, round.currentIdx);
+    const marketKey = round.market && round.market.includes('KOSDAQ') ? 'KOSDAQ' : 'KOSPI';
+    const idxMap = indexMaps[marketKey];
 
     if (uiPrefs.timeframe === 'D') {
-      const visible = daily.slice(0, limitIdx + 1);
-      const map = new Array(limitIdx + 1);
-      for (let i = 0; i <= limitIdx; i++) map[i] = i;
-      chartSeries = {
-        candles: visible,
-        maCache: computeMAsForCandles(visible),
-        dailyToBar: map,
-        barToDailyEnd: map,
-        currentIdx: limitIdx,
-        startIdx: Math.min(rd.startIdx, limitIdx),
-      };
-    } else {
-      const weekly = [];
-      const dailyToBar = new Array(limitIdx + 1);
-      const barToDailyEnd = [];
-      let curWk = null;
-      let agg = null;
+      const candles = daily.slice(0, maxD + 1);
+      const dailyToView = new Array(maxD + 1);
+      const viewToDaily = new Array(maxD + 1);
+      const indexCandles = new Array(maxD + 1).fill(null);
 
-      for (let i = 0; i <= limitIdx; i++) {
+      for (let i = 0; i <= maxD; i++) {
+        dailyToView[i] = i;
+        viewToDaily[i] = i;
+        if (idxMap) indexCandles[i] = idxMap[candles[i][0]] || null;
+      }
+      viewSeries = { candles, ma: computeSeriesMAs(candles), indexCandles, dailyToView, viewToDaily, marketKey };
+    } else {
+      const wCandles = [];
+      const wIndex = [];
+      const dailyToView = new Array(maxD + 1);
+      const viewToDaily = [];
+      let curWk = null;
+      let curBar = null;
+      let curIdxBar = null;
+
+      for (let i = 0; i <= maxD; i++) {
         const b = daily[i];
         const wk = getWeekKey(b[0]);
+        const ib = idxMap ? idxMap[b[0]] : null;
+
         if (wk !== curWk) {
-          if (agg) {
-            weekly.push(agg.bar);
-            barToDailyEnd.push(agg.endIdx);
+          if (curBar) {
+            wCandles.push(curBar);
+            wIndex.push(curIdxBar);
+            viewToDaily.push(i - 1);
           }
           curWk = wk;
-          agg = {
-            bar: [b[0], b[1], b[2], b[3], b[4], b[5], b[6]],
-            endIdx: i,
-          };
+          curBar = [b[0], b[1], b[2], b[3], b[4], b[5], b[6]];
+          curIdxBar = ib ? [ib[0], ib[1], ib[2], ib[3], ib[4], ib[5]] : null;
         } else {
-          agg.bar[0] = b[0];
-          if (b[2] > agg.bar[2]) agg.bar[2] = b[2];
-          if (b[3] < agg.bar[3]) agg.bar[3] = b[3];
-          agg.bar[4] = b[4];
-          agg.bar[5] += b[5];
-          agg.bar[6] += b[6];
-          agg.endIdx = i;
+          curBar[0] = b[0];
+          if (b[2] > curBar[2]) curBar[2] = b[2];
+          if (b[3] < curBar[3]) curBar[3] = b[3];
+          curBar[4] = b[4];
+          curBar[5] += b[5];
+          curBar[6] += b[6];
+          if (ib) {
+            if (!curIdxBar) curIdxBar = [ib[0], ib[1], ib[2], ib[3], ib[4], ib[5]];
+            else {
+              curIdxBar[0] = ib[0];
+              if (ib[2] > curIdxBar[2]) curIdxBar[2] = ib[2];
+              if (ib[3] < curIdxBar[3]) curIdxBar[3] = ib[3];
+              curIdxBar[4] = ib[4];
+              curIdxBar[5] += ib[5];
+            }
+          }
         }
-        dailyToBar[i] = weekly.length;
+        dailyToView[i] = wCandles.length;
       }
-      if (agg) {
-        weekly.push(agg.bar);
-        barToDailyEnd.push(agg.endIdx);
+      if (curBar) {
+        wCandles.push(curBar);
+        wIndex.push(curIdxBar);
+        viewToDaily.push(maxD);
       }
-
-      chartSeries = {
-        candles: weekly,
-        maCache: computeMAsForCandles(weekly),
-        dailyToBar,
-        barToDailyEnd,
-        currentIdx: Math.max(0, weekly.length - 1),
-        startIdx: dailyToBar[Math.min(rd.startIdx, limitIdx)] ?? 0,
-      };
+      viewSeries = { candles: wCandles, ma: computeSeriesMAs(wCandles), indexCandles: wIndex, dailyToView, viewToDaily, marketKey };
     }
   }
 
-  function dailyIdxToBarIdx(dIdx) {
-    if (!chartSeries.dailyToBar.length) return 0;
-    const clamped = Math.max(0, Math.min(chartSeries.dailyToBar.length - 1, dIdx));
-    return chartSeries.dailyToBar[clamped] ?? 0;
+  function dailyToViewIdx(dIdx) {
+    if (!viewSeries) return 0;
+    const clamped = Math.max(0, Math.min(viewSeries.dailyToView.length - 1, dIdx));
+    return viewSeries.dailyToView[clamped] ?? 0;
+  }
+  function viewToDailyIdx(vIdx) {
+    if (!viewSeries) return 0;
+    const clamped = Math.max(0, Math.min(viewSeries.viewToDaily.length - 1, vIdx));
+    return viewSeries.viewToDaily[clamped] ?? 0;
   }
 
-  function barIdxToDailyIdx(bIdx) {
-    if (!chartSeries.barToDailyEnd.length) return 0;
-    const clamped = Math.max(0, Math.min(chartSeries.barToDailyEnd.length - 1, bIdx));
-    return chartSeries.barToDailyEnd[clamped] ?? 0;
+  // ---------- Index Data Preload ----------
+  async function preloadIndices() {
+    const jobs = [
+      ['KOSPI', './data/KS11.json'],
+      ['KOSDAQ', './data/KQ11.json'],
+    ];
+    await Promise.all(jobs.map(async ([key, url]) => {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.candles)) {
+          const map = Object.create(null);
+          for (const c of data.candles) map[c[0]] = c;
+          indexMaps[key] = map;
+        }
+      } catch {}
+    }));
+    if (stockData && round) {
+      rebuildViewSeries();
+      drawChart();
+    }
   }
 
-  // ---------- Stock Filter Helpers (Market Cap + Date Range AND) ----------
-  function hasActiveFilters(flt = settings) {
-    return (
-      String(flt.filterMinMarcap ?? '').trim() !== '' ||
-      String(flt.filterMaxMarcap ?? '').trim() !== '' ||
-      String(flt.filterDateFrom ?? '').trim() !== '' ||
-      String(flt.filterDateTo ?? '').trim() !== ''
-    );
+  // ---------- Stock Filter (Market Cap Eok + Date From~To, AND) ----------
+  function isFilterActive(f = settings.filter) {
+    if (!f) return false;
+    return Boolean(f.minCapEok || f.maxCapEok || f.dateFrom || f.dateTo);
   }
 
-  function getFilteredManifestStocks(flt = settings) {
+  function getFilteredStockPool(f = settings.filter, minFutureOverride = null) {
     if (!manifest || !manifest.stocks) return [];
-    const minStr = String(flt.filterMinMarcap ?? '').trim();
-    const maxStr = String(flt.filterMaxMarcap ?? '').trim();
-    const minM = minStr !== '' ? Number(minStr) : null;
-    const maxM = maxStr !== '' ? Number(maxStr) : null;
-    const dFrom = String(flt.filterDateFrom ?? '').trim();
-    const dTo = String(flt.filterDateTo ?? '').trim();
-
-    if (minM !== null && maxM !== null && minM > maxM) return [];
-    if (dFrom && dTo && dFrom > dTo) return [];
-
-    const hasDateFilter = Boolean(dFrom || dTo);
-    const minFuture = Math.max(30, Number(settings.minFutureBars) || 120);
+    const minCap = f && f.minCapEok !== '' && f.minCapEok != null ? Number(f.minCapEok) * 1e8 : null;
+    const maxCap = f && f.maxCapEok !== '' && f.maxCapEok != null ? Number(f.maxCapEok) * 1e8 : null;
+    const dateFrom = (f && f.dateFrom) ? f.dateFrom : '';
+    const dateTo = (f && f.dateTo) ? f.dateTo : '';
+    const minFuture = Math.max(30, Number(minFutureOverride ?? settings.minFutureBars) || 120);
 
     return manifest.stocks.filter(s => {
-      // 1) Market cap condition (in 억원)
-      const marcapEok = (s.marcap || 0) / 1e8;
-      if (minM !== null && !Number.isNaN(minM) && marcapEok < minM) return false;
-      if (maxM !== null && !Number.isNaN(maxM) && marcapEok > maxM) return false;
+      if (minCap !== null && !isNaN(minCap) && s.marcap < minCap) return false;
+      if (maxCap !== null && !isNaN(maxCap) && s.marcap > maxCap) return false;
+      if (dateFrom && s.to < dateFrom) return false;
+      if (dateTo && s.from > dateTo) return false;
 
-      // 2) Date range condition (AND)
-      if (hasDateFilter) {
-        const effFrom = dFrom || '2014-01-01';
-        const effTo = dTo || s.to;
-        if (s.to < effFrom) return false;
-        if (s.from > effTo) return false;
-      } else {
+      if (!dateFrom && !dateTo) {
         const minS = Math.max(s.startIdx2018 ?? 60, 60);
         if ((s.bars - minS) < minFuture) return false;
+      } else {
+        if (s.bars < 80) return false;
       }
       return true;
     });
@@ -1257,108 +1181,92 @@
   function pickStartIndexForStock(data) {
     const candles = data.candles;
     const total = candles.length;
-    const dFrom = String(settings.filterDateFrom ?? '').trim();
-    const dTo = String(settings.filterDateTo ?? '').trim();
-    const hasDateFilter = Boolean(dFrom || dTo);
     const minFuture = Math.max(30, Number(settings.minFutureBars) || 120);
+    const f = settings.filter || {};
 
-    if (hasDateFilter) {
-      const effFrom = dFrom || '2014-01-01';
-      const effTo = dTo || candles[total - 1][0];
-
-      // First try with minFutureBars headroom + at least 20 prior bars
-      let cands = [];
-      for (let i = 0; i < total; i++) {
-        const dt = candles[i][0];
-        if (dt >= effFrom && dt <= effTo && i >= 20 && (total - 1 - i) >= minFuture) {
-          cands.push(i);
-        }
-      }
-      // Relax minFuture if user explicitly chose a very recent date range
-      if (!cands.length) {
-        for (let i = 0; i < total; i++) {
-          const dt = candles[i][0];
-          if (dt >= effFrom && dt <= effTo && i >= 10 && i < total - 5) {
-            cands.push(i);
-          }
-        }
-      }
-      if (!cands.length) {
-        for (let i = 0; i < total; i++) {
-          const dt = candles[i][0];
-          if (dt >= effFrom && dt <= effTo) cands.push(i);
-        }
-      }
-      if (!cands.length) return null;
-      return cands[Math.floor(Math.random() * cands.length)];
+    let lowIdx = Math.max(data.startIdx2018 ?? 60, 60);
+    if (f.dateFrom) {
+      let found = candles.findIndex(c => c[0] >= f.dateFrom);
+      if (found === -1) return null;
+      lowIdx = Math.max(20, found);
     }
 
-    // Default random rule (2018+ with minFutureBars headroom)
-    const minStart = Math.max(data.startIdx2018 ?? 60, 60);
-    const maxStart = Math.max(minStart, total - minFuture);
-    return minStart + Math.floor(Math.random() * Math.max(1, maxStart - minStart + 1));
+    let highIdx = total - minFuture;
+    if (f.dateTo) {
+      let lastTo = -1;
+      for (let i = total - 1; i >= 0; i--) {
+        if (candles[i][0] <= f.dateTo) { lastTo = i; break; }
+      }
+      if (lastTo === -1) return null;
+      highIdx = Math.min(highIdx, lastTo);
+    }
+
+    if (lowIdx > highIdx) return null;
+    return lowIdx + Math.floor(Math.random() * (highIdx - lowIdx + 1));
   }
 
   // ---------- App Init & Loading ----------
   async function initApp() {
-    renderMAToggles();
-    applySidePanelUI();
-    document.getElementById('divNCount').value = String(uiPrefs.divN || 6);
-    updateMagnetUI();
-    updateSoundUI();
-    updateTimeframeUI();
-    bindUI();
-    syncViewportHeight();
-
     try {
+      renderMAToggles();
+      applySidePanelUI();
+      document.getElementById('divNCount').value = String(uiPrefs.divN || 6);
+      updateToolbarToggleUI();
+      bindUI();
+      syncViewportHeight();
+
+      preloadIndices(); // async non-blocking
+
       const res = await fetch('./data/manifest.json', { cache: 'no-store' });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
+      if (!res.ok) throw new Error('manifest HTTP ' + res.status);
       manifest = await res.json();
-      if (!manifest.stocks || !manifest.stocks.length) throw new Error('종목 없음');
+      if (!manifest.stocks || !manifest.stocks.length) throw new Error('종목 데이터 없음');
+
+      // If previous suspended active round exists, prefer restoring it cleanly
+      if (suspendedRound && suspendedRound.code) {
+        const restore = suspendedRound;
+        suspendedRound = null;
+        const ok = await loadStockByCode(restore.code, restore);
+        if (ok) return;
+      }
 
       const savedRaw = localStorage.getItem(K_ROUND);
       if (savedRaw) {
-        const saved = JSON.parse(savedRaw);
-        if (saved && saved.code) {
-          const ok = await loadStockByCode(saved.code, saved);
-          if (ok) {
-            if (account.isBust && round.status !== 'playing') openNewGameModal(true);
-            return;
+        try {
+          const saved = JSON.parse(savedRaw);
+          if (saved && saved.code && !saved.isHistoryReview) {
+            const ok = await loadStockByCode(saved.code, saved);
+            if (ok) {
+              if (account.isBust && round.status !== 'playing') openNewGameModal(true);
+              return;
+            }
           }
+        } catch {
+          localStorage.removeItem(K_ROUND);
         }
       }
       await startNewRandomRound();
     } catch (e) {
-      console.warn('Manifest load failed:', e);
-      document.getElementById('stockTitle').textContent = '로컬 서버 또는 웹 호스팅 필요';
+      console.error('Init error:', e);
+      document.getElementById('stockTitle').textContent = '로딩 실패: ' + (e.message || '서버 확인');
       openModal('helpModal');
     }
   }
 
-  async function fetchStockJSON(code) {
-    const res = await fetch(`./data/stocks/${code}.json`, { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    return await res.json();
-  }
-
-  async function loadStockByCode(code, restoreRound = null) {
+  async function loadStockByCode(code, restoreRound = null, customStartIdx = null) {
     try {
-      const data = await fetchStockJSON(code);
-      return loadStockPayload(data, restoreRound);
-    } catch {
+      const res = await fetch(`./data/stocks/${code}.json`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      loadStockPayload(data, restoreRound, customStartIdx);
+      return true;
+    } catch (e) {
       showToast('종목 데이터 로드 실패: ' + code);
       return false;
     }
   }
 
-  function loadStockPayload(data, restoreRound = null) {
-    let chosenStart = null;
-    if (!restoreRound || restoreRound.code !== data.code) {
-      chosenStart = pickStartIndexForStock(data);
-      if (chosenStart === null) return false;
-    }
-
-    replayState = null;
+  function loadStockPayload(data, restoreRound = null, customStartIdx = null) {
     stockData = data;
     pendingPt = null;
     selectedDrawId = null;
@@ -1366,14 +1274,19 @@
 
     if (restoreRound && restoreRound.code === data.code) {
       round = { drawings: [], ...restoreRound };
+      round.currentIdx = Math.min(data.candles.length - 1, Math.max(0, round.currentIdx));
     } else {
+      const total = data.candles.length;
+      const fallbackStart = Math.min(total - 1, Math.max(data.startIdx2018 ?? 60, 60));
+      const startIdx = customStartIdx !== null ? customStartIdx : fallbackStart;
+
       round = {
         roundNo: account.roundNo,
         code: data.code,
         name: data.name,
         market: data.market,
-        startIdx: chosenStart,
-        currentIdx: chosenStart,
+        startIdx,
+        currentIdx: startIdx,
         startBalance: account.balance,
         cash: account.balance,
         qty: 0,
@@ -1381,6 +1294,7 @@
         realizedPnl: 0,
         hasEntered: false,
         status: 'playing',
+        isHistoryReview: false,
         endReason: '',
         endIdx: null,
         pendingOrders: [],
@@ -1389,17 +1303,17 @@
       };
     }
 
-    rebuildChartSeries();
-    inspectIdx = chartSeries.currentIdx;
-    viewCount = uiPrefs.timeframe === 'W'
-      ? Math.min(Math.max(40, chartSeries.candles.length + 4), 140)
-      : (window.innerWidth < 680 ? 55 : 100);
-    viewEnd = chartSeries.currentIdx + 4;
+    rebuildViewSeries();
+    const lastV = viewSeries.candles.length - 1;
+    inspectViewIdx = lastV;
+    viewCount = Math.min(Math.max(30, viewCount), Math.max(60, lastV + 10));
+    viewEnd = lastV + Math.max(2, Math.round(viewCount * 0.05));
+
     saveAll();
     updateUI();
     syncViewportHeight();
 
-    if (round.status === 'playing' && round.cash < stockData.candles[round.currentIdx][4]) {
+    if (!round.isHistoryReview && round.status === 'playing' && round.cash < stockData.candles[round.currentIdx][4]) {
       if (account.balance < BUST_THRESHOLD) {
         account.isBust = true;
         saveAll();
@@ -1408,10 +1322,12 @@
         showToast('현재 잔고로 1주 매수가 어렵습니다. 공개·패스하거나 새 게임을 시작하세요.');
       }
     }
-    return true;
   }
 
   async function startNewRandomRound() {
+    if (round && round.isHistoryReview) {
+      suspendedRound = null;
+    }
     if (account.isBust || account.balance < BUST_THRESHOLD) {
       account.isBust = true;
       saveAll();
@@ -1423,155 +1339,128 @@
       return;
     }
 
-    const eligible = getFilteredManifestStocks(settings);
+    const eligible = getFilteredStockPool();
     if (!eligible.length) {
-      showToast('설정한 필터 조건에 맞는 종목이 없습니다. 필터를 조정해 주세요.');
-      openFilterModal();
+      showToast('설정한 필터 조건에 맞는 종목이 없습니다. 설정·필터를 완화해 주세요.');
+      openSettingsModal();
       return;
     }
 
     const pool = eligible.filter(s => !account.recentCodes.includes(s.code));
-    const candidates = [...(pool.length ? pool : eligible)];
+    const candidates = (pool.length ? pool : eligible).slice();
 
+    // Try up to 15 candidates to guarantee exact date range match inside stock candles
     for (let attempt = 0; attempt < Math.min(15, candidates.length); attempt++) {
       const idx = Math.floor(Math.random() * candidates.length);
       const pick = candidates.splice(idx, 1)[0];
-      const ok = await loadStockByCode(pick.code, null);
-      if (ok) {
-        account.recentCodes = [pick.code, ...account.recentCodes].slice(0, Math.min(25, Math.floor(eligible.length / 2)));
-        saveAll();
-        const fltTag = hasActiveFilters() ? ' [필터적용]' : '';
-        showToast(`#${account.roundNo} 새 종목 시작${fltTag} (잔고 ${fmtShortWon(account.balance)})`);
-        return;
-      }
+      try {
+        const res = await fetch(`./data/stocks/${pick.code}.json`, { cache: 'no-store' });
+        if (!res.ok) continue;
+        const data = await res.json();
+        const startIdx = pickStartIndexForStock(data);
+        if (startIdx !== null) {
+          account.recentCodes = [pick.code, ...account.recentCodes].slice(0, Math.min(25, Math.floor(eligible.length / 2)));
+          loadStockPayload(data, null, startIdx);
+          SFX.reveal();
+          showToast(`#${account.roundNo} 새 블라인드 종목 시작 (잔고 ${fmtShortWon(account.balance)})`);
+          return;
+        }
+      } catch {}
     }
-    showToast('선택한 기간에 해당하는 거래일 데이터가 부족합니다. 기간 필터를 넓혀 주세요.');
-    openFilterModal();
+
+    showToast('선택한 기간·잔여봉 조건을 만족하는 구간을 찾지 못했습니다. 필터를 조정해 주세요.');
+    openSettingsModal();
   }
 
-  // ---------- History Replay Mode (View Past Stock & Return) ----------
-  function findIdxByDate(candles, dateStr, fallback) {
-    if (!dateStr) return fallback;
-    const exact = candles.findIndex(c => c[0] >= dateStr);
-    return exact >= 0 ? exact : fallback;
-  }
-
-  function requestHistoryReplay(entry) {
+  // ---------- History Chart Review & Return to Active Chart ----------
+  async function openHistoryChartReview(entry) {
     if (!entry || !entry.code) return;
-    pendingReplayEntry = entry;
-    const tag = entry.result === 'win' ? '승리' : entry.result === 'lose' ? '패배' : '공개·패스';
-    const pnlLine = entry.result === 'pass'
-      ? '관망 패스'
-      : `${entry.pnl >= 0 ? '+' : ''}${fmtWon(entry.pnl)} (${entry.pct >= 0 ? '+' : ''}${entry.pct}%)`;
-    document.getElementById('confirmReplayBody').innerHTML = `
-      <b>${entry.name} (${entry.code})</b> 차트로 이동해 복기할까요?<br/>
-      <span style="color:var(--muted); font-size:12px;">
-        구간: ${entry.period} · 결과: ${tag} (${pnlLine})
-      </span>`;
-    openModal('confirmReplayModal');
-  }
+    const ok = confirm(
+      `[${entry.name} (${entry.code})] 차트를 복기하시겠습니까?\n` +
+      `기간: ${entry.period}\n\n` +
+      `※ 현재 진행 중이던 차트는 임시 보관되며 상단 버튼으로 언제든 돌아올 수 있습니다.`
+    );
+    if (!ok) return;
 
-  async function enterHistoryReplay(entry) {
+    // Suspend current active round only if not already in review mode
+    if (round && !round.isHistoryReview) {
+      suspendedRound = JSON.parse(JSON.stringify(round));
+    }
+
     try {
-      const data = await fetchStockJSON(entry.code);
+      const res = await fetch(`./data/stocks/${entry.code}.json`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+
       const candles = data.candles;
       const parts = (entry.period || '').split('~').map(s => s.trim());
+      let sIdx = entry.startIdx;
+      let eIdx = entry.endIdx;
+      if (sIdx == null || sIdx >= candles.length) {
+        sIdx = parts[0] ? candles.findIndex(c => c[0] >= parts[0]) : (data.startIdx2018 ?? 60);
+        if (sIdx < 0) sIdx = Math.min(candles.length - 1, data.startIdx2018 ?? 60);
+      }
+      if (eIdx == null || eIdx >= candles.length) {
+        eIdx = parts[1] ? candles.findIndex(c => c[0] >= parts[1]) : sIdx;
+        if (eIdx < 0) eIdx = sIdx;
+      }
 
-      const startIdx = Number.isInteger(entry.startIdx)
-        ? Math.min(entry.startIdx, candles.length - 1)
-        : findIdxByDate(candles, parts[0], Math.max(0, candles.length - 120));
-      const endIdx = Number.isInteger(entry.endIdx)
-        ? Math.min(entry.endIdx, candles.length - 1)
-        : findIdxByDate(candles, parts[1], startIdx);
+      const resolvedTrades = (entry.trades || []).map(t => {
+        let tIdx = t.idx;
+        if (tIdx == null && t.date) {
+          tIdx = candles.findIndex(c => c[0] >= t.date);
+          if (tIdx < 0) tIdx = sIdx;
+        }
+        return { ...t, idx: tIdx ?? sIdx };
+      });
 
-      // Snapshot active view ONLY if entering replay from normal mode
-      const savedView = replayState ? replayState.savedView : {
-        viewCount, viewEnd, inspectIdx, timeframe: uiPrefs.timeframe
-      };
-
-      const repRound = {
+      const reviewRound = {
         roundNo: entry.roundNo || 0,
         code: data.code,
         name: data.name,
         market: data.market,
-        startIdx,
-        currentIdx: Math.max(startIdx, endIdx),
-        endIdx: Math.max(startIdx, endIdx),
-        startBalance: account.initialSeed,
+        startIdx: sIdx,
+        currentIdx: Math.max(sIdx, Math.min(candles.length - 1, eIdx)),
+        startBalance: account.balance,
         cash: account.balance,
         qty: 0,
         avgPrice: 0,
         realizedPnl: entry.pnl || 0,
-        hasEntered: entry.result !== 'pass',
-        status: 'replay',
-        origResult: entry.result,
-        origPct: entry.pct || 0,
-        endReason: entry.reason || '',
+        hasEntered: resolvedTrades.length > 0,
+        status: entry.result === 'pass' ? 'passed' : entry.result,
+        isHistoryReview: true,
+        endReason: entry.reason || '히스토리 복기',
+        endIdx: eIdx,
         pendingOrders: [],
-        trades: (entry.trades || []).map(t => ({ ...t })),
-        drawings: (entry.drawings || []).map(d => ({ ...d })),
+        trades: resolvedTrades,
+        drawings: [],
       };
 
-      replayState = {
-        entryId: entry.id,
-        entry,
-        stockData: data,
-        round: repRound,
-        savedView,
-      };
-
-      pendingPt = null;
-      selectedDrawId = null;
-      setActiveTool('none');
-      rebuildChartSeries();
-      inspectIdx = chartSeries.currentIdx;
-      viewCount = uiPrefs.timeframe === 'W'
-        ? Math.min(Math.max(40, chartSeries.candles.length + 4), 140)
-        : (window.innerWidth < 680 ? 60 : 105);
-      viewEnd = chartSeries.currentIdx + 4;
-
-      SFX.play('click');
-      updateUI();
-      syncViewportHeight();
-      showToast(`복기 모드: ${data.name} — 이후 1봉/+5봉으로 후속 흐름을 볼 수 있습니다.`);
+      closeModal('statsModal');
+      loadStockPayload(data, reviewRound);
+      SFX.reveal();
+      showToast(`복기 모드: ${data.name} — 이후 1봉/+5봉으로 주가 흐름을 확인할 수 있습니다.`);
     } catch {
       showToast('해당 종목의 차트 데이터를 불러오지 못했습니다.');
     }
   }
 
-  function exitHistoryReplay() {
-    if (!replayState) return;
-    const sv = replayState.savedView;
-    replayState = null;
-    pendingPt = null;
-    selectedDrawId = null;
-    setActiveTool('none');
-
-    if (sv && sv.timeframe) {
-      uiPrefs.timeframe = sv.timeframe;
-      updateTimeframeUI();
+  async function returnToSuspendedRound() {
+    if (!suspendedRound) {
+      await startNewRandomRound();
+      return;
     }
-    rebuildChartSeries();
-    if (sv) {
-      viewCount = sv.viewCount;
-      viewEnd = sv.viewEnd;
-      inspectIdx = Math.min(chartSeries.currentIdx, sv.inspectIdx ?? chartSeries.currentIdx);
-    } else {
-      inspectIdx = chartSeries.currentIdx;
-      viewEnd = chartSeries.currentIdx + 4;
+    const restore = suspendedRound;
+    suspendedRound = null;
+    const ok = await loadStockByCode(restore.code, restore);
+    if (ok) {
+      SFX.order();
+      showToast('진행 중이던 차트로 복귀했습니다.');
     }
-
-    SFX.play('click');
-    updateUI();
-    syncViewportHeight();
-    showToast('진행 중이던 차트로 돌아왔습니다.');
   }
 
   // ---------- Trading & Account Continuity Engine ----------
-  function currentDailyBar() {
-    const sd = curStock(), rd = curRound();
-    return sd.candles[rd.currentIdx];
-  }
+  function currentDailyBar() { return stockData.candles[round.currentIdx]; }
 
   function calcEffectiveMaxLossAmt() {
     const limits = [];
@@ -1581,7 +1470,7 @@
   }
 
   function calcAutoStopPrice() {
-    if (isReplay() || !round || round.qty <= 0) return null;
+    if (!round || round.qty <= 0 || round.isHistoryReview) return null;
     const maxLoss = calcEffectiveMaxLossAmt();
     if (maxLoss <= 0) return null;
     const remainingRoom = maxLoss + round.realizedPnl;
@@ -1590,7 +1479,7 @@
   }
 
   function executeBuy(price, cashPct, reason) {
-    if (isReplay() || round.status !== 'playing') return false;
+    if (round.status !== 'playing' || round.isHistoryReview) return false;
     const budget = round.cash * (cashPct / 100);
     const qty = Math.floor(budget / price);
     if (qty <= 0) {
@@ -1613,11 +1502,12 @@
       reason,
       pnl: 0,
     });
+    SFX.buy();
     return true;
   }
 
   function executeSell(price, sharePct, reason, forceAll = false) {
-    if (isReplay() || round.status !== 'playing' || round.qty <= 0) return false;
+    if (round.status !== 'playing' || round.qty <= 0 || round.isHistoryReview) return false;
     let qty = forceAll || sharePct >= 100 ? round.qty : Math.floor(round.qty * (sharePct / 100));
     if (qty <= 0) qty = Math.min(1, round.qty);
     const gross = qty * price;
@@ -1639,7 +1529,8 @@
       reason,
       pnl: Math.round(pnl),
     });
-    return { ok: true, pnl };
+    if (pnl >= 0) SFX.sellProfit(); else SFX.sellLoss();
+    return true;
   }
 
   function recordRoundAndAdvanceAccount(result, reason) {
@@ -1664,7 +1555,6 @@
       bars: round.endIdx - round.startIdx,
       reason,
       trades: round.trades.map(t => ({ ...t })),
-      drawings: (round.drawings || []).map(d => ({ ...d })),
     };
 
     account.sessionRounds.unshift(entry);
@@ -1692,8 +1582,9 @@
     round.status = isWin ? 'win' : 'lose';
     recordRoundAndAdvanceAccount(round.status, reason);
 
-    if (account.isBust) SFX.play('bust');
-    else SFX.play(isWin ? 'win' : 'lose');
+    if (account.isBust) SFX.bust();
+    else if (isWin) SFX.win();
+    else SFX.lose();
 
     saveAll();
     updateUI();
@@ -1702,45 +1593,43 @@
   }
 
   function revealAndPassRound() {
-    if (isReplay() || !round || round.status !== 'playing' || round.hasEntered) return;
+    if (!round || round.status !== 'playing' || round.hasEntered || round.isHistoryReview) return;
     round.pendingOrders = [];
     round.endIdx = round.currentIdx;
     round.endReason = '종목 공개 (관망 패스)';
     round.status = 'passed';
     recordRoundAndAdvanceAccount('pass', round.endReason);
+    SFX.reveal();
 
-    SFX.play('reveal');
     saveAll();
     updateUI();
     drawChart();
     showToast(`공개: ${round.name} (${round.code}) · ${currentDailyBar()[0]}`);
   }
 
-  function stepOneBar(silent = false) {
-    const sd = curStock();
-    const rd = curRound();
-    if (!sd || !rd) return { stop: true, event: false };
-
-    if (rd.currentIdx >= sd.candles.length - 1) {
+  function stepOneBar(silentTick = false) {
+    if (!stockData || !round) return true;
+    if (round.currentIdx >= stockData.candles.length - 1) {
       showToast('이 종목의 마지막 데이터에 도달했습니다.');
-      return { stop: true, event: false };
+      return true;
     }
 
-    const prevCurBar = chartSeries.currentIdx;
-    const wasAtRight = viewEnd >= prevCurBar - 2;
-    rd.currentIdx += 1;
-    rebuildChartSeries();
-    if (wasAtRight) viewEnd = chartSeries.currentIdx + 4;
-    inspectIdx = chartSeries.currentIdx;
+    const prevLastV = viewSeries ? viewSeries.candles.length - 1 : 0;
+    const wasAtRight = viewEnd >= prevLastV - 2;
 
-    // History Replay or post-finish review mode: just advance chart
-    if (isReplay() || rd.status !== 'playing') {
-      const hitEnd = rd.currentIdx >= sd.candles.length - 1;
-      if (!isReplay()) saveAll();
-      updateUI();
-      drawChart();
+    round.currentIdx += 1;
+    rebuildViewSeries();
+
+    const newLastV = viewSeries.candles.length - 1;
+    if (wasAtRight) viewEnd = newLastV + Math.max(2, Math.round(viewCount * 0.05));
+    inspectViewIdx = newLastV;
+
+    if (round.status !== 'playing' || round.isHistoryReview) {
+      if (!silentTick) SFX.step();
+      const hitEnd = round.currentIdx >= stockData.candles.length - 1;
+      saveAll(); updateUI(); drawChart();
       if (hitEnd) showToast('이 종목의 마지막 데이터에 도달했습니다.');
-      return { stop: hitEnd, event: false };
+      return hitEnd;
     }
 
     const [, o, h, l, c] = currentDailyBar();
@@ -1752,7 +1641,7 @@
         const fill = Math.min(o, autoStopPrice);
         executeSell(fill, 100, '최대손실 한도 도달', true);
         finishRound(`최대 손실 한도 도달 (${fmtNum(fill)}원 자동 청산)`, true);
-        return { stop: true, event: true };
+        return true;
       }
 
       const slOrders = round.pendingOrders.filter(ord => ord.type === 'SL').sort((a, b) => b.price - a.price);
@@ -1760,16 +1649,15 @@
         if (round.qty <= 0) break;
         if (l <= ord.price) {
           const fill = Math.min(o, ord.price);
-          const res = executeSell(fill, ord.pct, `손절예약(${fmtNum(ord.price)})`);
+          executeSell(fill, ord.pct, `손절예약(${fmtNum(ord.price)})`);
           round.pendingOrders = round.pendingOrders.filter(x => x.id !== ord.id);
           eventOccurred = true;
-          if (round.qty > 0 && res) SFX.play(res.pnl >= 0 ? 'sellProfit' : 'sellLoss');
           showToast(`손절 예약 체결: ${fmtNum(fill)}원`);
         }
       }
       if (round.hasEntered && round.qty === 0) {
         finishRound('손절 예약 전량 체결');
-        return { stop: true, event: true };
+        return true;
       }
     }
 
@@ -1779,16 +1667,15 @@
         if (round.qty <= 0) break;
         if (h >= ord.price) {
           const fill = Math.max(o, ord.price);
-          const res = executeSell(fill, ord.pct, `익절예약(${fmtNum(ord.price)})`);
+          executeSell(fill, ord.pct, `익절예약(${fmtNum(ord.price)})`);
           round.pendingOrders = round.pendingOrders.filter(x => x.id !== ord.id);
           eventOccurred = true;
-          if (round.qty > 0 && res) SFX.play(res.pnl >= 0 ? 'sellProfit' : 'sellLoss');
           showToast(`익절 예약 체결: ${fmtNum(fill)}원`);
         }
       }
       if (round.hasEntered && round.qty === 0) {
         finishRound('익절 예약 전량 청산');
-        return { stop: true, event: true };
+        return true;
       }
     }
 
@@ -1798,7 +1685,6 @@
         const fill = Math.min(o, ord.price);
         if (executeBuy(fill, ord.pct, `지정가매수(${fmtNum(ord.price)})`)) {
           eventOccurred = true;
-          SFX.play('buy');
           showToast(`지정가 매수 체결: ${fmtNum(fill)}원`);
         }
         round.pendingOrders = round.pendingOrders.filter(x => x.id !== ord.id);
@@ -1809,28 +1695,23 @@
       if (round.qty > 0) {
         executeSell(c, 100, '데이터 종료 강제청산', true);
         finishRound('과거 데이터 끝 도달 (종가 정산)');
-        return { stop: true, event: true };
+        return true;
       } else {
         revealAndPassRound();
-        return { stop: true, event: true };
+        return true;
       }
     }
 
-    if (!silent && !eventOccurred) SFX.play('tick');
+    if (!eventOccurred && !silentTick) SFX.step();
     saveAll(); updateUI(); drawChart();
-    return { stop: eventOccurred, event: eventOccurred };
+    return eventOccurred;
   }
 
   function stepBars(n) {
-    let anyEvent = false;
-    let stepped = 0;
+    if (n > 1) SFX.skip5();
     for (let i = 0; i < n; i++) {
-      const r = stepOneBar(n > 1);
-      stepped++;
-      if (r.event) anyEvent = true;
-      if (r.stop) break;
+      if (stepOneBar(n > 1)) break;
     }
-    if (n > 1 && stepped > 0 && !anyEvent) SFX.play('fastTick');
   }
 
   // ---------- UI Rendering ----------
@@ -1863,23 +1744,30 @@
     });
   }
 
-  function updateSoundUI() {
-    const btn = document.getElementById('btnSound');
-    btn.textContent = uiPrefs.soundOn ? '🔊' : '🔇';
-    btn.classList.toggle('active', uiPrefs.soundOn);
-  }
+  function updateToolbarToggleUI() {
+    const magBtn = document.getElementById('btnMagnet');
+    magBtn.classList.toggle('mag-on', uiPrefs.magnet);
+    magBtn.textContent = uiPrefs.magnet ? '자석 ON' : '자석 OFF';
 
-  function updateTimeframeUI() {
-    const btn = document.getElementById('btnTimeframe');
-    btn.textContent = uiPrefs.timeframe === 'W' ? '주봉' : '일봉';
-    btn.classList.toggle('tf-w', uiPrefs.timeframe === 'W');
-  }
+    const tfBtn = document.getElementById('btnTimeframe');
+    tfBtn.textContent = uiPrefs.timeframe === 'W' ? '주봉' : '일봉';
+    tfBtn.classList.toggle('active', uiPrefs.timeframe === 'W');
 
-  function updateFilterBtnUI() {
-    const btn = document.getElementById('btnFilter');
-    const on = hasActiveFilters();
-    btn.classList.toggle('active', on);
-    btn.textContent = on ? '필터 ON' : '필터';
+    const logBtn = document.getElementById('btnLogScale');
+    logBtn.classList.toggle('on-blue', uiPrefs.logScale);
+    logBtn.textContent = uiPrefs.logScale ? '로그 ON' : '로그';
+
+    const idxBtn = document.getElementById('btnIndexToggle');
+    idxBtn.classList.toggle('on-blue', uiPrefs.showIndex);
+    idxBtn.textContent = uiPrefs.showIndex ? '지수 ON' : '지수';
+
+    const sndBtn = document.getElementById('btnSound');
+    sndBtn.textContent = uiPrefs.soundOn ? '🔊' : '🔇';
+
+    const setBtn = document.getElementById('btnSettings');
+    const fltOn = isFilterActive();
+    setBtn.classList.toggle('filter-on', fltOn);
+    setBtn.textContent = fltOn ? '필터ON' : '설정·필터';
   }
 
   function setActiveTool(tool) {
@@ -1906,16 +1794,9 @@
     drawChart();
   }
 
-  function updateMagnetUI() {
-    const btn = document.getElementById('btnMagnet');
-    btn.classList.toggle('mag-on', uiPrefs.magnet);
-    btn.textContent = uiPrefs.magnet ? '자석 ON' : '자석 OFF';
-  }
-
   function getSelectedDrawing() {
-    const rd = curRound();
-    if (!rd || !rd.drawings || selectedDrawId === null) return null;
-    return rd.drawings.find(d => d.id === selectedDrawId) || null;
+    if (!round || !round.drawings || selectedDrawId === null) return null;
+    return round.drawings.find(d => d.id === selectedDrawId) || null;
   }
 
   function updateFloatingDrawBars() {
@@ -1946,85 +1827,74 @@
   }
 
   function updateUI() {
-    const sd = curStock();
-    const rd = curRound();
-    if (!sd || !rd) return;
-
+    if (!stockData || !round) return;
     const bar = currentDailyBar();
     const curPrice = bar[4];
-    const inReplay = isReplay();
-    const isPlaying = !inReplay && rd.status === 'playing';
+    const isReview = Boolean(round.isHistoryReview);
+    const isPlaying = !isReview && round.status === 'playing';
 
-    // Replay Banner
-    const repBanner = document.getElementById('replayBanner');
-    repBanner.classList.toggle('open', inReplay);
-    if (inReplay) {
-      const origLbl = rd.origResult === 'win' ? '승리' : rd.origResult === 'lose' ? '패배' : '공개·패스';
-      const pnlStr = rd.origResult === 'pass'
-        ? '관망'
-        : `${rd.realizedPnl >= 0 ? '+' : ''}${fmtShortWon(rd.realizedPnl)} (${rd.origPct >= 0 ? '+' : ''}${rd.origPct}%)`;
-      document.getElementById('replayInfo').textContent =
-        `복기 중: ${rd.name} (${rd.code}) · ${origLbl} ${pnlStr}`;
+    // History Review Banner
+    const revBanner = document.getElementById('reviewBanner');
+    revBanner.classList.toggle('open', isReview);
+    if (isReview) {
+      document.getElementById('reviewBannerText').textContent = `히스토리 복기 중: ${round.name} (${round.endReason})`;
     }
 
     // Header
     const badge = document.getElementById('modeBadge');
     const title = document.getElementById('stockTitle');
-    if (inReplay) {
+    if (isReview) {
       badge.textContent = '복기';
-      badge.className = 'badge replay';
-      title.textContent = `${rd.name} (${rd.code}) · ${bar[0]}`;
+      badge.className = 'badge review';
+      title.textContent = `${round.name} (${round.code}) · ${bar[0]}`;
     } else if (account.isBust && !isPlaying) {
       badge.textContent = '깡통';
       badge.className = 'badge bust';
-      title.textContent = `${rd.name} (${rd.code}) · ${bar[0]}`;
+      title.textContent = `${round.name} (${round.code}) · ${bar[0]}`;
     } else if (isPlaying) {
-      badge.textContent = `R${rd.roundNo}`;
+      badge.textContent = `R${round.roundNo}`;
       badge.className = 'badge';
-      title.textContent = `비공개 · D+${rd.currentIdx - rd.startIdx} (${rd.market})`;
+      title.textContent = `비공개 · D+${round.currentIdx - round.startIdx} (${round.market})`;
     } else {
-      badge.textContent = rd.status === 'win' ? '승리' : rd.status === 'lose' ? '패배' : '공개';
+      badge.textContent = round.status === 'win' ? '승리' : round.status === 'lose' ? '패배' : '공개';
       badge.className = 'badge revealed';
-      title.textContent = `${rd.name} (${rd.code}) · ${bar[0]}`;
+      title.textContent = `${round.name} (${round.code}) · ${bar[0]}`;
     }
 
-    // Status bar (always reflects active account/round)
-    const activeRd = round;
-    const activeCurPrice = stockData ? stockData.candles[activeRd.currentIdx][4] : curPrice;
-    document.getElementById('statCash').textContent = fmtShortWon(activeRd.cash);
-
-    const posVal = activeRd.qty * activeCurPrice;
-    if (activeRd.qty > 0) {
-      document.getElementById('statPos').textContent = `${fmtNum(activeRd.qty)}주/${fmtNum(activeRd.avgPrice)}`;
-      const unreal = (activeCurPrice - activeRd.avgPrice) * activeRd.qty;
-      const unrealPct = ((activeCurPrice - activeRd.avgPrice) / activeRd.avgPrice) * 100;
+    // Status bar
+    document.getElementById('statCash').textContent = fmtShortWon(isReview ? account.balance : round.cash);
+    const posVal = isReview ? 0 : round.qty * curPrice;
+    if (!isReview && round.qty > 0) {
+      document.getElementById('statPos').textContent = `${fmtNum(round.qty)}주/${fmtNum(round.avgPrice)}`;
+      const unreal = (curPrice - round.avgPrice) * round.qty;
+      const unrealPct = ((curPrice - round.avgPrice) / round.avgPrice) * 100;
       const el = document.getElementById('statUnreal');
       el.textContent = `${unreal >= 0 ? '+' : ''}${fmtShortWon(unreal)}(${unrealPct >= 0 ? '+' : ''}${unrealPct.toFixed(1)}%)`;
       el.className = 'stat-val ' + (unreal > 0 ? 'pos-up' : unreal < 0 ? 'pos-down' : '');
     } else {
-      document.getElementById('statPos').textContent = '미보유';
+      document.getElementById('statPos').textContent = isReview ? '복기 중' : '미보유';
       const el = document.getElementById('statUnreal');
       el.textContent = '0원 (0.0%)';
       el.className = 'stat-val';
     }
 
-    const totalEquity = activeRd.cash + posVal;
+    const totalEquity = isReview ? account.balance : (round.cash + posVal);
     const eqPct = account.initialSeed > 0 ? ((totalEquity - account.initialSeed) / account.initialSeed) * 100 : 0;
     const eqEl = document.getElementById('statEquity');
     eqEl.textContent = `${fmtShortWon(totalEquity)}(${eqPct >= 0 ? '+' : ''}${eqPct.toFixed(1)}%)`;
     eqEl.className = 'stat-val ' + (eqPct > 0 ? 'pos-up' : eqPct < 0 ? 'pos-down' : '');
 
-    // Pending orders strip (hidden in replay mode)
+    // Pending orders strip
     const strip = document.getElementById('ordersStrip');
     strip.innerHTML = '';
-    if (!inReplay) {
-      const autoStop = calcAutoStopPrice();
-      if (isPlaying && autoStop !== null) {
-        const chip = document.createElement('span');
-        chip.className = 'order-chip sl';
-        chip.textContent = `자동한도 ${fmtNum(autoStop)}원`;
-        strip.appendChild(chip);
-      }
+    const autoStop = calcAutoStopPrice();
+    if (isPlaying && autoStop !== null) {
+      const chip = document.createElement('span');
+      chip.className = 'order-chip sl';
+      chip.textContent = `자동한도 ${fmtNum(autoStop)}원`;
+      strip.appendChild(chip);
+    }
+    if (!isReview) {
       round.pendingOrders.forEach(ord => {
         const chip = document.createElement('span');
         const cls = ord.type === 'BUY' ? 'buy' : ord.type === 'TP' ? 'tp' : 'sl';
@@ -2039,15 +1909,15 @@
       });
     }
 
-    // Bottom Trade Controls
+    // Bottom buttons
     document.getElementById('btnManualBuy').disabled = !isPlaying || round.cash < curPrice;
     document.getElementById('btnManualSell').disabled = !isPlaying || round.qty <= 0;
     document.getElementById('btnPendingOrder').disabled = !isPlaying;
 
     const revBtn = document.getElementById('btnRevealOrNext');
-    if (inReplay) {
-      revBtn.textContent = '차트 복귀';
-      revBtn.className = 'btn btn-sky';
+    if (isReview) {
+      revBtn.textContent = '◀ 차트복귀';
+      revBtn.className = 'btn btn-next';
       revBtn.disabled = false;
     } else if (isPlaying && !round.hasEntered) {
       revBtn.textContent = '공개·패스';
@@ -2064,17 +1934,14 @@
     }
 
     const slBtn = document.getElementById('btnQuickSL');
-    if (inReplay) {
-      slBtn.textContent = '이전 차트';
-      slBtn.className = 'btn btn-sky';
-      slBtn.disabled = false;
+    if (isReview) {
+      slBtn.textContent = '복기모드';
+      slBtn.disabled = true;
     } else if (isPlaying) {
       slBtn.textContent = '손절선';
-      slBtn.className = 'btn btn-pending';
       slBtn.disabled = round.qty <= 0;
     } else {
       slBtn.textContent = round.status === 'passed' ? '다음종목' : '결과표';
-      slBtn.className = 'btn btn-pending';
       slBtn.disabled = false;
     }
 
@@ -2082,12 +1949,9 @@
     capsule.classList.toggle('review', !isPlaying);
     document.getElementById('btnStep1').textContent = isPlaying ? '다음 1봉 ▶' : '이후 1봉 ▶';
     document.getElementById('btnStep5').textContent = '+5봉 ▶▶';
-
     document.getElementById('btnSubMode').textContent = uiPrefs.subMode === 'tv' ? '거래대금' : '거래량';
-    updateTimeframeUI();
-    updateFilterBtnUI();
-    updateSoundUI();
 
+    updateToolbarToggleUI();
     updateInspectBar();
     updateFloatingDrawBars();
     renderSidePanel();
@@ -2096,7 +1960,8 @@
 
   function renderSidePanel() {
     if (!round) return;
-    const liveSessPnl = account.sessionRealizedPnl + (round.status === 'playing' ? round.realizedPnl : 0);
+    const activeRef = round.isHistoryReview && suspendedRound ? suspendedRound : round;
+    const liveSessPnl = account.sessionRealizedPnl + (!activeRef.isHistoryReview && activeRef.status === 'playing' ? activeRef.realizedPnl : 0);
     const liveSessPct = account.initialSeed > 0 ? (liveSessPnl / account.initialSeed) * 100 : 0;
 
     const spEl = document.getElementById('sideSessPnl');
@@ -2114,11 +1979,13 @@
     let html = '';
 
     if (round.trades.length > 0) {
-      const curLabel = round.status === 'playing' ? `R${round.roundNo} 진행 중` : `R${round.roundNo} ${round.name}`;
+      const curLabel = round.isHistoryReview
+        ? `[복기] ${round.name}`
+        : round.status === 'playing' ? `R${round.roundNo} 진행 중` : `R${round.roundNo} ${round.name}`;
       html += `<div style="font-size:10px; color:var(--accent); font-weight:700; padding:1px 2px 0;">${curLabel}</div>`;
       [...round.trades].reverse().forEach(t => {
         const isBuy = t.type === 'BUY';
-        const timeLbl = round.status === 'playing' ? `D+${t.relDay}` : t.date.slice(2);
+        const timeLbl = (!round.isHistoryReview && round.status === 'playing') ? `D+${t.relDay}` : (t.date || '').slice(2);
         const pnlStr = !isBuy ? `<span class="${t.pnl >= 0 ? 'pos-up' : 'pos-down'}">${t.pnl >= 0 ? '+' : ''}${fmtShortWon(t.pnl)}</span>` : '';
         html += `
           <div class="trade-card ${isBuy ? 'buy' : 'sell'}">
@@ -2136,16 +2003,12 @@
       account.sessionRounds.forEach(r => {
         const cls = r.result === 'win' ? 'round-win' : r.result === 'lose' ? 'round-lose' : 'round-pass';
         const tag = r.result === 'win' ? '승' : r.result === 'lose' ? '패' : '공개';
-        const isCurRep = replayState && replayState.entryId === r.id;
         const pnlTxt = r.result === 'pass'
           ? '관망'
           : `<span class="${r.pnl >= 0 ? 'pos-up' : 'pos-down'}">${r.pnl >= 0 ? '+' : ''}${fmtShortWon(r.pnl)} (${r.pct >= 0 ? '+' : ''}${r.pct}%)</span>`;
         html += `
-          <div class="trade-card ${cls} clickable ${isCurRep ? 'replaying' : ''}" data-replay-id="${r.id}">
-            <div class="tc-top">
-              <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">R${r.roundNo} ${r.name} [${tag}]</span>
-              <span class="chart-link-tag">${isCurRep ? '보는중' : '차트'}</span>
-            </div>
+          <div class="trade-card clickable ${cls}" data-review-sess="${r.id}">
+            <div class="tc-top"><span>R${r.roundNo} ${r.name} [${tag}]</span><span style="color:#38bdf8; font-size:9.5px;">차트↗</span></div>
             <div class="tc-sub">${pnlTxt} · 체결 ${r.trades.length}회</div>
           </div>`;
       });
@@ -2156,39 +2019,44 @@
     }
     listEl.innerHTML = html;
 
-    listEl.querySelectorAll('[data-replay-id]').forEach(card => {
+    listEl.querySelectorAll('[data-review-sess]').forEach(card => {
       card.onclick = () => {
-        const id = Number(card.dataset.replayId);
+        const id = Number(card.dataset.reviewSess);
         const entry = account.sessionRounds.find(x => x.id === id);
-        if (entry) requestHistoryReplay(entry);
+        if (entry) openHistoryChartReview(entry);
       };
     });
   }
 
   function updateInspectBar() {
-    const rd = curRound();
-    if (!rd || !chartSeries.candles.length) return;
-    const idx = Math.max(0, Math.min(chartSeries.currentIdx, inspectIdx ?? chartSeries.currentIdx));
-    const b = chartSeries.candles[idx];
-    const prev = idx > 0 ? chartSeries.candles[idx - 1] : null;
+    if (!viewSeries || !round) return;
+    const candles = viewSeries.candles;
+    const vIdx = Math.max(0, Math.min(candles.length - 1, inspectViewIdx ?? (candles.length - 1)));
+    const b = candles[vIdx];
+    const prev = vIdx > 0 ? candles[vIdx - 1] : null;
     const chgPct = prev ? ((b[4] - prev[4]) / prev[4]) * 100 : 0;
     const chgCls = chgPct > 0 ? 'pos-up' : chgPct < 0 ? 'pos-down' : '';
+    const dIdx = viewToDailyIdx(vIdx);
+    const rel = dIdx - round.startIdx;
+    const blindMode = !round.isHistoryReview && round.status === 'playing';
+    const labelDate = blindMode
+      ? (uiPrefs.timeframe === 'W' ? `W${Math.floor(rel / 5) >= 0 ? '+' + Math.floor(rel / 5) : Math.floor(rel / 5)}` : `D${rel >= 0 ? '+' + rel : rel}`)
+      : b[0];
 
-    const isBlind = !isReplay() && rd.status === 'playing';
-    let labelDate = b[0];
-    if (isBlind) {
-      const rel = idx - chartSeries.startIdx;
-      const prefix = uiPrefs.timeframe === 'W' ? 'W' : 'D';
-      labelDate = `${prefix}${rel >= 0 ? '+' + rel : rel}`;
-    } else if (uiPrefs.timeframe === 'W') {
-      labelDate = `[주]${b[0]}`;
+    let idxInfo = '';
+    if (uiPrefs.showIndex && viewSeries.indexCandles[vIdx]) {
+      const ib = viewSeries.indexCandles[vIdx];
+      const pib = vIdx > 0 ? viewSeries.indexCandles[vIdx - 1] : null;
+      const iPct = pib ? ((ib[4] - pib[4]) / pib[4]) * 100 : 0;
+      const iCls = iPct > 0 ? 'pos-up' : iPct < 0 ? 'pos-down' : '';
+      idxInfo = ` · ${viewSeries.marketKey} <b class="${iCls}">${fmtIdxVal(ib[4])}(${iPct >= 0 ? '+' : ''}${iPct.toFixed(1)}%)</b>`;
     }
 
     document.getElementById('inspectBar').innerHTML =
       `<b>${labelDate}</b> ` +
       `시<b>${fmtNum(b[1])}</b> 고<b>${fmtNum(b[2])}</b> 저<b>${fmtNum(b[3])}</b> ` +
       `종<b class="${chgCls}">${fmtNum(b[4])}(${chgPct >= 0 ? '+' : ''}${chgPct.toFixed(1)}%)</b> ` +
-      `량<b>${fmtNum(b[5])}</b> 대금<b style="color:#f59e0b">${fmtTV(b[6])}</b>`;
+      `량<b>${fmtNum(b[5])}</b> 대금<b style="color:#f59e0b">${fmtTV(b[6])}</b>${idxInfo}`;
   }
 
   function showResultModal() {
@@ -2225,37 +2093,14 @@
     openModal('newGameModal');
   }
 
-  function openFilterModal() {
-    document.getElementById('fltMinMarcap').value = settings.filterMinMarcap ?? '';
-    document.getElementById('fltMaxMarcap').value = settings.filterMaxMarcap ?? '';
-    document.getElementById('fltDateFrom').value = settings.filterDateFrom ?? '';
-    document.getElementById('fltDateTo').value = settings.filterDateTo ?? '';
-    updateFilterPreviewCount();
-    openModal('filterModal');
+  // ---------- Scale & Drawing Geometry Helpers ----------
+  function toScale(p) { return uiPrefs.logScale ? Math.log(Math.max(1, p)) : p; }
+  function fromScale(s) { return uiPrefs.logScale ? Math.exp(s) : s; }
+  function layoutX(vIdx) { return ((vIdx - lastLayout.startFloat) / lastLayout.viewCount) * lastLayout.plotW; }
+  function layoutY(price) {
+    const sv = toScale(price);
+    return lastLayout.padTop + (1 - (sv - lastLayout.sMin) / (lastLayout.sMax - lastLayout.sMin)) * lastLayout.mainH;
   }
-
-  function readFilterInputs() {
-    return {
-      filterMinMarcap: document.getElementById('fltMinMarcap').value.trim(),
-      filterMaxMarcap: document.getElementById('fltMaxMarcap').value.trim(),
-      filterDateFrom: document.getElementById('fltDateFrom').value.trim(),
-      filterDateTo: document.getElementById('fltDateTo').value.trim(),
-    };
-  }
-
-  function updateFilterPreviewCount() {
-    const tmp = readFilterInputs();
-    const list = getFilteredManifestStocks(tmp);
-    const total = manifest?.stocks?.length || 0;
-    const el = document.getElementById('fltMatchCount');
-    el.textContent = `${list.length.toLocaleString('ko-KR')}개 / 전체 ${total.toLocaleString('ko-KR')}개`;
-    el.style.color = list.length > 0 ? 'var(--accent)' : '#f87171';
-  }
-
-  // ---------- Geometry & Drawing Interaction Helpers ----------
-  function layoutX(barIdx) { return ((barIdx - lastLayout.startFloat) / lastLayout.viewCount) * lastLayout.plotW; }
-  function layoutY(price) { return lastLayout.padTop + (1 - (price - lastLayout.pMin) / (lastLayout.pMax - lastLayout.pMin)) * lastLayout.mainH; }
-  function drawX(dailyIdx) { return layoutX(dailyIdxToBarIdx(dailyIdx)); }
 
   function distPointToSeg(px, py, x1, y1, x2, y2) {
     const dx = x2 - x1, dy = y2 - y1;
@@ -2268,22 +2113,23 @@
 
   function getDrawHandles(d) {
     if (!lastLayout) return [];
+    const vx1 = layoutX(dailyToViewIdx(d.idx1));
     if (d.type === 'hline') {
       return [{ key: 'h', x: lastLayout.plotW * 0.5, y: layoutY(d.p1) }];
     }
+    const vx2 = layoutX(dailyToViewIdx(d.idx2));
+    const y1 = layoutY(d.p1), y2 = layoutY(d.p2);
     if (d.type === 'rect') {
-      const x1 = drawX(d.idx1), x2 = drawX(d.idx2);
-      const y1 = layoutY(d.p1), y2 = layoutY(d.p2);
       return [
-        { key: 'c1', x: x1, y: y1 },
-        { key: 'c2', x: x2, y: y1 },
-        { key: 'c3', x: x1, y: y2 },
-        { key: 'c4', x: x2, y: y2 },
+        { key: 'c1', x: vx1, y: y1 },
+        { key: 'c2', x: vx2, y: y1 },
+        { key: 'c3', x: vx1, y: y2 },
+        { key: 'c4', x: vx2, y: y2 },
       ];
     }
     return [
-      { key: 'p1', x: drawX(d.idx1), y: layoutY(d.p1) },
-      { key: 'p2', x: drawX(d.idx2), y: layoutY(d.p2) },
+      { key: 'p1', x: vx1, y: y1 },
+      { key: 'p2', x: vx2, y: y2 },
     ];
   }
 
@@ -2301,41 +2147,40 @@
     if (d.type === 'hline') {
       return px <= lastLayout.plotW && Math.abs(py - layoutY(d.p1)) <= 16;
     }
+    const x1 = layoutX(dailyToViewIdx(d.idx1)), x2 = layoutX(dailyToViewIdx(d.idx2));
+    const y1 = layoutY(d.p1), y2 = layoutY(d.p2);
+
     if (d.type === 'measure') {
-      return distPointToSeg(px, py, drawX(d.idx1), layoutY(d.p1), drawX(d.idx2), layoutY(d.p2)) <= 16;
+      return distPointToSeg(px, py, x1, y1, x2, y2) <= 16;
     }
     if (d.type === 'rect') {
-      const x1 = drawX(d.idx1), x2 = drawX(d.idx2);
-      const y1 = layoutY(d.p1), y2 = layoutY(d.p2);
       const minX = Math.min(x1, x2), maxX = Math.max(x1, x2);
       const minY = Math.min(y1, y2), maxY = Math.max(y1, y2);
       if (includeInterior) {
         return px >= minX - 12 && px <= maxX + 12 && py >= minY - 12 && py <= maxY + 12;
       }
-      const nearTop = distPointToSeg(px, py, minX, minY, maxX, minY) <= 16;
-      const nearBot = distPointToSeg(px, py, minX, maxY, maxX, maxY) <= 16;
-      const nearL = distPointToSeg(px, py, minX, minY, minX, maxY) <= 16;
-      const nearR = distPointToSeg(px, py, maxX, minY, maxX, maxY) <= 16;
-      return nearTop || nearBot || nearL || nearR;
+      return distPointToSeg(px, py, minX, minY, maxX, minY) <= 16 ||
+             distPointToSeg(px, py, minX, maxY, maxX, maxY) <= 16 ||
+             distPointToSeg(px, py, minX, minY, minX, maxY) <= 16 ||
+             distPointToSeg(px, py, maxX, minY, maxX, maxY) <= 16;
     }
     if (d.type === 'div5' || d.type === 'fib' || d.type === 'divN') {
-      const xStart = Math.max(0, Math.min(drawX(d.idx1), drawX(d.idx2)));
+      const xStart = Math.max(0, Math.min(x1, x2));
       if (px < xStart - 14 || px > lastLayout.plotW) return false;
       const hi = Math.max(d.p1, d.p2), lo = Math.min(d.p1, d.p2);
-      const yTop = Math.min(layoutY(d.p1), layoutY(d.p2));
-      const yBot = Math.max(layoutY(d.p1), layoutY(d.p2));
+      const yTop = Math.min(y1, y2), yBot = Math.max(y1, y2);
       if (includeInterior && py >= yTop - 12 && py <= yBot + 12) return true;
       for (const r of getLevelRatios(d)) {
         const price = d.type === 'fib' ? d.p2 - (d.p2 - d.p1) * r : hi - (hi - lo) * r;
         if (Math.abs(py - layoutY(price)) <= 14) return true;
       }
-      return distPointToSeg(px, py, drawX(d.idx1), layoutY(d.p1), drawX(d.idx2), layoutY(d.p2)) <= 16;
+      return distPointToSeg(px, py, x1, y1, x2, y2) <= 16;
     }
     return false;
   }
 
   function findDrawingAtPoint(px, py) {
-    const list = curRound()?.drawings || [];
+    const list = round?.drawings || [];
     for (let i = list.length - 1; i >= 0; i--) {
       if (hitTestDrawing(list[i], px, py, false)) return list[i];
     }
@@ -2343,30 +2188,16 @@
   }
 
   function applyHandleDrag(d, key, pt) {
-    if (d.type === 'hline') {
-      d.p1 = pt.price;
-      d.idx1 = pt.dailyIdx;
-      return;
-    }
+    if (d.type === 'hline') { d.p1 = pt.price; d.idx1 = pt.idx; return; }
     if (d.type === 'rect') {
-      if (key === 'c1') { d.idx1 = pt.dailyIdx; d.p1 = pt.price; }
-      else if (key === 'c2') { d.idx2 = pt.dailyIdx; d.p1 = pt.price; }
-      else if (key === 'c3') { d.idx1 = pt.dailyIdx; d.p2 = pt.price; }
-      else if (key === 'c4') { d.idx2 = pt.dailyIdx; d.p2 = pt.price; }
+      if (key === 'c1') { d.idx1 = pt.idx; d.p1 = pt.price; }
+      else if (key === 'c2') { d.idx2 = pt.idx; d.p1 = pt.price; }
+      else if (key === 'c3') { d.idx1 = pt.idx; d.p2 = pt.price; }
+      else if (key === 'c4') { d.idx2 = pt.idx; d.p2 = pt.price; }
       return;
     }
-    if (key === 'p1') { d.idx1 = pt.dailyIdx; d.p1 = pt.price; }
-    else if (key === 'p2') { d.idx2 = pt.dailyIdx; d.p2 = pt.price; }
-  }
-
-  // ---------- Zoom Limit Helpers ----------
-  function getMaxViewCount() {
-    const totalBars = chartSeries.candles.length || 100;
-    return Math.max(300, totalBars + Math.max(10, Math.round(totalBars * 0.05)));
-  }
-
-  function clampViewCount(v) {
-    return Math.max(18, Math.min(getMaxViewCount(), Math.round(v)));
+    if (key === 'p1') { d.idx1 = pt.idx; d.p1 = pt.price; }
+    else if (key === 'p2') { d.idx2 = pt.idx; d.p2 = pt.price; }
   }
 
   // ---------- Canvas Rendering ----------
@@ -2383,44 +2214,49 @@
     drawChart();
   }
 
+  function getMaxViewCount() {
+    const len = viewSeries ? viewSeries.candles.length : 280;
+    return Math.max(280, len + 15);
+  }
+
   function drawChart() {
-    const rd = curRound();
-    if (!rd || !chartSeries.candles.length) return;
+    if (!viewSeries || !round || !viewSeries.candles.length) return;
     const dpr = window.devicePixelRatio || 1;
     const W = canvas.width / dpr;
     const H = canvas.height / dpr;
     if (W < 30 || H < 40) return;
     ctx.clearRect(0, 0, W, H);
 
-    const candles = chartSeries.candles;
-    const curBarIdx = chartSeries.currentIdx;
-    const startBarIdx = chartSeries.startIdx;
-
-    viewCount = clampViewCount(viewCount);
+    const candles = viewSeries.candles;
+    const lastV = candles.length - 1;
+    const showIdxPane = uiPrefs.showIndex && Boolean(indexMaps[viewSeries.marketKey]);
 
     const rightAxisW = W < 440 ? 48 : 56;
     const plotW = Math.max(40, W - rightAxisW);
-    const compactH = H < 210;
+    const compactH = H < 220;
     const padTop = compactH ? 6 : 10;
     const xAxisH = 15;
-    const gapH = compactH ? 6 : 12;
-    const availH = Math.max(50, H - padTop - gapH - xAxisH);
-    const subH = Math.max(24, Math.floor(availH * 0.22));
-    const mainH = Math.max(26, availH - subH);
-    const subTop = padTop + mainH + gapH;
+    const gapH = compactH ? 5 : 9;
 
-    const padRightBars = Math.max(3, Math.min(60, Math.floor(viewCount * 0.08)));
-    const maxEnd = curBarIdx + padRightBars;
-    const minEnd = viewCount >= (curBarIdx + 1)
-      ? curBarIdx + Math.min(padRightBars, 6)
-      : Math.min(maxEnd, Math.max(10, viewCount * 0.85));
+    const availH = Math.max(60, H - padTop - xAxisH - (showIdxPane ? gapH * 2 : gapH));
+    const subH = Math.max(24, Math.floor(availH * (showIdxPane ? 0.17 : 0.21)));
+    const idxH = showIdxPane ? Math.max(36, Math.floor(availH * 0.24)) : 0;
+    const mainH = Math.max(36, availH - subH - idxH);
+    const idxTop = padTop + mainH + gapH;
+    const subTop = showIdxPane ? (idxTop + idxH + gapH) : (padTop + mainH + gapH);
+
+    // Clamp viewCount & viewEnd (supports full history zoom-out!)
+    const maxVC = getMaxViewCount();
+    viewCount = Math.max(15, Math.min(maxVC, viewCount));
+    const maxEnd = lastV + Math.max(2, Math.floor(viewCount * 0.1));
+    const minEnd = Math.min(lastV, Math.max(8, viewCount * 0.35));
     viewEnd = Math.max(minEnd, Math.min(maxEnd, viewEnd));
 
-    document.getElementById('btnLatest').style.display = viewEnd < curBarIdx - 5 ? 'block' : 'none';
+    document.getElementById('btnLatest').style.display = viewEnd < lastV - 4 ? 'block' : 'none';
 
     const startFloat = viewEnd - viewCount;
     const firstVis = Math.max(0, Math.floor(startFloat));
-    const lastVis = Math.min(curBarIdx, Math.ceil(viewEnd));
+    const lastVis = Math.min(lastV, Math.ceil(viewEnd));
 
     let pMin = Infinity, pMax = -Infinity, subMax = 1;
     for (let i = firstVis; i <= lastVis; i++) {
@@ -2429,7 +2265,7 @@
       if (b[2] > pMax) pMax = b[2];
       for (const cfg of MA_CONFIG) {
         if (!cfg.on) continue;
-        const v = chartSeries.maCache[cfg.p][i];
+        const v = viewSeries.ma[cfg.p][i];
         if (v !== null) {
           if (v < pMin) pMin = v;
           if (v > pMax) pMax = v;
@@ -2439,17 +2275,21 @@
       if (sv > subMax) subMax = sv;
     }
 
-    if (!isFinite(pMin) || !isFinite(pMax) || pMax <= pMin) { pMin = 0; pMax = 100; }
-    const pPad = (pMax - pMin) * 0.08;
-    pMin = Math.max(0, pMin - pPad);
-    pMax = pMax + pPad;
+    if (!isFinite(pMin) || !isFinite(pMax) || pMax <= pMin) { pMin = 10; pMax = 100; }
+    let sMin = toScale(Math.max(1, pMin));
+    let sMax = toScale(Math.max(1, pMax));
+    if (sMax <= sMin) { sMin -= 1; sMax += 1; }
+    const sPad = (sMax - sMin) * 0.08;
+    sMin -= sPad;
+    sMax += sPad;
+    if (!uiPrefs.logScale && sMin < 0) sMin = 0;
 
-    lastLayout = { W, H, plotW, padTop, mainH, pMin, pMax, startFloat, viewCount, rightAxisW };
+    lastLayout = { W, H, plotW, padTop, mainH, sMin, sMax, pMin: fromScale(sMin), pMax: fromScale(sMax), startFloat, viewCount, rightAxisW };
 
     const xOf = layoutX;
     const yOf = layoutY;
     const stepX = plotW / viewCount;
-    const bodyW = Math.max(0.8, Math.min(13, stepX * 0.68));
+    const bodyW = Math.max(1, Math.min(13, stepX * 0.68));
 
     // Grid & Price Axis
     const gridRows = compactH ? 3 : 5;
@@ -2460,20 +2300,15 @@
     ctx.textAlign = 'left';
     for (let g = 0; g <= gridRows; g++) {
       const y = padTop + (mainH / gridRows) * g;
-      const pVal = pMax - ((pMax - pMin) / gridRows) * g;
+      const sVal = sMax - ((sMax - sMin) / gridRows) * g;
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(plotW, y); ctx.stroke();
-      ctx.fillText(fmtNum(pVal), plotW + 3, y + 3);
+      ctx.fillText(fmtNum(fromScale(sVal)), plotW + 3, y + 3);
     }
 
-    // Sub-chart divider
-    ctx.strokeStyle = '#253352';
-    ctx.beginPath(); ctx.moveTo(0, subTop - 2); ctx.lineTo(W, subTop - 2); ctx.stroke();
-    ctx.fillStyle = '#64748b';
-    ctx.fillText(uiPrefs.subMode === 'tv' ? fmtTV(subMax) : fmtNum(subMax), plotW + 3, subTop + 9);
-
-    // Blind Start marker
-    if (startBarIdx >= firstVis && startBarIdx <= lastVis) {
-      const sx = xOf(startBarIdx);
+    // Blind Start Marker
+    const startV = dailyToViewIdx(round.startIdx);
+    if (startV >= firstVis && startV <= lastVis) {
+      const sx = xOf(startV);
       ctx.save();
       ctx.strokeStyle = 'rgba(245, 158, 11, 0.45)';
       ctx.setLineDash([4, 4]);
@@ -2484,34 +2319,7 @@
       ctx.restore();
     }
 
-    // Replay original exit marker
-    if (isReplay() && rd.endIdx != null) {
-      const endBarIdx = dailyIdxToBarIdx(rd.endIdx);
-      if (endBarIdx >= firstVis && endBarIdx <= lastVis) {
-        const ex = xOf(endBarIdx);
-        ctx.save();
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
-        ctx.setLineDash([4, 4]);
-        ctx.beginPath(); ctx.moveTo(ex, padTop); ctx.lineTo(ex, subTop + subH); ctx.stroke();
-        ctx.fillStyle = '#38bdf8';
-        ctx.font = 'bold 9.5px sans-serif';
-        ctx.fillText('종료', ex + 3, padTop + 21);
-        ctx.restore();
-      }
-    }
-
-    // Sub-chart bars
-    for (let i = firstVis; i <= lastVis; i++) {
-      const b = candles[i];
-      const x = xOf(i);
-      const sv = uiPrefs.subMode === 'tv' ? b[6] : b[5];
-      const bh = (sv / subMax) * Math.max(4, subH - 3);
-      ctx.fillStyle = b[4] >= b[1] ? 'rgba(239, 68, 68, 0.55)' : 'rgba(59, 130, 246, 0.55)';
-      ctx.fillRect(x - bodyW / 2, subTop + subH - bh, Math.max(0.8, bodyW), bh);
-    }
-
-    // Candles
-    ctx.lineWidth = stepX < 2 ? 0.8 : 1;
+    // Main Candles
     for (let i = firstVis; i <= lastVis; i++) {
       const b = candles[i];
       const x = xOf(i);
@@ -2519,16 +2327,17 @@
       const col = b[4] >= b[1] ? '#ef4444' : '#3b82f6';
       ctx.strokeStyle = col;
       ctx.fillStyle = col;
+      ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(x, yH); ctx.lineTo(x, yL); ctx.stroke();
-      if (stepX >= 1.2) {
-        ctx.fillRect(x - bodyW / 2, Math.min(yO, yC), bodyW, Math.max(1.2, Math.abs(yC - yO)));
+      if (bodyW >= 1.4) {
+        ctx.fillRect(x - bodyW / 2, Math.min(yO, yC), bodyW, Math.max(1.1, Math.abs(yC - yO)));
       }
     }
 
     // Moving Averages
     for (const cfg of MA_CONFIG) {
       if (!cfg.on) continue;
-      const arr = chartSeries.maCache[cfg.p];
+      const arr = viewSeries.ma[cfg.p];
       ctx.strokeStyle = cfg.color;
       ctx.lineWidth = 1.2;
       ctx.beginPath();
@@ -2548,25 +2357,27 @@
     ctx.beginPath();
     ctx.rect(0, padTop, plotW, mainH);
     ctx.clip();
-    renderDrawings(yOf, plotW);
+    renderDrawings(xOf, yOf, plotW);
     ctx.restore();
 
-    // Right-axis labels for H-lines
-    (rd.drawings || []).forEach(d => {
-      if (d.type === 'hline' && d.p1 >= pMin && d.p1 <= pMax) {
+    // Right-axis H-line labels
+    (round.drawings || []).forEach(d => {
+      if (d.type === 'hline') {
         const y = yOf(d.p1);
-        ctx.fillStyle = d.id === selectedDrawId ? '#facc15' : '#38bdf8';
-        ctx.fillRect(plotW + 1, y - 7, rightAxisW - 2, 14);
-        ctx.fillStyle = '#0b1120';
-        ctx.font = 'bold 8.5px sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText(fmtNum(d.p1), plotW + 2, y + 3);
+        if (y >= padTop && y <= padTop + mainH) {
+          ctx.fillStyle = d.id === selectedDrawId ? '#facc15' : '#38bdf8';
+          ctx.fillRect(plotW + 1, y - 7, rightAxisW - 2, 14);
+          ctx.fillStyle = '#0b1120';
+          ctx.font = 'bold 8.5px sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(fmtNum(d.p1), plotW + 2, y + 3);
+        }
       }
     });
 
     function drawPriceLine(price, color, label) {
-      if (price < pMin || price > pMax) return;
       const y = yOf(price);
+      if (y < padTop || y > padTop + mainH) return;
       ctx.save();
       ctx.strokeStyle = color;
       ctx.lineWidth = 1.2;
@@ -2582,12 +2393,12 @@
       ctx.restore();
     }
 
-    if (!isReplay()) {
-      if (round.qty > 0) {
-        drawPriceLine(round.avgPrice, '#facc15', '평단');
-        const autoSL = calcAutoStopPrice();
-        if (autoSL !== null) drawPriceLine(autoSL, '#f43f5e', '한도');
-      }
+    if (!round.isHistoryReview && round.qty > 0) {
+      drawPriceLine(round.avgPrice, '#facc15', '평단');
+      const autoSL = calcAutoStopPrice();
+      if (autoSL !== null) drawPriceLine(autoSL, '#f43f5e', '한도');
+    }
+    if (!round.isHistoryReview) {
       round.pendingOrders.forEach(ord => {
         const col = ord.type === 'BUY' ? '#22c55e' : ord.type === 'TP' ? '#38bdf8' : '#ef4444';
         const lbl = ord.type === 'BUY' ? '예매' : ord.type === 'TP' ? '익절' : '손절';
@@ -2595,12 +2406,12 @@
       });
     }
 
-    // Trade Markers
-    (rd.trades || []).forEach(tr => {
-      const bIdx = dailyIdxToBarIdx(tr.idx);
-      if (bIdx < firstVis || bIdx > lastVis) return;
-      const x = xOf(bIdx);
-      const b = candles[bIdx];
+    // Trade Markers (mapped to daily or weekly view index)
+    round.trades.forEach(tr => {
+      const vi = dailyToViewIdx(tr.idx);
+      if (vi < firstVis || vi > lastVis) return;
+      const x = xOf(vi);
+      const b = candles[vi];
       ctx.save();
       ctx.font = 'bold 10.5px sans-serif';
       ctx.textAlign = 'center';
@@ -2615,18 +2426,81 @@
     });
 
     // Current Close Tag
-    const curClose = candles[curBarIdx][4];
+    const curClose = candles[lastV][4];
     const curY = Math.max(padTop + 7, Math.min(padTop + mainH - 7, yOf(curClose)));
-    ctx.fillStyle = isReplay() ? '#38bdf8' : '#f59e0b';
+    ctx.fillStyle = '#f59e0b';
     ctx.fillRect(plotW + 1, curY - 7, rightAxisW - 2, 14);
     ctx.fillStyle = '#0b1120';
     ctx.font = 'bold 9px sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText(fmtNum(curClose), plotW + 2, curY + 3);
 
+    // ===== Blind Market Index Pane (KOSPI / KOSDAQ) =====
+    if (showIdxPane) {
+      ctx.strokeStyle = '#253352';
+      ctx.beginPath(); ctx.moveTo(0, idxTop - 2); ctx.lineTo(W, idxTop - 2); ctx.stroke();
+
+      let iMin = Infinity, iMax = -Infinity;
+      for (let i = firstVis; i <= lastVis; i++) {
+        const ib = viewSeries.indexCandles[i];
+        if (!ib) continue;
+        if (ib[3] < iMin) iMin = ib[3];
+        if (ib[2] > iMax) iMax = ib[2];
+      }
+      if (isFinite(iMin) && isFinite(iMax) && iMax > iMin) {
+        const iPad = (iMax - iMin) * 0.1;
+        iMin -= iPad; iMax += iPad;
+        const yIdx = (v) => idxTop + (1 - (v - iMin) / (iMax - iMin)) * idxH;
+
+        for (let i = firstVis; i <= lastVis; i++) {
+          const ib = viewSeries.indexCandles[i];
+          if (!ib) continue;
+          const x = xOf(i);
+          const col = ib[4] >= ib[1] ? 'rgba(239,68,68,0.85)' : 'rgba(59,130,246,0.85)';
+          ctx.strokeStyle = col;
+          ctx.fillStyle = col;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(x, yIdx(ib[2])); ctx.lineTo(x, yIdx(ib[3])); ctx.stroke();
+          if (bodyW >= 1.4) {
+            const y1 = yIdx(ib[1]), y2 = yIdx(ib[4]);
+            ctx.fillRect(x - bodyW / 2, Math.min(y1, y2), bodyW, Math.max(1, Math.abs(y2 - y1)));
+          }
+        }
+        // Index label & latest value
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = 'bold 9.5px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${viewSeries.marketKey} 지수 (블라인드)`, 4, idxTop + 10);
+
+        const lastIB = viewSeries.indexCandles[lastV];
+        if (lastIB) {
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '9px sans-serif';
+          ctx.fillText(fmtIdxVal(lastIB[4]), plotW + 3, yIdx(lastIB[4]) + 3);
+        }
+      }
+    }
+
+    // ===== Sub-chart (Volume / Trading Value) =====
+    ctx.strokeStyle = '#253352';
+    ctx.beginPath(); ctx.moveTo(0, subTop - 2); ctx.lineTo(W, subTop - 2); ctx.stroke();
+    ctx.fillStyle = '#64748b';
+    ctx.font = '9px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(uiPrefs.subMode === 'tv' ? fmtTV(subMax) : fmtNum(subMax), plotW + 3, subTop + 9);
+
+    for (let i = firstVis; i <= lastVis; i++) {
+      const b = candles[i];
+      const x = xOf(i);
+      const sv = uiPrefs.subMode === 'tv' ? b[6] : b[5];
+      const bh = (sv / subMax) * Math.max(4, subH - 3);
+      ctx.fillStyle = b[4] >= b[1] ? 'rgba(239, 68, 68, 0.55)' : 'rgba(59, 130, 246, 0.55)';
+      ctx.fillRect(x - bodyW / 2, subTop + subH - bh, Math.max(1, bodyW), bh);
+    }
+
     // Crosshair
-    if (inspectIdx !== null && inspectIdx >= firstVis && inspectIdx <= lastVis) {
-      const cx = xOf(inspectIdx);
+    if (inspectViewIdx !== null && inspectViewIdx >= firstVis && inspectViewIdx <= lastVis) {
+      const cx = xOf(inspectViewIdx);
       ctx.save();
       ctx.strokeStyle = 'rgba(226, 232, 240, 0.35)';
       ctx.setLineDash([2, 2]);
@@ -2634,5 +2508,893 @@
       ctx.restore();
     }
 
-    // Border & X-axis
-    ctx.strokeStyle
+    // Right border & X-axis labels
+    ctx.strokeStyle = '#253352';
+    ctx.beginPath(); ctx.moveTo(plotW, 0); ctx.lineTo(plotW, H); ctx.stroke();
+    ctx.fillStyle = '#64748b';
+    ctx.font = '9.5px sans-serif';
+    ctx.textAlign = 'center';
+    const labelStep = Math.max(4, Math.floor(viewCount / 4));
+    const blindMode = !round.isHistoryReview && round.status === 'playing';
+    for (let i = firstVis; i <= lastVis; i += labelStep) {
+      const x = xOf(i);
+      if (x < 24 || x > plotW - 24) continue;
+      const rel = viewToDailyIdx(i) - round.startIdx;
+      const txt = blindMode
+        ? (uiPrefs.timeframe === 'W' ? `W${Math.floor(rel / 5) >= 0 ? '+' + Math.floor(rel / 5) : Math.floor(rel / 5)}` : `D${rel >= 0 ? '+' + rel : rel}`)
+        : candles[i][0].slice(2);
+      ctx.fillText(txt, x, H - 3);
+    }
+  }
+
+  function renderDrawings(xOf, yOf, plotW) {
+    const drawings = round.drawings || [];
+    for (const d of drawings) {
+      const isSel = d.id === selectedDrawId;
+      if (d.type === 'hline') {
+        const y = yOf(d.p1);
+        ctx.strokeStyle = isSel ? '#facc15' : '#38bdf8';
+        ctx.lineWidth = isSel ? 2.2 : 1.5;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(plotW, y); ctx.stroke();
+      } else if (d.type === 'measure') {
+        const x1 = xOf(dailyToViewIdx(d.idx1)), y1 = yOf(d.p1);
+        const x2 = xOf(dailyToViewIdx(d.idx2)), y2 = yOf(d.p2);
+        const pct = d.p1 > 0 ? ((d.p2 - d.p1) / d.p1) * 100 : 0;
+        const bars = Math.abs(d.idx2 - d.idx1);
+        const col = isSel ? '#facc15' : (pct >= 0 ? '#f87171' : '#60a5fa');
+
+        ctx.strokeStyle = col;
+        ctx.lineWidth = isSel ? 2.4 : 1.8;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(x1, y1, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(x2, y2, 3, 0, Math.PI * 2); ctx.fill();
+
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        const txt = `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}% (${bars}일봉)`;
+        ctx.font = 'bold 10px sans-serif';
+        const tw = ctx.measureText(txt).width + 10;
+        ctx.fillStyle = 'rgba(11, 17, 32, 0.92)';
+        ctx.fillRect(mx - tw / 2, my - 9, tw, 17);
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(mx - tw / 2, my - 9, tw, 17);
+        ctx.fillStyle = col;
+        ctx.textAlign = 'center';
+        ctx.fillText(txt, mx, my + 3);
+      } else if (d.type === 'rect') {
+        const x1 = xOf(dailyToViewIdx(d.idx1)), y1 = yOf(d.p1);
+        const x2 = xOf(dailyToViewIdx(d.idx2)), y2 = yOf(d.p2);
+        const rx = Math.min(x1, x2), ry = Math.min(y1, y2);
+        const rw = Math.max(2, Math.abs(x2 - x1)), rh = Math.max(2, Math.abs(y2 - y1));
+        ctx.fillStyle = isSel ? 'rgba(250, 204, 21, 0.2)' : 'rgba(245, 158, 11, 0.14)';
+        ctx.fillRect(rx, ry, rw, rh);
+        ctx.strokeStyle = isSel ? '#facc15' : 'rgba(245, 158, 11, 0.85)';
+        ctx.lineWidth = isSel ? 2.1 : 1.3;
+        ctx.strokeRect(rx, ry, rw, rh);
+
+        const lo = Math.min(d.p1, d.p2), hi = Math.max(d.p1, d.p2);
+        const spanPct = lo > 0 ? ((hi - lo) / lo) * 100 : 0;
+        ctx.fillStyle = '#fde68a';
+        ctx.font = 'bold 9.5px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`박스 ${fmtNum(lo)}~${fmtNum(hi)} (${spanPct.toFixed(1)}%)`, rx + 4, ry + 11);
+      } else if (d.type === 'div5' || d.type === 'fib' || d.type === 'divN') {
+        const vx1 = xOf(dailyToViewIdx(d.idx1)), vx2 = xOf(dailyToViewIdx(d.idx2));
+        const xStart = Math.max(0, Math.min(vx1, vx2));
+        const xEnd = plotW;
+        const ratios = getLevelRatios(d);
+        let lineColor = d.type === 'div5' ? '#34d399' : d.type === 'fib' ? '#f59e0b' : '#c084fc';
+        if (isSel) lineColor = '#facc15';
+
+        const yTop = Math.min(yOf(d.p1), yOf(d.p2));
+        const yBot = Math.max(yOf(d.p1), yOf(d.p2));
+        ctx.fillStyle = isSel
+          ? 'rgba(250, 204, 21, 0.11)'
+          : d.type === 'fib' ? 'rgba(245, 158, 11, 0.06)'
+          : d.type === 'div5' ? 'rgba(52, 211, 153, 0.06)' : 'rgba(192, 132, 252, 0.06)';
+        ctx.fillRect(xStart, yTop, xEnd - xStart, yBot - yTop);
+
+        const hi = Math.max(d.p1, d.p2), lo = Math.min(d.p1, d.p2);
+        ratios.forEach((r, idx) => {
+          const price = d.type === 'fib' ? d.p2 - (d.p2 - d.p1) * r : hi - (hi - lo) * r;
+          const y = yOf(price);
+          ctx.strokeStyle = lineColor;
+          ctx.lineWidth = (r === 0 || r === 0.5 || r === 1) ? (isSel ? 1.8 : 1.4) : 1;
+          ctx.setLineDash((r === 0 || r === 1) ? [] : [4, 3]);
+          ctx.beginPath(); ctx.moveTo(xStart, y); ctx.lineTo(xEnd, y); ctx.stroke();
+          ctx.setLineDash([]);
+
+          let lbl = '';
+          if (d.type === 'fib') lbl = `Fib ${(r * 100).toFixed(1).replace('.0', '')}% (${fmtNum(price)})`;
+          else if (d.type === 'div5') lbl = `${idx + 1}/5선 ${(r * 100).toFixed(0)}% (${fmtNum(price)})`;
+          else lbl = `${idx}/${d.n} (${(r * 100).toFixed(0)}%) ${fmtNum(price)}`;
+
+          ctx.fillStyle = lineColor;
+          ctx.font = 'bold 9px sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(lbl, xStart + 4, y - 3);
+        });
+
+        if (isSel) {
+          ctx.strokeStyle = 'rgba(250, 204, 21, 0.7)';
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.moveTo(vx1, yOf(d.p1)); ctx.lineTo(vx2, yOf(d.p2)); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      }
+
+      if (isSel) {
+        const handles = getDrawHandles(d);
+        for (const h of handles) {
+          ctx.beginPath();
+          ctx.arc(h.x, h.y, 7, 0, Math.PI * 2);
+          ctx.fillStyle = '#facc15';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#0b1120';
+          ctx.stroke();
+        }
+      }
+    }
+
+    if (pendingPt) {
+      const px = xOf(dailyToViewIdx(pendingPt.idx)), py = yOf(pendingPt.price);
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#0b1120';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+  }
+
+  // ---------- Pointer / Touch Gestures + Kiwoom-Style Edit ----------
+  function clientToCanvasXY(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    return { x: clientX - rect.left, y: clientY - rect.top };
+  }
+
+  function pointFromClient(clientX, clientY, allowMagnet = true) {
+    if (!lastLayout || !viewSeries || !round) return null;
+    const { x, y } = clientToCanvasXY(clientX, clientY);
+    const rx = Math.max(0, Math.min(lastLayout.plotW, x));
+    const ry = Math.max(lastLayout.padTop, Math.min(lastLayout.padTop + lastLayout.mainH, y));
+
+    const lastV = viewSeries.candles.length - 1;
+    let vIdx = Math.round(lastLayout.startFloat + (rx / lastLayout.plotW) * lastLayout.viewCount);
+    vIdx = Math.max(0, Math.min(lastV, vIdx));
+
+    const sVal = lastLayout.sMax - ((ry - lastLayout.padTop) / lastLayout.mainH) * (lastLayout.sMax - lastLayout.sMin);
+    let price = fromScale(sVal);
+
+    if (allowMagnet && uiPrefs.magnet) {
+      const b = viewSeries.candles[vIdx];
+      const candidates = [b[1], b[2], b[3], b[4]];
+      let best = candidates[0], bestDist = Infinity;
+      for (const c of candidates) {
+        const dist = Math.abs(toScale(c) - sVal);
+        if (dist < bestDist) { bestDist = dist; best = c; }
+      }
+      price = best;
+    } else {
+      price = Math.max(1, Math.round(price));
+    }
+    return { vIdx, idx: viewToDailyIdx(vIdx), price };
+  }
+
+  function handleChartTap(clientX, clientY) {
+    const pt = pointFromClient(clientX, clientY, true);
+    if (!pt) return;
+
+    if (activeTool === 'none') {
+      const { x, y } = clientToCanvasXY(clientX, clientY);
+      const hit = findDrawingAtPoint(x, y);
+      if (hit) {
+        selectDrawing(hit.id);
+        SFX.draw();
+      } else {
+        if (selectedDrawId !== null) selectDrawing(null);
+        inspectViewIdx = pt.vIdx;
+        updateInspectBar();
+        drawChart();
+      }
+      return;
+    }
+
+    if (activeTool === 'hline') {
+      const item = { id: Date.now(), type: 'hline', idx1: pt.idx, p1: pt.price };
+      round.drawings.push(item);
+      SFX.draw();
+      saveAll();
+      selectDrawing(item.id);
+      showToast(`수평선 추가 (${fmtNum(pt.price)}원)`);
+      return;
+    }
+
+    if (!pendingPt) {
+      pendingPt = pt;
+      SFX.draw();
+      updateFloatingDrawBars();
+      drawChart();
+    } else {
+      const item = {
+        id: Date.now(),
+        type: activeTool,
+        idx1: pendingPt.idx,
+        p1: pendingPt.price,
+        idx2: pt.idx,
+        p2: pt.price,
+      };
+      if (activeTool === 'divN') item.n = Number(uiPrefs.divN) || 6;
+      round.drawings.push(item);
+      pendingPt = null;
+      SFX.draw();
+      saveAll();
+      selectDrawing(item.id);
+      showToast('작도 추가 — 핸들로 크기 조절, 본체 드래그로 이동');
+    }
+  }
+
+  function bindCanvasGestures() {
+    let dragMode = 'none';
+    let moved = false;
+    let startX = 0, startY = 0, startViewEnd = 0;
+    let activeHandleKey = null;
+    let moveOrig = null;
+    let pinchDist = 0, pinchStartCount = 0;
+
+    function beginDrag(clientX, clientY) {
+      moved = false;
+      startX = clientX; startY = clientY;
+      startViewEnd = viewEnd;
+      activeHandleKey = null;
+      moveOrig = null;
+
+      if (activeTool === 'none' && selectedDrawId !== null && lastLayout) {
+        const sel = getSelectedDrawing();
+        if (sel) {
+          const { x, y } = clientToCanvasXY(clientX, clientY);
+          const handles = getDrawHandles(sel);
+          let bestH = null, bestD = 24;
+          for (const h of handles) {
+            const dist = Math.hypot(x - h.x, y - h.y);
+            if (dist <= bestD) { bestD = dist; bestH = h; }
+          }
+          if (bestH) {
+            dragMode = 'handle';
+            activeHandleKey = bestH.key;
+            return;
+          }
+          if (hitTestDrawing(sel, x, y, true)) {
+            dragMode = 'move-draw';
+            moveOrig = {
+              vIdx1: dailyToViewIdx(sel.idx1),
+              vIdx2: sel.idx2 != null ? dailyToViewIdx(sel.idx2) : 0,
+              p1: sel.p1,
+              p2: sel.p2,
+            };
+            return;
+          }
+        }
+      }
+      dragMode = 'pan';
+    }
+
+    function updateDrag(clientX, clientY, moveThreshold) {
+      if (dragMode === 'none' || !lastLayout || !viewSeries) return;
+      const dx = clientX - startX;
+      const dy = clientY - startY;
+      if (Math.hypot(dx, dy) > moveThreshold) moved = true;
+      if (!moved) return;
+
+      if (dragMode === 'pan') {
+        viewEnd = startViewEnd - (dx / lastLayout.plotW) * viewCount;
+        drawChart();
+      } else if (dragMode === 'handle') {
+        const sel = getSelectedDrawing();
+        if (!sel) return;
+        const pt = pointFromClient(clientX, clientY, true);
+        if (pt) { applyHandleDrag(sel, activeHandleKey, pt); drawChart(); }
+      } else if (dragMode === 'move-draw') {
+        const sel = getSelectedDrawing();
+        if (!sel || !moveOrig) return;
+        const dVIdxRaw = Math.round((dx / lastLayout.plotW) * lastLayout.viewCount);
+        const dScale = (-dy / lastLayout.mainH) * (lastLayout.sMax - lastLayout.sMin);
+
+        if (sel.type === 'hline') {
+          sel.p1 = Math.max(1, Math.round(fromScale(toScale(moveOrig.p1) + dScale)));
+        } else {
+          const lastV = viewSeries.candles.length - 1;
+          const minV = Math.min(moveOrig.vIdx1, moveOrig.vIdx2);
+          const maxV = Math.max(moveOrig.vIdx1, moveOrig.vIdx2);
+          const clampedDV = Math.max(-minV, Math.min(lastV - maxV, dVIdxRaw));
+
+          sel.idx1 = viewToDailyIdx(moveOrig.vIdx1 + clampedDV);
+          sel.idx2 = viewToDailyIdx(moveOrig.vIdx2 + clampedDV);
+
+          if (uiPrefs.logScale) {
+            const ratio = Math.exp(dScale);
+            sel.p1 = Math.max(1, Math.round(moveOrig.p1 * ratio));
+            sel.p2 = Math.max(1, Math.round(moveOrig.p2 * ratio));
+          } else {
+            const minP = Math.min(moveOrig.p1, moveOrig.p2);
+            const clampedDP = Math.max(1 - minP, Math.round(dScale));
+            sel.p1 = moveOrig.p1 + clampedDP;
+            sel.p2 = moveOrig.p2 + clampedDP;
+          }
+        }
+        drawChart();
+      }
+    }
+
+    function endDrag(clientX, clientY) {
+      if (dragMode === 'none') return;
+      if ((dragMode === 'handle' || dragMode === 'move-draw') && moved) {
+        saveAll();
+      } else if (!moved && clientX !== null) {
+        handleChartTap(clientX, clientY);
+      }
+      dragMode = 'none'; activeHandleKey = null; moveOrig = null;
+    }
+
+    canvas.addEventListener('touchstart', e => {
+      if (!viewSeries || !round) return;
+      if (e.touches.length === 1) beginDrag(e.touches[0].clientX, e.touches[0].clientY);
+      else if (e.touches.length === 2) {
+        dragMode = 'none';
+        pinchDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        pinchStartCount = viewCount;
+      }
+    }, { passive: true });
+
+    canvas.addEventListener('touchmove', e => {
+      if (!viewSeries || !round) return;
+      if (e.touches.length === 1 && dragMode !== 'none') updateDrag(e.touches[0].clientX, e.touches[0].clientY, 7);
+      else if (e.touches.length === 2 && pinchDist > 0) {
+        const dist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        viewCount = Math.max(15, Math.min(getMaxViewCount(), Math.round(pinchStartCount * (pinchDist / Math.max(10, dist)))));
+        drawChart();
+      }
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', e => {
+      if (!viewSeries || !round) return;
+      const t = e.changedTouches.length ? e.changedTouches[0] : null;
+      endDrag(t ? t.clientX : null, t ? t.clientY : null);
+      pinchDist = 0;
+    });
+
+    canvas.addEventListener('mousedown', e => {
+      if (!viewSeries || !round) return;
+      beginDrag(e.clientX, e.clientY);
+    });
+    window.addEventListener('mousemove', e => {
+      if (dragMode === 'none' || !viewSeries || !round) return;
+      updateDrag(e.clientX, e.clientY, 4);
+    });
+    window.addEventListener('mouseup', e => {
+      if (dragMode === 'none') return;
+      endDrag(e.clientX, e.clientY);
+    });
+    canvas.addEventListener('wheel', e => {
+      if (!viewSeries || !round) return;
+      e.preventDefault();
+      viewCount = Math.max(15, Math.min(getMaxViewCount(), Math.round(viewCount * (e.deltaY > 0 ? 1.15 : 0.86))));
+      drawChart();
+    }, { passive: false });
+  }
+
+  // ---------- Modals: Settings/Filter, Drawings, All-Time Stats ----------
+  function updateFilterPreviewCount() {
+    const tempFilter = {
+      minCapEok: document.getElementById('fltMinCap').value.trim(),
+      maxCapEok: document.getElementById('fltMaxCap').value.trim(),
+      dateFrom: document.getElementById('fltDateFrom').value,
+      dateTo: document.getElementById('fltDateTo').value,
+    };
+    const minFuture = Number(document.getElementById('setMinFutureBars').value) || 120;
+    const total = manifest?.stocks?.length || 0;
+    const matched = getFilteredStockPool(tempFilter, minFuture).length;
+    const el = document.getElementById('filterMatchCount');
+    el.textContent = `현재 조건 일치 종목: ${matched.toLocaleString('ko-KR')} / ${total.toLocaleString('ko-KR')}개`;
+    el.style.color = matched > 0 ? '#38bdf8' : '#f87171';
+  }
+
+  function openSettingsModal() {
+    document.getElementById('fltMinCap').value = settings.filter.minCapEok ?? '';
+    document.getElementById('fltMaxCap').value = settings.filter.maxCapEok ?? '';
+    document.getElementById('fltDateFrom').value = settings.filter.dateFrom ?? '';
+    document.getElementById('fltDateTo').value = settings.filter.dateTo ?? '';
+    document.getElementById('setMinFutureBars').value = String(settings.minFutureBars || 120);
+    document.getElementById('setMaxLossPct').value = settings.maxLossPct;
+    document.getElementById('setMaxLossAmt').value = settings.maxLossAmt;
+    document.getElementById('setFeePct').value = String(settings.feePct);
+    updateFilterPreviewCount();
+    openModal('settingsModal');
+  }
+
+  function renderDrawListModal() {
+    const body = document.getElementById('drawListBody');
+    const list = round?.drawings || [];
+    if (!list.length) {
+      body.innerHTML = '<div style="font-size:12px; color:var(--muted);">현재 차트에 작도된 항목이 없습니다.</div>';
+    } else {
+      body.innerHTML = list.map((d, i) => {
+        const desc = d.type === 'hline'
+          ? `${fmtNum(d.p1)}원`
+          : `${fmtNum(d.p1)}원 ~ ${fmtNum(d.p2)}원${d.type === 'divN' ? ` (${d.n}구간)` : ''}`;
+        return `
+          <div class="history-card" style="flex-direction:row; justify-content:space-between; align-items:center;">
+            <div><b>#${i + 1} ${TOOL_LABELS[d.type] || d.type}</b><div style="font-size:11px; color:var(--muted)">${desc}</div></div>
+            <div style="display:flex; gap:4px;">
+              <button class="mini-btn" data-pick-draw="${d.id}">선택</button>
+              <button class="del-mini" data-del-draw="${d.id}">삭제</button>
+            </div>
+          </div>`;
+      }).join('');
+      body.querySelectorAll('[data-pick-draw]').forEach(btn => {
+        btn.onclick = () => { closeModal('drawListModal'); selectDrawing(Number(btn.dataset.pickDraw)); };
+      });
+      body.querySelectorAll('[data-del-draw]').forEach(btn => {
+        btn.onclick = () => {
+          const id = Number(btn.dataset.delDraw);
+          round.drawings = round.drawings.filter(x => x.id !== id);
+          if (selectedDrawId === id) selectedDrawId = null;
+          saveAll(); renderDrawListModal(); updateFloatingDrawBars(); drawChart();
+        };
+      });
+    }
+    openModal('drawListModal');
+  }
+
+  function renderStatsModal() {
+    const wins = allHistory.filter(h => h.result === 'win').length;
+    const losses = allHistory.filter(h => h.result === 'lose').length;
+    const passes = allHistory.filter(h => h.result === 'pass').length;
+    const totalTraded = wins + losses;
+    const winRate = totalTraded ? ((wins / totalTraded) * 100).toFixed(1) : '0.0';
+    const totalPnl = allHistory.reduce((acc, h) => acc + (h.result === 'pass' ? 0 : (h.pnl || 0)), 0);
+
+    document.getElementById('statsSummary').innerHTML = `
+      <div class="kv-row"><span>전체 전적 (승 / 패 / 공개·패스)</span><b>${wins}승 ${losses}패 (${passes}패스)</b></div>
+      <div class="kv-row"><span>전체 승률</span><b>${winRate}%</b></div>
+      <div class="kv-row"><span>전체 누적 실현손익</span><b class="${totalPnl >= 0 ? 'pos-up' : 'pos-down'}">${totalPnl >= 0 ? '+' : ''}${fmtWon(totalPnl)}</b></div>
+    `;
+
+    document.querySelectorAll('#histFilters .pct-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.hfilter === uiPrefs.histFilter);
+    });
+
+    const filtered = allHistory.filter(h => {
+      if (uiPrefs.histFilter === 'traded') return h.result !== 'pass';
+      if (uiPrefs.histFilter === 'pass') return h.result === 'pass';
+      return true;
+    });
+
+    const listEl = document.getElementById('statsHistory');
+    if (!filtered.length) {
+      listEl.innerHTML = '<div style="color:var(--muted); font-size:12px; padding:8px 0;">표시할 기록이 없습니다.</div>';
+    } else {
+      listEl.innerHTML = filtered.map(h => {
+        const resLabel = h.result === 'win' ? '승리' : h.result === 'lose' ? '패배' : '공개·패스';
+        const resCls = h.result === 'win' ? 'pos-up' : h.result === 'lose' ? 'pos-down' : '';
+        const pnlText = h.result === 'pass'
+          ? '관망'
+          : `${h.pnl >= 0 ? '+' : ''}${fmtWon(h.pnl)} (${h.pct >= 0 ? '+' : ''}${h.pct}%)`;
+        const tradesHtml = (h.trades && h.trades.length)
+          ? `<div class="hc-trades">${h.trades.map(t =>
+              `<div>· ${t.date || ''} ${t.type === 'BUY' ? '매수' : '매도'} ${fmtNum(t.price)}원 × ${fmtNum(t.qty)}주 (${t.reason})${t.type === 'SELL' ? ` [${t.pnl >= 0 ? '+' : ''}${fmtShortWon(t.pnl)}]` : ''}</div>`
+            ).join('')}</div>`
+          : '';
+        return `
+          <div class="history-card">
+            <div class="hc-top">
+              <div>
+                <b>${h.name}</b> <span style="color:var(--muted)">(${h.code}) · ${h.period}</span><br/>
+                <span style="font-size:11px; color:var(--muted)">${h.reason}</span>
+              </div>
+              <div style="text-align:right; flex-shrink:0; display:flex; flex-direction:column; align-items:flex-end; gap:3px;">
+                <div style="display:flex; gap:4px; align-items:center;">
+                  <b class="${resCls}">${resLabel}</b>
+                  <button class="view-mini" data-view-hist="${h.id}">차트</button>
+                  <button class="del-mini" data-del-hist="${h.id}">삭제</button>
+                </div>
+                <span class="${resCls}" style="font-size:11px; font-weight:700;">${pnlText}</span>
+              </div>
+            </div>
+            ${tradesHtml}
+          </div>`;
+      }).join('');
+
+      listEl.querySelectorAll('[data-view-hist]').forEach(btn => {
+        btn.onclick = () => {
+          const entry = allHistory.find(x => x.id === Number(btn.dataset.viewHist));
+          if (entry) openHistoryChartReview(entry);
+        };
+      });
+      listEl.querySelectorAll('[data-del-hist]').forEach(btn => {
+        btn.onclick = () => {
+          const id = Number(btn.dataset.delHist);
+          allHistory = allHistory.filter(x => x.id !== id);
+          saveAll(); renderStatsModal();
+        };
+      });
+    }
+    openModal('statsModal');
+  }
+
+  // ---------- Bind All UI Events ----------
+  function bindUI() {
+    window.addEventListener('resize', syncViewportHeight);
+    window.addEventListener('orientationchange', () => setTimeout(syncViewportHeight, 150));
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', syncViewportHeight);
+    bindCanvasGestures();
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.onclick = () => closeModal(btn.dataset.close);
+    });
+
+    // Sound toggle
+    document.getElementById('btnSound').onclick = () => {
+      uiPrefs.soundOn = !uiPrefs.soundOn;
+      saveAll(); updateToolbarToggleUI();
+      if (uiPrefs.soundOn) SFX.order();
+      showToast(uiPrefs.soundOn ? '효과음 켜짐' : '효과음 음소거');
+    };
+
+    // Return from History Review
+    document.getElementById('btnReturnActive').onclick = () => returnToSuspendedRound();
+
+    // Timeframe (Daily / Weekly)
+    document.getElementById('btnTimeframe').onclick = () => {
+      uiPrefs.timeframe = uiPrefs.timeframe === 'D' ? 'W' : 'D';
+      rebuildViewSeries();
+      const lastV = viewSeries.candles.length - 1;
+      viewCount = uiPrefs.timeframe === 'W'
+        ? Math.min(lastV + 8, Math.max(40, Math.round(viewCount / 5)))
+        : Math.min(getMaxViewCount(), Math.max(45, Math.round(viewCount * 5)));
+      viewEnd = lastV + Math.max(2, Math.round(viewCount * 0.05));
+      inspectViewIdx = lastV;
+      saveAll(); updateUI(); drawChart();
+      SFX.draw();
+      showToast(uiPrefs.timeframe === 'W' ? '주봉 차트 전환 (장기 흐름 확인)' : '일봉 차트 전환');
+    };
+
+    // Log Scale Toggle
+    document.getElementById('btnLogScale').onclick = () => {
+      uiPrefs.logScale = !uiPrefs.logScale;
+      saveAll(); updateToolbarToggleUI(); drawChart();
+      SFX.draw();
+    };
+
+    // Blind Market Index Toggle
+    document.getElementById('btnIndexToggle').onclick = () => {
+      const mKey = viewSeries?.marketKey || 'KOSPI';
+      if (!uiPrefs.showIndex && !indexMaps[mKey]) {
+        showToast(`지수 파일(data/${mKey === 'KOSDAQ' ? 'KQ11' : 'KS11'}.json)이 없습니다. fetch_indices.py를 먼저 실행해 주세요.`);
+        return;
+      }
+      uiPrefs.showIndex = !uiPrefs.showIndex;
+      saveAll(); updateToolbarToggleUI(); updateInspectBar(); drawChart();
+      SFX.draw();
+    };
+
+    // Landscape drawing bar toggle
+    const drawBar = document.getElementById('drawToolbar');
+    const drawToggleBtn = document.getElementById('btnToggleDrawBar');
+    drawToggleBtn.onclick = () => {
+      const open = drawBar.classList.toggle('land-open');
+      drawToggleBtn.classList.toggle('active', open);
+      requestAnimationFrame(resizeCanvas);
+    };
+
+    // Side panel toggles
+    function toggleSidePanel(forceState = null) {
+      uiPrefs.sideOpen = forceState !== null ? forceState : !uiPrefs.sideOpen;
+      saveAll(); applySidePanelUI(); requestAnimationFrame(resizeCanvas);
+    }
+    document.getElementById('btnToggleSide').onclick = () => toggleSidePanel();
+    document.getElementById('btnHideSide').onclick = () => toggleSidePanel(false);
+    document.querySelectorAll('.side-tab').forEach(btn => {
+      btn.onclick = () => {
+        uiPrefs.sideTab = btn.dataset.sidetab;
+        saveAll(); applySidePanelUI(); renderSidePanel();
+      };
+    });
+
+    // Drawing tools
+    document.querySelectorAll('#drawTools .mini-btn').forEach(btn => {
+      btn.onclick = () => setActiveTool(btn.dataset.tool);
+    });
+    document.getElementById('divNCount').onchange = e => {
+      uiPrefs.divN = Number(e.target.value) || 6;
+      saveAll(); setActiveTool('divN');
+    };
+    document.getElementById('btnMagnet').onclick = () => {
+      uiPrefs.magnet = !uiPrefs.magnet;
+      saveAll(); updateToolbarToggleUI();
+    };
+    document.getElementById('btnCancelDraw').onclick = () => setActiveTool('none');
+    document.getElementById('btnDeselectDraw').onclick = () => selectDrawing(null);
+    document.getElementById('btnDeleteSelected').onclick = () => {
+      if (!round || selectedDrawId === null) return;
+      round.drawings = round.drawings.filter(d => d.id !== selectedDrawId);
+      selectedDrawId = null;
+      saveAll(); updateFloatingDrawBars(); drawChart();
+      showToast('선택한 작도를 삭제했습니다.');
+    };
+    document.getElementById('btnDrawUndo').onclick = () => {
+      if (pendingPt) { pendingPt = null; updateFloatingDrawBars(); drawChart(); return; }
+      if (round && round.drawings && round.drawings.length) {
+        const popped = round.drawings.pop();
+        if (popped.id === selectedDrawId) selectedDrawId = null;
+        saveAll(); updateFloatingDrawBars(); drawChart();
+        showToast('최근 작도를 삭제했습니다.');
+      }
+    };
+    document.getElementById('btnDrawList').onclick = () => renderDrawListModal();
+    document.getElementById('btnClearAllDraws').onclick = () => {
+      if (!round) return;
+      round.drawings = [];
+      selectedDrawId = null;
+      saveAll(); closeModal('drawListModal'); updateFloatingDrawBars(); drawChart();
+      showToast('현재 차트 작도를 모두 삭제했습니다.');
+    };
+
+    // Zoom controls (including full-history zoom)
+    document.getElementById('btnZoomAll').onclick = () => {
+      if (!viewSeries) return;
+      viewCount = viewSeries.candles.length + Math.max(4, Math.round(viewSeries.candles.length * 0.04));
+      viewEnd = viewSeries.candles.length - 1 + Math.max(2, Math.round(viewCount * 0.03));
+      drawChart();
+    };
+    document.getElementById('btnZoomIn').onclick = () => {
+      viewCount = Math.max(15, Math.round(viewCount * 0.78));
+      drawChart();
+    };
+    document.getElementById('btnZoomOut').onclick = () => {
+      viewCount = Math.min(getMaxViewCount(), Math.round(viewCount * 1.35));
+      drawChart();
+    };
+    document.getElementById('btnLatest').onclick = () => {
+      if (!viewSeries) return;
+      viewEnd = viewSeries.candles.length - 1 + Math.max(2, Math.round(viewCount * 0.05));
+      drawChart();
+    };
+    document.getElementById('btnSubMode').onclick = () => {
+      uiPrefs.subMode = uiPrefs.subMode === 'tv' ? 'vol' : 'tv';
+      saveAll(); updateUI(); drawChart();
+    };
+
+    // Unified +1 / +5 Bar Stepper
+    document.getElementById('btnStep1').onclick = () => stepBars(1);
+    document.getElementById('btnStep5').onclick = () => stepBars(5);
+
+    window.addEventListener('keydown', e => {
+      if (document.querySelector('.modal-backdrop.open')) return;
+      if (e.code === 'ArrowRight' && e.shiftKey) { e.preventDefault(); stepBars(5); }
+      else if (e.code === 'Space' || e.code === 'ArrowRight') { e.preventDefault(); stepBars(1); }
+      else if (e.code === 'Delete' || e.code === 'Backspace') {
+        if (selectedDrawId !== null && round) {
+          e.preventDefault();
+          round.drawings = round.drawings.filter(d => d.id !== selectedDrawId);
+          selectedDrawId = null;
+          saveAll(); updateFloatingDrawBars(); drawChart();
+          showToast('선택한 작도를 삭제했습니다.');
+        }
+      } else if (e.code === 'Escape') {
+        setActiveTool('none'); selectDrawing(null);
+      }
+    });
+
+    // Manual Buy/Sell
+    let tradeSide = 'BUY';
+    function openTradeModal(side) {
+      if (!round || round.status !== 'playing' || round.isHistoryReview) return;
+      tradeSide = side;
+      const price = currentDailyBar()[4];
+      document.getElementById('tradeModalTitle').textContent = side === 'BUY' ? '수동 매수 (현재 종가)' : '수동 매도 (분할/전량 청산)';
+      document.getElementById('tmPrice').textContent = fmtWon(price);
+      document.getElementById('tmAvailLabel').textContent = side === 'BUY' ? '가용 현금' : '보유 수량';
+      document.getElementById('tmAvail').textContent = side === 'BUY' ? fmtWon(round.cash) : `${fmtNum(round.qty)}주`;
+      const confirmBtn = document.getElementById('tmConfirmBtn');
+      confirmBtn.className = 'btn ' + (side === 'BUY' ? 'btn-buy' : 'btn-sell');
+      confirmBtn.textContent = side === 'BUY' ? '매수 체결' : '매도 체결';
+      setTradePct(100);
+      openModal('tradeModal');
+    }
+    function setTradePct(pct) {
+      pct = Math.max(1, Math.min(100, Number(pct) || 100));
+      document.getElementById('tmCustomPct').value = pct;
+      document.querySelectorAll('#tmPctRow .pct-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.pct) === pct));
+      const price = currentDailyBar()[4];
+      const qty = tradeSide === 'BUY'
+        ? Math.floor((round.cash * (pct / 100)) / price)
+        : (pct >= 100 ? round.qty : Math.max(1, Math.floor(round.qty * (pct / 100))));
+      document.getElementById('tmEstimate').textContent = `${fmtNum(qty)}주 (${fmtWon(qty * price)})`;
+    }
+    document.querySelectorAll('#tmPctRow .pct-btn').forEach(b => b.onclick = () => setTradePct(b.dataset.pct));
+    document.getElementById('tmCustomPct').oninput = e => setTradePct(e.target.value);
+    document.getElementById('btnManualBuy').onclick = () => openTradeModal('BUY');
+    document.getElementById('btnManualSell').onclick = () => openTradeModal('SELL');
+    document.getElementById('tmConfirmBtn').onclick = () => {
+      const pct = Number(document.getElementById('tmCustomPct').value);
+      const price = currentDailyBar()[4];
+      if (tradeSide === 'BUY') {
+        if (executeBuy(price, pct, '수동매수')) {
+          closeModal('tradeModal'); saveAll(); updateUI(); drawChart();
+          showToast(`${fmtNum(price)}원 수동 매수 완료`);
+        }
+      } else {
+        if (executeSell(price, pct, '수동매도')) {
+          closeModal('tradeModal');
+          if (round.hasEntered && round.qty === 0) finishRound('수동 전량 청산');
+          else { saveAll(); updateUI(); drawChart(); showToast(`${fmtNum(price)}원 분할 매도 완료`); }
+        }
+      }
+    };
+
+    // Pending Orders
+    let poPct = 100;
+    function openPendingModal(defaultType = 'SL') {
+      if (!round || round.status !== 'playing' || round.isHistoryReview) return;
+      const cur = currentDailyBar()[4];
+      document.getElementById('poType').value = defaultType;
+      document.getElementById('poCurPrice').textContent = fmtWon(cur);
+      document.getElementById('poPrice').value = Math.max(10, Math.round(cur * (defaultType === 'TP' ? 1.1 : 0.95)));
+      poPct = 100;
+      document.querySelectorAll('#poPctRow .pct-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.pct) === 100));
+      openModal('pendingModal');
+    }
+    document.getElementById('btnPendingOrder').onclick = () => openPendingModal(round.qty > 0 ? 'TP' : 'BUY');
+    document.getElementById('btnQuickSL').onclick = () => {
+      if (!round || round.isHistoryReview) return;
+      if (round.status === 'playing') openPendingModal('SL');
+      else if (round.status === 'passed') startNewRandomRound();
+      else showResultModal();
+    };
+    document.querySelectorAll('#poQuickDiff .pct-btn').forEach(b => {
+      b.onclick = () => {
+        const cur = currentDailyBar()[4];
+        document.getElementById('poPrice').value = Math.max(10, Math.round(cur * (1 + Number(b.dataset.diff) / 100)));
+      };
+    });
+    document.querySelectorAll('#poPctRow .pct-btn').forEach(b => {
+      b.onclick = () => {
+        poPct = Number(b.dataset.pct);
+        document.querySelectorAll('#poPctRow .pct-btn').forEach(x => x.classList.toggle('active', x === b));
+      };
+    });
+    document.getElementById('poConfirmBtn').onclick = () => {
+      const type = document.getElementById('poType').value;
+      const price = Math.round(Number(document.getElementById('poPrice').value));
+      if (!price || price <= 0) { showToast('올바른 가격을 입력하세요.'); return; }
+      if ((type === 'SL' || type === 'TP') && round.qty <= 0) { showToast('보유 수량이 있어야 매도 예약이 가능합니다.'); return; }
+      round.pendingOrders.push({ id: Date.now() + Math.random(), type, price, pct: poPct });
+      SFX.order();
+      closeModal('pendingModal'); saveAll(); updateUI(); drawChart();
+      showToast('예약 주문이 등록되었습니다.');
+    };
+
+    // Reveal / Pass / Next / Return
+    document.getElementById('btnRevealOrNext').onclick = () => {
+      if (!round) { startNewRandomRound(); return; }
+      if (round.isHistoryReview) { returnToSuspendedRound(); return; }
+      if (round.status === 'playing' && !round.hasEntered) revealAndPassRound();
+      else if (round.status !== 'playing') startNewRandomRound();
+    };
+
+    // Result Modal
+    document.getElementById('btnReviewChart').onclick = () => closeModal('resultModal');
+    document.getElementById('btnStartNewFromRes').onclick = () => {
+      closeModal('resultModal');
+      if (account.isBust) openNewGameModal(true);
+      else startNewRandomRound();
+    };
+
+    // New Game
+    document.getElementById('btnNewGame').onclick = () => openNewGameModal(false);
+    document.querySelectorAll('#ngSeedPresets .pct-btn').forEach(b => {
+      b.onclick = () => {
+        document.getElementById('ngSeedInput').value = b.dataset.seed;
+        document.querySelectorAll('#ngSeedPresets .pct-btn').forEach(x => x.classList.toggle('active', x === b));
+      };
+    });
+    document.getElementById('btnConfirmNewGame').onclick = async () => {
+      const newSeed = Math.max(100000, Math.round(Number(document.getElementById('ngSeedInput').value) || 10000000));
+      settings.defaultSeed = newSeed;
+      account = createFreshAccount(newSeed);
+      suspendedRound = null;
+      localStorage.removeItem(K_ROUND);
+      saveAll();
+      closeModal('newGameModal');
+      await startNewRandomRound();
+      showToast(`새 게임 시작! 초기 시드 ${fmtWon(newSeed)}`);
+    };
+
+    // Settings & Filter Modal
+    document.getElementById('btnSettings').onclick = () => openSettingsModal();
+    ['fltMinCap', 'fltMaxCap', 'fltDateFrom', 'fltDateTo', 'setMinFutureBars'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateFilterPreviewCount);
+      document.getElementById(id).addEventListener('change', updateFilterPreviewCount);
+    });
+    document.getElementById('btnClearFilter').onclick = () => {
+      document.getElementById('fltMinCap').value = '';
+      document.getElementById('fltMaxCap').value = '';
+      document.getElementById('fltDateFrom').value = '';
+      document.getElementById('fltDateTo').value = '';
+      updateFilterPreviewCount();
+    };
+    document.getElementById('btnSaveSettings').onclick = () => {
+      const minC = document.getElementById('fltMinCap').value.trim();
+      const maxC = document.getElementById('fltMaxCap').value.trim();
+      const dFrom = document.getElementById('fltDateFrom').value;
+      const dTo = document.getElementById('fltDateTo').value;
+      if (minC && maxC && Number(minC) > Number(maxC)) {
+        showToast('최소 시총이 최대 시총보다 클 수 없습니다.'); return;
+      }
+      if (dFrom && dTo && dFrom > dTo) {
+        showToast('시작일(From)이 종료일(To)보다 늦을 수 없습니다.'); return;
+      }
+      settings.filter = { minCapEok: minC, maxCapEok: maxC, dateFrom: dFrom, dateTo: dTo };
+      settings.minFutureBars = Number(document.getElementById('setMinFutureBars').value) || 120;
+      settings.maxLossPct = Math.max(0, Number(document.getElementById('setMaxLossPct').value) || 0);
+      settings.maxLossAmt = Math.max(0, Number(document.getElementById('setMaxLossAmt').value) || 0);
+      settings.feePct = Number(document.getElementById('setFeePct').value) || 0;
+      saveAll(); closeModal('settingsModal'); updateUI(); drawChart();
+      SFX.order();
+      showToast('설정 및 필터가 저장되었습니다. (필터는 다음 종목부터 적용)');
+    };
+
+    // All-Time Stats Modal
+    document.getElementById('btnStats').onclick = () => renderStatsModal();
+    document.querySelectorAll('#histFilters .pct-btn').forEach(b => {
+      b.onclick = () => { uiPrefs.histFilter = b.dataset.hfilter; saveAll(); renderStatsModal(); };
+    });
+    document.getElementById('btnDeletePasses').onclick = () => {
+      if (!confirm('공개·패스 기록만 일괄 삭제할까요?')) return;
+      allHistory = allHistory.filter(h => h.result !== 'pass');
+      saveAll(); renderStatsModal();
+      showToast('패스 기록을 정리했습니다.');
+    };
+    document.getElementById('btnResetStats').onclick = () => {
+      if (!confirm('전체 누적 전적과 모든 히스토리를 삭제할까요?')) return;
+      allHistory = [];
+      saveAll(); renderStatsModal();
+      showToast('전체 전적이 삭제되었습니다.');
+    };
+
+    // File fallback
+    const fileInput = document.getElementById('fileInput');
+    document.getElementById('btnLoadFile').onclick = () => fileInput.click();
+    document.getElementById('btnFallbackFile').onclick = () => fileInput.click();
+    fileInput.onchange = e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed.candles) throw new Error();
+          closeModal('helpModal');
+          loadStockPayload(parsed, null);
+        } catch { showToast('올바른 종목 JSON 파일을 선택해 주세요.'); }
+      };
+      reader.readAsText(f, 'utf-8');
+      e.target.value = '';
+    };
+  }
+
+  initApp();
+})();
+</script>
+</body>
+</html>
