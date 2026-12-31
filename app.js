@@ -15,6 +15,7 @@
     SETTINGS:  'blind_chart_v2_settings',
     UI:        'blind_chart_v2_ui',
     CHALLENGE: 'blind_chart_v3_challenge',
+    CHALLENGE_ARCHIVE: 'blind_chart_v3_challenge_archive',
     MIGR_V3:   'blind_chart_v3_defaults_applied',
   };
 
@@ -77,8 +78,11 @@
   let account = loadJSON(KEYS.ACCOUNT, createFreshAccount(settings.defaultSeed));
   let allHistory = loadAllHistory();
   let challenge = loadRawJSON(KEYS.CHALLENGE, null);
+  if (challenge && !challenge.id) challenge.id = challenge.startedAt ? Date.parse(challenge.startedAt) || Date.now() : Date.now();
+  let challengeArchive = loadChallengeArchive();
   let round = null;
   let suspendedRound = loadRawJSON(KEYS.SUSPENDED, null);
+  const uiSyncHooks = [];
 
   let viewCount = window.innerWidth < 680 ? 55 : 100;
   let viewEnd = 0;
@@ -174,6 +178,80 @@
     } catch {}
     return [];
   }
+  function loadChallengeArchive() {
+    try {
+      const raw = localStorage.getItem(KEYS.CHALLENGE_ARCHIVE);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {}
+    // Fallback recovery: reconstruct past 20-trade sets from allHistory if archive was not yet created
+    try {
+      const groups = new Map();
+      for (const h of allHistory) {
+        if (!h.challengeLabel) continue;
+        const sid = h.sessionId || h.challengeLabel;
+        if (challenge && challenge.active && account && sid === account.sessionId) continue;
+        if (!groups.has(sid)) groups.set(sid, []);
+        groups.get(sid).push(h);
+      }
+      const recovered = [];
+      for (const [sid, list] of groups.entries()) {
+        const traded = list.filter(x => x.result === 'win' || x.result === 'lose');
+        if (!traded.length) continue;
+        const chrono = [...list].reverse();
+        const firstTraded = chrono.find(x => x.result !== 'pass') || chrono[0];
+        const lastTraded = [...chrono].reverse().find(x => x.result !== 'pass') || chrono[chrono.length - 1];
+        const initSeed = firstTraded?.endBalance != null
+          ? Math.max(100000, firstTraded.endBalance - (firstTraded.pnl || 0))
+          : (settings.defaultSeed || 10000000);
+        const finalBal = lastTraded?.endBalance != null
+          ? lastTraded.endBalance
+          : Math.max(0, initSeed + traded.reduce((s, x) => s + (x.pnl || 0), 0));
+        recovered.push({
+          id: typeof sid === 'number' ? sid : Date.now() + recovered.length,
+          label: list[0].challengeLabel || '20판 전략 검증',
+          target: 20,
+          initialSeed: initSeed,
+          finalBalance: finalBal,
+          isBust: finalBal < BUST_THRESHOLD,
+          finished: traded.length >= 20 || finalBal < BUST_THRESHOLD,
+          startedAt: (chrono[0]?.period || '').slice(0, 10) || '',
+          endedAt: (lastTraded?.period || '').split('~').pop()?.trim() || '',
+          completed: traded.length,
+          passes: list.filter(x => x.result === 'pass').length,
+          rounds: list.map(r => JSON.parse(JSON.stringify(r))),
+        });
+      }
+      return recovered;
+    } catch {}
+    return [];
+  }
+  function archiveChallengeSnapshot(chObj, finalBal, isBustFlag = false) {
+    if (!chObj || !Array.isArray(chObj.rounds)) return;
+    const tradedCount = chObj.rounds.filter(r => r.result === 'win' || r.result === 'lose').length;
+    if (tradedCount === 0 && chObj.rounds.length === 0) return;
+    const cid = chObj.id || Date.now();
+    chObj.id = cid;
+    const snap = {
+      id: cid,
+      label: chObj.label || '20판 전략 검증',
+      target: chObj.target || 20,
+      initialSeed: chObj.initialSeed || settings.defaultSeed,
+      finalBalance: Math.max(0, Math.round(finalBal ?? account.balance)),
+      isBust: Boolean(isBustFlag),
+      finished: Boolean(chObj.finished || isBustFlag || tradedCount >= (chObj.target || 20)),
+      startedAt: chObj.startedAt || new Date().toISOString().slice(0, 10),
+      endedAt: new Date().toISOString().slice(0, 10),
+      completed: tradedCount,
+      passes: chObj.passes || chObj.rounds.filter(r => r.result === 'pass').length,
+      rounds: chObj.rounds.map(r => JSON.parse(JSON.stringify(r))),
+    };
+    const existIdx = challengeArchive.findIndex(x => x.id === cid);
+    if (existIdx >= 0) challengeArchive[existIdx] = snap;
+    else challengeArchive.unshift(snap);
+  }
   function saveAll() {
     try {
       localStorage.setItem(KEYS.ACCOUNT, JSON.stringify(account));
@@ -182,6 +260,7 @@
       else localStorage.removeItem(KEYS.SUSPENDED);
       if (challenge) localStorage.setItem(KEYS.CHALLENGE, JSON.stringify(challenge));
       else localStorage.removeItem(KEYS.CHALLENGE);
+      localStorage.setItem(KEYS.CHALLENGE_ARCHIVE, JSON.stringify(challengeArchive));
       localStorage.setItem(KEYS.HISTORY, JSON.stringify(allHistory));
       localStorage.setItem(KEYS.SETTINGS, JSON.stringify(settings));
       localStorage.setItem(KEYS.UI, JSON.stringify(uiPrefs));
@@ -324,6 +403,9 @@
   }
 
   async function startChallengeMode(seed, label) {
+    if (isChallengeActive() && challenge.rounds && challenge.rounds.length > 0) {
+      archiveChallengeSnapshot(challenge, account.balance, account.isBust);
+    }
     const prevAccount = isChallengeActive() && challenge.prevAccount
       ? challenge.prevAccount
       : JSON.parse(JSON.stringify(account));
@@ -332,6 +414,7 @@
       : (round && !round.isHistoryReview ? JSON.parse(JSON.stringify(round)) : suspendedRound);
 
     challenge = {
+      id: Date.now(),
       active: true,
       finished: false,
       target: 20,
@@ -357,6 +440,9 @@
   async function exitChallengeToNormal() {
     if (!isChallengeActive()) return;
     if (!challenge.finished && !confirm('진행 중인 20판 챌린지를 종료하고 기존 일반 모드로 복귀할까요?')) return;
+    if (challenge.rounds && challenge.rounds.length > 0) {
+      archiveChallengeSnapshot(challenge, account.balance, account.isBust);
+    }
 
     const restoreAcc = challenge.prevAccount || createFreshAccount(settings.defaultSeed);
     const restoreRnd = challenge.prevRound || null;
@@ -896,12 +982,12 @@
       });
     }
 
-    // 2) 자동 손절 손실률: 잔여 수량·기실현 손익과 무관하게 평단 대비 -N% 기준 전량 청산
+    // 2) 자동 손절 손실률: 보유 수량(부분 익절 후 잔량 포함)과 무관하게 매수평단 대비 -N% 도달 시 보유 전량 청산
     if (settings.maxLossPct > 0) {
       const pctPrice = Math.max(1, Math.floor(round.avgPrice * (1 - settings.maxLossPct / 100)));
       candidates.push({
         price: pctPrice,
-        reason: `평단 대비 -${settings.maxLossPct}% 자동 손절`,
+        reason: `매수평단 대비 -${settings.maxLossPct}% 자동 손절 (보유 전량)`,
         label: `손절(-${settings.maxLossPct}%)`,
         axisLabel: `손절-${settings.maxLossPct}%`,
         kind: 'pct',
@@ -1043,6 +1129,7 @@
       else challenge.completed += 1;
       if (challenge.completed >= challenge.target || account.isBust) {
         challenge.finished = true;
+        archiveChallengeSnapshot(challenge, account.balance, account.isBust);
       }
     }
     return entry;
@@ -1232,9 +1319,19 @@
   function applySidePanelUI() {
     const panel = document.getElementById('sidePanel');
     const toggleBtn = document.getElementById('btnToggleSide');
+    const memoBtn = document.getElementById('btnQuickMemo');
+    const fsMemoBtn = document.getElementById('btnFsMemo');
+    const titleEl = document.getElementById('sidePanelTitle');
+    const isMemo = uiPrefs.sideTab === 'memo';
+
     panel.classList.toggle('hidden', !uiPrefs.sideOpen);
-    toggleBtn.classList.toggle('active', uiPrefs.sideOpen);
+    panel.classList.toggle('memo-mode', isMemo);
+    toggleBtn.classList.toggle('active', uiPrefs.sideOpen && !isMemo);
     toggleBtn.textContent = uiPrefs.sideOpen ? '내역 숨김' : '내역 보기';
+    if (memoBtn) memoBtn.classList.toggle('active', uiPrefs.sideOpen && isMemo);
+    if (fsMemoBtn) fsMemoBtn.classList.toggle('on', uiPrefs.sideOpen && isMemo);
+    if (titleEl) titleEl.textContent = isMemo ? '✏️ 즉시 매매 기록 (자동저장)' : '현재 판 매매내역';
+
     document.querySelectorAll('.side-tab').forEach(t => {
       t.classList.toggle('active', t.dataset.sidetab === uiPrefs.sideTab);
     });
@@ -1410,7 +1507,7 @@
     if (isPlaying && autoStopInfo !== null && autoStopInfo.kind !== 'stopPrice') {
       const chip = document.createElement('span');
       chip.className = 'order-chip sl';
-      chip.textContent = `${autoStopInfo.label} ${fmtNum(autoStopInfo.price)}원`;
+      chip.textContent = `${autoStopInfo.label} ${fmtNum(autoStopInfo.price)}원 (전량)`;
       strip.appendChild(chip);
     }
     if (!isReview) {
@@ -1505,6 +1602,7 @@
     updateInspectBar();
     updateFloatingDrawBars();
     renderSidePanel();
+    uiSyncHooks.forEach(fn => { try { fn(); } catch {} });
     requestAnimationFrame(resizeCanvas);
   }
 
@@ -1948,24 +2046,72 @@
       });
     }
 
-    // Trade Markers
-    round.trades.forEach(tr => {
-      const vi = dailyToViewIdx(tr.idx);
-      if (vi < firstVis || vi > lastVis) return;
-      const x = xOf(vi);
-      const b = candles[vi];
-      ctx.save();
-      ctx.font = 'bold 10.5px sans-serif';
-      ctx.textAlign = 'center';
-      if (tr.type === 'BUY') {
-        ctx.fillStyle = '#facc15';
-        ctx.fillText('▲', x, Math.min(padTop + mainH - 2, yOf(b[3]) + 12));
-      } else {
-        ctx.fillStyle = '#38bdf8';
-        ctx.fillText('▼', x, Math.max(padTop + 11, yOf(b[2]) - 4));
-      }
-      ctx.restore();
-    });
+    // Trade Markers (B / S badges with sequence numbers for clear AI & user recognition)
+    {
+      let buyNo = 0, sellNo = 0;
+      const placed = [];
+      round.trades.forEach(tr => {
+        const isBuy = tr.type === 'BUY';
+        if (isBuy) buyNo += 1; else sellNo += 1;
+        const vi = dailyToViewIdx(tr.idx);
+        if (vi < firstVis || vi > lastVis) return;
+
+        const x = xOf(vi);
+        const b = candles[vi];
+        const tag = isBuy ? `B${buyNo}` : `S${sellNo}`;
+        const bgCol = isBuy ? '#dc2626' : '#2563eb';
+        const borderCol = isBuy ? '#fde047' : '#7dd3fc';
+
+        ctx.save();
+        ctx.font = 'bold 9.5px sans-serif';
+        const bw = Math.max(18, Math.ceil(ctx.measureText(tag).width) + 7);
+        const bh = 14;
+        const tipY = isBuy ? yOf(b[3]) + 2 : yOf(b[2]) - 2;
+        const clampedTipY = Math.max(padTop + 1, Math.min(padTop + mainH - 1, tipY));
+
+        let cy = isBuy
+          ? Math.min(padTop + mainH - bh / 2 - 2, clampedTipY + 13)
+          : Math.max(padTop + bh / 2 + 2, clampedTipY - 13);
+
+        for (const prev of placed) {
+          if (Math.abs(prev.x - x) < bw + 3 && Math.abs(prev.y - cy) < bh + 2) {
+            cy += isBuy ? (bh + 2) : -(bh + 2);
+          }
+        }
+        cy = Math.max(padTop + bh / 2 + 1, Math.min(padTop + mainH - bh / 2 - 1, cy));
+        placed.push({ x, y: cy });
+
+        // Guide stem from candle wick to badge
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(x, clampedTipY);
+        ctx.lineTo(x, cy);
+        ctx.stroke();
+
+        // Small pointer dot on wick tip
+        ctx.fillStyle = borderCol;
+        ctx.beginPath();
+        ctx.arc(x, clampedTipY, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Badge box
+        const bx = Math.max(1, Math.min(plotW - bw - 1, x - bw / 2));
+        const by = cy - bh / 2;
+        ctx.fillStyle = bgCol;
+        ctx.fillRect(bx, by, bw, bh);
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 1.1;
+        ctx.strokeRect(bx, by, bw, bh);
+
+        // Label text (B1, S1, ...)
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tag, bx + bw / 2, by + bh / 2 + 0.5);
+        ctx.restore();
+      });
+    }
 
     // Current Close Tag
     const curClose = candles[lastV][4];
@@ -2604,15 +2750,46 @@
       requestAnimationFrame(resizeCanvas);
     };
 
-    // Side panel toggles
-    function toggleSidePanel(forceState = null) {
+    // Side panel toggles (History & Instant Inline Memo)
+    function toggleSidePanel(forceState = null, targetTab = null) {
+      if (targetTab) uiPrefs.sideTab = targetTab;
       uiPrefs.sideOpen = forceState !== null ? forceState : !uiPrefs.sideOpen;
-      saveAll(); applySidePanelUI(); requestAnimationFrame(resizeCanvas);
+      saveAll(); applySidePanelUI();
+      if (uiPrefs.sideOpen) {
+        if (uiPrefs.sideTab === 'memo') uiSyncHooks.forEach(fn => { try { fn(); } catch {} });
+        else renderSidePanel();
+      }
+      requestAnimationFrame(resizeCanvas);
     }
-    document.getElementById('btnToggleSide').onclick = () => toggleSidePanel();
+    function toggleQuickMemo() {
+      if (uiPrefs.sideOpen && uiPrefs.sideTab === 'memo') {
+        toggleSidePanel(false);
+      } else {
+        toggleSidePanel(true, 'memo');
+        setTimeout(() => {
+          const el = document.getElementById('sideNoteTarget');
+          if (el && !el.value) el.focus();
+        }, 60);
+      }
+    }
+    document.getElementById('btnToggleSide').onclick = () => {
+      if (uiPrefs.sideOpen && uiPrefs.sideTab === 'memo') {
+        toggleSidePanel(true, 'session');
+      } else {
+        toggleSidePanel();
+      }
+    };
+    document.getElementById('btnQuickMemo').onclick = toggleQuickMemo;
+    document.getElementById('btnFsMemo').onclick = toggleQuickMemo;
     document.getElementById('btnHideSide').onclick = () => toggleSidePanel(false);
     document.querySelectorAll('.side-tab').forEach(btn => {
-      btn.onclick = () => { uiPrefs.sideTab = btn.dataset.sidetab; saveAll(); applySidePanelUI(); renderSidePanel(); };
+      btn.onclick = () => {
+        uiPrefs.sideTab = btn.dataset.sidetab;
+        saveAll(); applySidePanelUI();
+        if (uiPrefs.sideTab === 'memo') uiSyncHooks.forEach(fn => { try { fn(); } catch {} });
+        else renderSidePanel();
+        requestAnimationFrame(resizeCanvas);
+      };
     });
 
     // Drawing tools
@@ -2677,6 +2854,8 @@
 
     window.addEventListener('keydown', e => {
       if (document.querySelector('.modal-backdrop.open')) return;
+      const ae = document.activeElement;
+      if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT' || ae.isContentEditable)) return;
       if (e.code === 'ArrowRight' && e.shiftKey) { e.preventDefault(); stepBars(5); }
       else if (e.code === 'Space' || e.code === 'ArrowRight') { e.preventDefault(); stepBars(1); }
       else if (e.code === 'Delete' || e.code === 'Backspace') {
@@ -2935,8 +3114,27 @@
     getState() {
       return {
         manifest, stockData, indexMaps, viewSeries,
-        settings, uiPrefs, account, allHistory, challenge, round, suspendedRound,
+        settings, uiPrefs, account, allHistory, challenge, challengeArchive, round, suspendedRound,
       };
+    },
+    setChallengeArchive(nextArr) {
+      challengeArchive = Array.isArray(nextArr) ? nextArr : [];
+      saveAll();
+    },
+    onUpdateUI(fn) {
+      if (typeof fn === 'function') uiSyncHooks.push(fn);
+    },
+    computePerformanceStats,
+    getEntryR,
+    fmtR,
+    openHistoryChartReview,
+    getChartViewMeta() {
+      const candles = viewSeries ? viewSeries.candles : [];
+      const lastV = Math.max(0, candles.length - 1);
+      const startFloat = viewEnd - viewCount;
+      const firstVis = Math.max(0, Math.floor(startFloat));
+      const lastVis = Math.min(lastV, Math.ceil(viewEnd));
+      return { canvas, viewCount, viewEnd, firstVis, lastVis };
     },
     saveAll,
     updateUI,
